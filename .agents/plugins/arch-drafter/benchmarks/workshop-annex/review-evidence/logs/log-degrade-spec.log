@@ -1,0 +1,28 @@
+=== §P0 validate_spec.py 输出全文 ===
+schema: prompt-schema v0.2.0 | spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml
+checked: 1576 fields, 264 lists
+RESULT: PASS (R1-R6 + R5b 全过)
+=== §P0 结束 ===
+spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml | library: /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase3-library-review/.agents/plugins/arch-drafter/skills/arch-review/../../library
+[B1] PASS — 数字轴16条严格递增
+[B2] PASS — 字母轴3条严格递增
+[B3] PASS — 轴号无重复
+[B4] PASS — 室内外地坪齐全
+[B5] PASS — 室内0.0>室外-0.15
+[B6] PASS — 8项标高全在[-10,50]m
+[B7] PASS — 最大轴跨10800mm
+[B8] PASS — 房间包络轴引用全命中
+[B9] PASS — 坡度三角配对全合
+[B10] PASS — 坡度全在(0,10]%
+[B11] PASS — 门窗宽全在(0,3000]mm
+[B12] PASS — 洞口沿墙向全落界（含端点）
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+[B14] PASS — 洁具缩放无零值
+[B15] PASS — 立面轴线全命中标高表（缺项不报错）
+[PENDING] PENDING-待实点 — 16台洁具无实点，跳过其点位检查，不编点位（F1）
+[C1] SKIP-待规范 — library/ 未投放 GB 50016（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C2] SKIP-待规范 — library/ 未投放 GB 50016（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C4] SKIP-待规范 — library/ 未投放 GB 51245（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C5] SKIP-待规范 — library/ 未投放 GB 50345（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C6] SKIP-待规范 — library/ 未投放 GB 50033（见 library/README.md §1 投放），本项跳过，基础校核继续。
+RESULT: PASS

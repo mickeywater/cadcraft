@@ -225,3 +225,26 @@ Validation passed，EXIT=0。唯一 warning 为 Phase 0 既有 no-logo 提示（
 | E9 | md §2.5 展开 instances 子表 + wall_ref 定义域 + R5b，不跳 yaml 可懂 R5 | 通读 §2.5 | 自足 |
 | E10 | `building_class`/`fire_rating` string→enum；其余有限集合（material/kind）无权威全集，保持 string（理由见报告） | N4 错别字 R3 拦截 | 拦住 |
 
+## 8 Phase 4 回填闭环（本记录 §4 未收敛项 §3 更新；§§1–7 为 Phase 2 历史，不改）
+
+- 触发：哥 digest 卡书面确认 16 台洁具按 F2 均布方案画（总管 F2 派单随附全文）。
+- 实测：`benchmarks/workshop-annex/fixtures-f2-survey.md`（只读机查 24 台插入点 + 61 条隔断线
+  + 分区几何；裁图目检复核）。结论：9 台拟合 F2（G1 FIXT-02×3 `F2(4349.4,1200,3)`、
+  G2 FIXT-05×3 `F2(19148.4,700,3)` 精确；G3 FIXT-07×3 `F2(6250,925,3)` 首末精确、
+  中点 calc 7175 与源 7150 差 +25 已披露）；7 台 `# surveyed` 实测单点入表（survey §4；
+  推荐选项 A 按 `# user` 实测点入表）。
+- 回填：spec `plumbing_fixtures` 8→24 台（9 条 `# calc F2` 注释紧贴段上，A3 机读；
+  7 条 `# surveyed` 实测单点）；`--pending-fixtures` 16→0；`spec_version` 0.2.0→0.3.0。
+- 默认落地：D10 沟宽 500（源双处实测）、D11 编号间距 390（源 3 处众数）写入 spec；
+  待定 null 4 项→2 项（余 `reserved_holes[].size_mm`、`site.apron_width_mm`）。
+- 复验（本票收尾）：validate_spec `RESULT: PASS`（v0.3.0，1704 fields / 296 lists）；
+  build_anchor.py `ANCHOR: PASS`（8 组 F2 共 70 项 0mm；RD5/RD6 偏沟 WARN 预期内）；
+  review_spec.py `--pending-fixtures 0` → `RESULT: PASS`（B 全过，PENDING 清零无此行）。
+- §4 未收敛项第 3 条状态：全部闭环（9 台 calc + 7 台 surveyed，PENDING 清零；
+  2026-12-11 总管代裁选项 A：7 台标 `# surveyed` 实测来源，不标 `# user`）。
+- 诚实残留清单（本票未闭环，转显式延期项，不冒充"无残留"）：
+  - DFR-1 MQ1/MQ2/MD1824 洞口未进表：缺 prompt-schema LINE-opening 表达 + 用户确认洞口归属；
+    定方：schema 扩展（后票）+ 用户；何时：Phase 5 回修。
+  - DFR-2 留洞尺寸 null：缺洞尺寸源值；定方：用户指定；何时：后票（v0.3.0 仍待定）。
+  - DFR-3 散水宽 null：缺用户指定（Phase 4 未排入）；定方：用户；何时：后票。
+

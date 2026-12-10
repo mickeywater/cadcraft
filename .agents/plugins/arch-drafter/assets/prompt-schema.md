@@ -1,9 +1,9 @@
 # prompt-schema（arch-drafter 建筑规格输入模式说明）
 
-- 机器版：`assets/prompt-schema.yaml`（v0.2.0，字段约束以 yaml 为准，本文件为解读与话术）。
+- 机器版：`assets/prompt-schema.yaml`（v0.3.0，字段约束以 yaml 为准，本文件为解读与话术）。
 - 依据：`benchmarks/workshop-annex/source-analysis.md`（6 张原图反向提炼）+ `assets/mapping-schema.md`（画法引用）。
 - 产出：`building-spec.yaml`（Grill 收敛结果，须通过 §5 结构校验 R1–R6 + R5b/R5c）。
-- 版本：0.2.0（Phase 2 品味返工 E1–E10；变更见 §6）。数字口径：长度/坐标 mm（整数优先，小数至多 1 位），标高 m（3 位小数），坡度 %（至多 1 位小数），轴号一律字符串。
+- 版本：0.3.0（Phase 4：D10/D11 定值；变更见 §6）。数字口径：长度/坐标 mm（整数优先，小数至多 1 位），标高 m（3 位小数），坡度 %（至多 1 位小数），轴号一律字符串。
 
 ## 1 七域总览
 
@@ -18,7 +18,7 @@
 | 7 设备与注记 | `equipment_annotations` | 第 3 轮 | 是 | 暖通/洁具/消防/留洞、散水地坪、图题、通用说明 |
 
 7 域在实例中一律齐全（R1）；域内选填字段缺键/空值语义见 R2v2（§5）：
-有非空默认的缺键用默认，无 default 键的缺键=无，仅 4 个待定 null 字段须显式给值或 null。
+有非空默认的缺键用默认，无 default 键的缺键=无，仅 2 个待定 null 字段须显式给值或 null。
 
 ## 2 字段定义（按域，必填 ★ / 选填 ☆）
 
@@ -83,7 +83,7 @@ workshop-annex 注意：前后立面檐口 5.300、山墙 5.400，按源分列�
 |---|---|---|---|---|
 | `doors` | ☆ | list | `[]` | 门 `[{mark, width_mm, block, instances}]`，`width_mm` 即块 scale.x |
 | `windows` | ☆ | list | `[]` | 窗 `[{mark, width_mm, kind, block, paint_spec?, instances}]`，`kind` 含百叶 louver |
-| `label_rule` | ★ | map | — | 编号规则固定值：`_TCH_WINDOW` / 446.25 / 洞口上方居中；`offset_mm: null`（Phase 4 定统一间距） |
+| `label_rule` | ★ | map | — | 编号规则固定值：`_TCH_WINDOW` / 446.25 / 洞口上方居中；`offset_mm` 默认 390（D11） |
 
 门实例 `doors[].instances[]` 内部结构：
 
@@ -113,7 +113,7 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 | `drains` | ☆ | list | `[]` | 雨水斗 `[{id, at, mirror_y}]`（A-DRAIN-01, scale 1.5, Ø281） |
 | `downspouts` | ☆ | list | `[]` | 雨水立管 `[{id, at}]`（TG_Y 覆盖，唯一例外） |
 | `overflows` | ☆ | list | `[]` | 溢流口 `[{id, at, diameter_mm}]`（r75 圆，洞径默认 150 ※） |
-| `gutters` | ☆ | list | `[]` | 排水沟 `[{id, along, from_mm, to_mm, width_mm}]`（0.9.0 缺口：字段照建，画法 Phase 4 定；`width_mm` 可 null） |
+| `gutters` | ☆ | list | `[]` | 排水沟 `[{id, along, from_mm, to_mm, width_mm}]`（画法见 mapping §6.4；`width_mm` 默认 500，D10） |
 
 坡度字图面写作 `0.5%%%`/`5%%%`（渲染为 %）；5% 配竖三角、0.5% 配横三角。
 
@@ -146,14 +146,15 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 | D7 | `exterior_walls[].insulation.hatch_spacing_mm` | 51.4 | 源众数 51.3~51.6，建议待规范确认 |
 | D8 | `overflows[].diameter_mm` | 150 | 源值（洞直径 150mm），建议待规范确认 |
 | D9 | `site.ground_line` | true | 原图前后立面通长地坪线，建议保留 |
+| D10 | `gutters[].width_mm` | 500 | 源中区内沟（y4250/4750）与北檐沟（y8500/9000）双处实测 500 |
+| D11 | `label_rule.offset_mm` | 390 | 源 3 处编号基线距被标物近边 390.1/388.5/388.5 众数 |
 
 固定值（非建议、无需确认，Grill 直接写入并告知）：`length_unit=mm`、
 `elevation_unit=m`、`origin=1×A`、`label_rule` 全套、`title_rule` 字高、
 `plumbing_fixtures` 块缩放源值、`facade_axis_lines` 缺省自动生成。
 
-待定值（填 `null`，Grill 明确告知用户"Phase 4 定，当前留空"）：
-`label_rule.offset_mm`、`gutters[].width_mm`、`reserved_holes[].size_mm`、
-`site.apron_width_mm`。
+待定值（填 `null`，Grill 明确告知用户"后票定，当前留空"）：
+`reserved_holes[].size_mm`、`site.apron_width_mm`。
 
 ## 4 Grill 分轮话术（arch-grill 执行依据）
 
@@ -179,13 +180,13 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 
 1. 房间清单：名称、范围（起止轴线）、楼面是否降板？（→ `rooms` + D6；卫生间字高 525 其余 750）
 2. 外墙：分几段、走向、起止坐标、墙中线定位？（→ `exterior_walls`）
-3. 外墙保温：材料、间距？（→ `insulation` + D7；说明图案占位不影响字段）
+3. 外墙保温：材料、间距？（→ `insulation` + D7；说明图案待投放不影响字段）
 4. 轻质隔墙位置？（→ `partition_walls`；无则 `[]`）
 5. 幕墙/竖挺/入口：在哪、哪种块、几个点位、是否镜像？（→ `curtain_walls`；块名须报 mapping-schema §4 四选一）
 6. 墙面做法说明原文？（→ `finish_notes`；按墙面归纳 5~8 条，逐条抄录原文）
 7. 门：编号、宽度、块、每个安装点（坐标/墙段/镜像）？（→ `doors`；无编号用 NONE_序号）
 8. 窗（含百叶）：编号、宽度、类型、块、安装点？（→ `windows`；提醒百叶归 louver）
-9. （告知非问）编号规则固定：`_TCH_WINDOW`/446.25/洞口上方居中，统一间距 Phase 4 定。（→ `label_rule`）
+9. （告知非问）编号规则固定：`_TCH_WINDOW`/446.25/洞口上方居中，间距默认 390（D11，源实测众数）。（→ `label_rule`）
 10. 门窗若全无：与用户确认纯墙体建筑，记录豁免理由。（→ R6）
 
 ### 第 3 轮：屋面细部与设备（域 6+7，约 8~10 问）
@@ -195,7 +196,7 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 3. 雨水斗：几个、坐标、是否镜像？（→ `drains`）
 4. 雨水立管位置？（→ `downspouts`；说明 TG_Y 线型自动处理）
 5. 溢流口：几个、圆心、洞径？（→ `overflows` + D8）
-6. 排水沟：走向、起止、沟宽？（→ `gutters`；说明画法 Phase 4 定，沟宽可留空 null）
+6. 排水沟：走向、起止、沟宽？（→ `gutters` + D10；沟宽默认 500，源双处实测）
 7. VRF 室外机：几个、坐标、镜像？冷媒管走向？（→ `hvac_outdoor_units`/`hvac_pipes`）
 8. 洁具：类型块、点位、缩放？（→ `plumbing_fixtures`；块名七选一，缩放报源值）
 9. 消防设备、暖通留洞？（→ `fire_equipment`/`reserved_holes`；无则 `[]`，洞尺寸可 null）
@@ -212,7 +213,7 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 
 - R1 顶层：`schema` == `prompt-schema`，`spec_version` == yaml `version`，7 域齐全，无多余顶层键。
 - R2 必填（v2）：required=true 不得缺失、不得 null；required=false 缺键时有非空默认用默认、
-  无 default 键允许缺键（=无），仅 4 个待定 null 字段须显式给值或 null。
+  无 default 键允许缺键（=无），仅 2 个待定 null 字段须显式给值或 null。
 - R3 类型：string/number/integer（bool 不算）/boolean/enum（值在表内，E10 类别错别字拦截）/list/map；带 unit 的 number 须合数字口径。
 - R4 嵌套：list 元素合 items 声明，map 子键须在 fields 内；递归至叶子，不因深度截断漏报。
 - R5 引用：`floor_level_key` 命中 `levels[].key`；`wall_ref` 必填，外墙 id 命中或哨兵 INTERIOR/FACADE，空串非法；`block`（NONE 除外）命中 template.dxf 块定义。
@@ -228,6 +229,9 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
   `block` 加 `NONE`（E5）；R2 缺键口径 v2、R5b/R5c（E5/E7/E8）；新增 §7 展开公式（E6）；
   `insulation.material`/`fire_equipment.kind` 无权威全集，保持 string（E10 留痕，F2）。
   校验器随 skill 进版本：`skills/arch-grill/validate_spec.py`（E1）。
+- v0.3.0（Phase 4）：`label_rule.offset_mm` 默认 390（D11，源 3 处众数）、
+  `gutters[].width_mm` 默认 500（D10，源双处实测）；待定 null 缩为 2 项
+  （`reserved_holes[].size_mm`、`site.apron_width_mm`）；余冻结。
 - Phase 5 三联验收若发现字段缺失/口径漂移，回修本 schema（升版本）后重跑 Grill 模拟复验。
 
 ## 7 Grill 规律展开公式（E6：calc 可重算）

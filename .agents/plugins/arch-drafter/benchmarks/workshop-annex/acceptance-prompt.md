@@ -714,7 +714,7 @@ equipment_annotations:
 2. 按 arch-draw SKILL 五步执行：①三脚本（validate/anchor/review_spec）全 PASS（WARN/SKIP 入记录），
    `anchor.json` 落盘；② MCP `open template.dxf` 按 S1–S7 分层绘制（坐标源＝anchor 表＋§B.4 SUP 表，
    不得心算坐标）；③高密度图元 `script` 批量（生成数＝表项数，差一即停）；④ CP1–CP4 联动 arch-review
-   （inspect＋render＋`review_drawing.py --spec`，FAIL 即停修图）；⑤ `gate1.py` 自查＋`save outputs/<英文>.dxf`。
+   （inspect＋render＋`review_drawing.py --spec <spec> --sheet <英文图名>`，FAIL 即停修图）；⑤ `gate1.py` 自查＋`save outputs/<英文>.dxf`。
 3. 六图按 §0.4 顺序逐图出，每图独立 `open template.dxf` 新起（余图同此）。
 4. SUP 表执行：逐行打勾（生成数＝行数）；SUP 与 anchor/spec 冲突 → 停并挂审（记入记录，按 §0.7 保守继续）。
 5. 特殊口径：①后立面轴号按镜像公式，内容 x verbatim；②各图 Y 偏移按 SUP-OFFSET；

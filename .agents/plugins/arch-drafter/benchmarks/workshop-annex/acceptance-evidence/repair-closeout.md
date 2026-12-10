@@ -157,7 +157,19 @@
 7. 地面 MLC 东门旁门扇线 1 条、建-窗线 1 条、看线 stub 1 条、DIM_LEAD r10 圈 2 个：源零散线，按 SUP 表 verbatim。
 8. 前立面建-轴线 y0 重线（与 AD Y0 重叠）：两条皆画（重叠无视觉差）。
 
-## 7 可复跑机查（只读，仓库根）
+## 7 D3 轴号覆盖检查修复（盲测前拦截，Phase 3 潜 bug）
+
+- 发现：`review_drawing.py` D3 读 `texts{A-AXIS-NUM}`（TEXT 实体），但轴号系 `_AXISO` 插入属性
+  （且属性层随定义为 A-ANNO-TEXT），正确出图必 D3 FAIL；且期望集恒为 19 全集，立面/山墙量子集恒 FAIL。
+  盲测 CP1 即挂，属阻塞性工具 bug（fixtures 从未带 --spec 跑过 D3，故潜伏）。
+- 修复：D3 改读 `entities Insert`（block=_AXISO）attribs TAG=A 值（TEXT 并入兼容）；
+  加 `--sheet` 参数定期望子集（山墙 {A,C}、正/后立面数字轴 16、屋面/地面 19 全集，缺省全集）；
+  `_AXISO` 非 A-AXIS-NUM 层报 D3-LAYER WARN（不拦截）。
+- 验证：6 源图（只读）D3 全 PASS（2/2/19/18⊇16/16/19）；fixtures nospec 输出与入库日志逐行一致；
+  arch-review SKILL 表三 D3 行＋arch-draw SKILL CP 调用（加 `--sheet`）同步；prompt §B.2 同步。
+  盲测 agent 已发 follow-up 补丁通知（场景 A 进行中，未及 CP，不影响）。
+
+## 8 可复跑机查（只读，仓库根）
 
 ```bash
 cadcraft-cli run "inputs/功能辅房/功能车间-屋面.dxf" --cmd 'entities {"type":"Line","limit":200}'

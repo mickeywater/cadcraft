@@ -61,7 +61,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 | 检查点 | 覆盖段 | 联动动作 |
 |---|---|---|
-| CP1 | S1+S2 | `inspect_drawing` + `render` 目检 + `review_drawing.py`（带 `--spec`） |
+| CP1 | S1+S2 | `inspect_drawing` + `render` 目检 + `review_drawing.py`（带 `--spec --sheet <英文图名>`） |
 | CP2 | +S3+S4 | 同上 |
 | CP3 | +S5 | 同上 |
 | CP4 | +S6+S7（终图） | 同上 + Render 自检表 R1–R6（arch-review SKILL §2） |

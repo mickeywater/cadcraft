@@ -53,7 +53,7 @@ description: Review building-spec.yaml before drawing (Tier B base checks + Tier
 ### Tier D：图面几何检查（常跑，不依赖 library/）
 
 - D1 零杂层、D2 零跳过、D4 标注样式存在：无条件执行（定义见 §3 表三）。
-- D3 轴号覆盖：带 `--spec` 时执行；不带 → `SKIP-待输入`（写明缺 `--spec`）。
+- D3 轴号覆盖：带 `--spec --sheet <英文图名>` 时执行；不带 `--spec` → `SKIP-待输入`（写明缺 `--spec`）。
 - 任一 `FAIL` → 总 verdict `BLOCKED`。
 
 ### Tier C-plot：制图国标抽检（library/ 门控，C3 定义见 §3 表二）
@@ -148,7 +148,7 @@ PDF 投放时条款定位写 `（<file> p.<页码>）`。
 |---|---|---|---|---|
 | D1 | `entities` 全量图层 | 实体图层 ⊆ mapping-schema.json 图层全集 | ≥1 个杂层实体（列杂层名+计数） | 无（空库照跑） |
 | D2 | `info` | `skipped.count == 0` 且 `readNotes == []` | 任一不合 | 无 |
-| D3 | `texts{A-AXIS-NUM}` + `--spec` 轴表 | 图面轴号文字 ⊇ spec 数字+字母轴 id 全集 | 缺任一编号 | 不带 `--spec` → `SKIP-待输入` |
+| D3 | `_AXISO` 属性（`entities Insert` attribs TAG=A；TEXT 式轴号并入兼容）+ `--spec` 轴表 | 图面轴号值 ⊇ 期望子集（`--sheet` 决定：山墙 {A,C}、正/后立面数字轴全集、屋面/地面 19 全集；缺省全集） | 缺任一期望编号 | 不带 `--spec` → `SKIP-待输入`；`_AXISO` 非 A-AXIS-NUM 层 → `D3-LAYER` WARN（列前 6 个） |
 | D4 | `dimstyle.list` | 含 `_TCH_ARCH&&150` | 缺失 | 无 |
 
 ## 4 未覆盖项（诚实缺口，不硬填）

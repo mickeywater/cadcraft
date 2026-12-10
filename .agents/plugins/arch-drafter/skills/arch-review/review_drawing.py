@@ -2,9 +2,11 @@
 """arch-review 图面校对器（Tier D + Tier C-plot C3），随 skill 进版本（E1）。
 
 用法：python3 skills/arch-review/review_drawing.py <drawing.dxf>
-         [--spec building-spec.yaml] [--library-root PATH]
+         [--spec building-spec.yaml] [--sheet <英文图名>] [--library-root PATH]
 退出码：0=PASS，1=BLOCKED。SKIP-*/NEEDS-REVIEW 不阻塞，但须入运行记录。
 口径：SKILL.md §3 表二(C3)/表三；依赖 cadcraft-cli 在 PATH 上。
+D3（Phase 5 修正）：读 _AXISO 插入属性（entities attributes），不用 TEXT；
+--sheet 决定期望子集（山墙 {A,C}、正/后立面数字轴全集、屋面/地面全集 19；缺省全集）。
 """
 import json
 import subprocess
@@ -56,11 +58,15 @@ def main():
         return 0
     dxf = Path(args[0])
     spec = None
+    sheet = None
     lib_root = DEFAULT_LIBRARY
     i = 1
     while i < len(args):
         if args[i] == "--spec" and i + 1 < len(args):
             spec = yaml.safe_load(open(args[i + 1]))
+            i += 2
+        elif args[i] == "--sheet" and i + 1 < len(args):
+            sheet = args[i + 1]
             i += 2
         elif args[i] == "--library-root" and i + 1 < len(args):
             lib_root = Path(args[i + 1])
@@ -111,13 +117,42 @@ def main():
     else:
         rec("D4", "FAIL", f"缺_TCH_ARCH&&150，实有{sorted(names)}")
 
-    # ---- D3 轴号覆盖（需 --spec）----
+    # ---- D3 轴号覆盖（需 --spec；Phase 5 修正：读 _AXISO 属性＋按 --sheet 取子集）----
     if spec is None:
         rec("D3", "SKIP-待输入", "缺 --spec，不判分")
     else:
-        want = {a["id"] for a in spec["axes_structure"]["numbered_axes"]}
-        want |= {a["id"] for a in spec["axes_structure"]["lettered_axes"]}
+        numbered = {a["id"] for a in spec["axes_structure"]["numbered_axes"]}
+        lettered = {a["id"] for a in spec["axes_structure"]["lettered_axes"]}
+        if sheet in ("gable-elevation-1", "gable-elevation-2"):
+            want = {"A", "C"}
+        elif sheet in ("front-elevation", "rear-elevation"):
+            want = set(numbered)
+        else:
+            want = set(numbered) | set(lettered)
         got = set()
+        offlayer = []
+        offset = 0
+        while True:
+            r = cli_cmd(dxf, f'entities {{"type": "Insert", "limit": 500, "offset": {offset}}}')
+            total_n = r.get("count", 0)
+            ents = r.get("entities", [])
+            for e in ents:
+                g = e.get("geometry", {})
+                if g.get("block") != "_AXISO":
+                    continue
+                if e.get("layer") != "A-AXIS-NUM":
+                    ins = g.get("insert", {})
+                    offlayer.append(f'{e.get("layer")}@({ins.get("x")},{ins.get("y")})')
+                for a in g.get("attribs", []) or []:
+                    if isinstance(a, dict) and a.get("tag") == "A":
+                        tx = a.get("text", a.get("value", ""))
+                        if isinstance(tx, dict):
+                            tx = tx.get("value", "")
+                        got.add(str(tx or "").strip())
+            offset += len(ents)
+            if offset >= total_n or not ents:
+                break
+        # 兼容：TEXT 式轴号（若有）并入
         offset = 0
         while True:
             r = cli_cmd(dxf, f'texts {{"layer": "A-AXIS-NUM", "limit": 500, "offset": {offset}}}')
@@ -127,11 +162,14 @@ def main():
             offset += r.get("returned", 0)
             if offset >= total_t or not r.get("texts"):
                 break
+        got.discard("")
+        if offlayer:
+            rec("D3-LAYER", "WARN", f"_AXISO 非 A-AXIS-NUM 层{len(offlayer)}个：{offlayer[:6]}")
         miss = sorted(want - got)
         if miss:
-            rec("D3", "FAIL", f"缺轴号{miss}（图面{sorted(got)}）")
+            rec("D3", "FAIL", f"缺轴号{miss}（图面{sorted(got)}，期望{sorted(want)}，sheet={sheet}）")
         else:
-            rec("D3", "PASS", f"轴号全覆盖（{len(want)}个）")
+            rec("D3", "PASS", f"轴号覆盖（{len(want)}个期望全命中，图面{len(got)}个，sheet={sheet}）")
 
     # ---- C3 制图国标抽检（门控）----
     index = yaml.safe_load(open(lib_root / "index.yaml"))

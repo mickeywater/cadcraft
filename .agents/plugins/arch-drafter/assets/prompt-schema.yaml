@@ -5,8 +5,9 @@
 # 上游依据：benchmarks/workshop-annex/source-analysis.md（6 张原图反向提炼），
 #           assets/mapping-schema.md（图元画法，绘图层引用，本文件只引用不重复）。
 # 实例：benchmarks/workshop-annex/building-spec.yaml（Grill 模拟产出，须通过结构校验）。
-# 版本：0.2.0（Phase 2 品味返工：E5 百叶结构化 paint_spec、E7 wall_ref 必填+哨兵、
-#   E8 fire_note 引用化、E10 类别 enum 化、R2 缺键口径修正、R5b/R5c；见 prompt-schema.md §6）。
+# 版本：0.3.0（Phase 4：D10 沟宽默认 500、D11 编号间距默认 390；见 prompt-schema.md §6）。
+#   v0.2.0（Phase 2 品味返工：E5 百叶结构化 paint_spec、E7 wall_ref 必填+哨兵、
+#   E8 fire_note 引用化、E10 类别 enum 化、R2 缺键口径修正、R5b/R5c）。
 # ---------------------------------------------------------------------------
 # 数字口径（全文件统一，T1 教训）：
 #   - 长度 / 坐标 / 尺寸：毫米（mm），整数优先，小数至多 1 位；与 template.dxf 一致。
@@ -21,10 +22,10 @@
 # ---------------------------------------------------------------------------
 
 schema: prompt-schema
-version: "0.2.0"
+version: "0.3.0"
 
 # building-spec.yaml 顶层形态（校验锚点）：
-#   spec_version: "0.2.0"   # 必填，须等于本文件 version
+#   spec_version: "0.3.0"   # 必填，须等于本文件 version
 #   schema: prompt-schema   # 必填，固定值
 #   project: {...}          # 域 1，必填
 #   axes_structure: {...}   # 域 2，必填
@@ -656,8 +657,9 @@ domains:
           offset_mm:
             type: number
             required: false
-            default: null
-            description: "编号距洞口偏移（mm；源 3 处无一致规律，统一间距 Phase 4 定，本版填 null）。"
+            unit: mm
+            default: 390
+            description: "编号距洞口偏移（mm；D11：源 3 处实测 390.1/388.5/388.5 众数 390，编号基线至洞口上沿）。"
       # 校验：doors + windows 至少一项非空（纯墙体建筑须经用户确认，Grill 记录豁免理由）。
 
   # ===========================================================================
@@ -768,7 +770,7 @@ domains:
         type: list
         required: false
         default: []
-        description: "排水沟表（0.9.0 缺口：源层空无依据，字段照建，画法 Phase 4 定）。"
+        description: "排水沟表（画法见 mapping-schema §6.4：500 宽带 + 斗居中心线，落 A-ROOF-DRAIN）。"
         items:
           type: map
           fields:
@@ -794,8 +796,9 @@ domains:
             width_mm:
               type: integer
               required: false
-              default: null
-              description: "沟宽（mm；源无依据，Phase 4 定，本版填 null 或用户指定）。"
+              unit: mm
+              default: 500
+              description: "沟宽（mm；D10：源中区内沟与北檐沟双处实测 500）。"
 
   # ===========================================================================
   # 域 7：设备洁具与图面注记（equipment_annotations）
@@ -871,7 +874,8 @@ domains:
               items:
                 type: number
         # workshop-annex 实例：A-FIXT-01×7（X=16600/20100 两列）+A-FIXT-06×1 有实点已收敛；
-        #   A-FIXT-02×4/03×2/04×4/05×3/07×3 共 16 台点位无源值，按 §7 入未收敛项（F1），原图全量 24 台。
+        #   Phase 4 回填 A-FIXT-02×3/05×3/07×3 共 9 台（F2 calc，见 fixtures-f2-survey.md §3）；
+        #   A-FIXT-02×1/03×2/04×4 共 7 台无均布结构待裁决（survey §4），原图全量 24 台。
       fire_equipment:
         type: list
         required: false
@@ -984,12 +988,12 @@ domains:
 # =============================================================================
 # 顶层校验规则（结构校验脚本依据，与 prompt-schema.md §5 一致）
 # -----------------------------------------------------------------------------
-# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.2.0"）；
+# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.3.0"）；
 #    7 域齐全（project / axes_structure / elevations / zones_envelope /
 #    openings / roof_drainage / equipment_annotations），无多余顶层键。
 # R2 必填（v2，E5 口径修正）：required=true 不得缺失、不得为 null；required=false 缺键时：
 #    有非空 default→用默认通过，无 default 键→允许缺键（=无）通过，
-#    仅 default 显式 null 者（offset_mm/width_mm/size_mm/apron_width_mm）须显式给值或 null。
+#    仅 default 显式 null 者（size_mm/apron_width_mm）须显式给值或 null。
 #    required=false 值为 null 一律允许（显式空）。
 # R3 类型：string / number（int 或 float 皆可）/ integer（bool 不算 integer）/
 #    boolean / enum（值须在 enum 表内）/ list / map；number 字段若带 unit，

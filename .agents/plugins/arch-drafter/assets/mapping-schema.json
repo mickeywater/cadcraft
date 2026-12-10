@@ -1522,7 +1522,7 @@
     "C6 rear 建-轴线 7 wipeouts are 1430x1430 WINDOW masks (Y1035-2465), not axis-bubble masks -> A-WIND.",
     "C7 A-ANNO-ROOM (Color 40) added beyond TASK S3 frame per report S12.8 (independent text layer for room names)."
   ],
-  "maturity_note": "0.9.0 gaps: A-INSL pattern, gutter method (functional); tag spacing, title axis-number height (parametric, Phase 4); .pat files undelivered; all else frozen",
+  "maturity_note": "0.9.0 + Phase 4: gutter method CLOSED (twin-line 500 band, drains on centerline), tag spacing 390 CLOSED, title axis-note height 750 conventional (pending user confirm), .pat drop-in interface specified; REMAINING: 7 true patterns pending drop-in/ruling (see pat-source-survey.md); bump to 1.0 when closed",
   "linetype_pseudo_entries": [
     "ByBlock",
     "ByLayer"

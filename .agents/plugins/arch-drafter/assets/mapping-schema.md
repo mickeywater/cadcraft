@@ -4,7 +4,7 @@
 - 依据：`benchmarks/workshop-annex/source-analysis.md`（Phase 0，929 行）+ Phase 1 抽取探针（merge-table.json、.tmp/ev 目检）。
 - 版本：0.9.0（Phase 4 部分闭环：排水沟画法已定稿（§6.4）、门窗编号统一间距 390（§6.3）、
   图题起止轴号字高 750 约定值待哥确认（§6.6）、.pat 投放接口已写死（§5.4）；
-  残缺口：7 种真图案待投放/裁决（见 benchmarks/workshop-annex/pat-source-survey.md），收齐后升 1.0；
+  残缺口：7 种真图案待用户投放（已裁决，见 benchmarks/workshop-annex/pat-source-survey.md §2），收齐后升 1.0；
   除所列外其余冻结）。单位：毫米（INSUNITS=0 沿用原图，数值即 mm；LTSCALE=100，LUNITS=2 小数，LUPREC=0）。
 
 ## 1 总则（MCP 绘图铁律）
@@ -36,7 +36,7 @@
 | A-ROOF-DRAIN | 4 Cyan | Continuous | 排水沟/雨水斗/落水管/溢流口 |
 | A-SITE | 144 | Continuous | 散水/室外地坪/看线/台阶 |
 | A-HATCH | 9 | Continuous | 通用填充 |
-| A-INSL | 252 | Continuous | 保温构造（岩棉 Hatch 重画，图案占位 0.9.0） |
+| A-INSL | 252 | Continuous | 保温构造（岩棉 Hatch 重画，图案待投放） |
 | A-DETL | 3 Green | Continuous | 节点细部/辅助线 |
 | A-EQPM | 7 White | Continuous | 暖通/消防设备（VRF 机组/垫座/管/留洞） |
 | A-FIXT | 8 | Continuous | 洁具 |
@@ -202,18 +202,19 @@ STANDARD 保留零引用。
 
 ANSI37（scale 25，立面密点）/ ANSI33（20/120/200）/ ANSI32（20 屋脊/百叶）/ SOLID / LINE（20）/ MUDST（50）/
 碎沙（20）/ 纤维材料（50）/ 多孔材料（75/100，PUB 区）/ 能通行的沼泽地（97.5）。
-注意（0.9.0 占位声明，Phase 4 修订）：7 种真图案待投放——5 种源命名（MUDST/碎沙/纤维材料/
+注意（0.9.0 待投放声明，Phase 4 修订）：7 种真图案待投放——5 种源命名（MUDST/碎沙/纤维材料/
 多孔材料/能通行的沼泽地，非引擎内置）+ 2 种 LinePat 转制（岩棉板→`ARCH_INSL`、波浪线→`ARCH_WAVE`）。
-A-INSL 保温图案未定稿（暂用 ANSI32 s100 占位，仅验证层色）；波浪线 Hatch（A-WALL，间距 148mm）
-图案亦待投放（暂用 LINE s20 占位）。合法来源穷尽无果（见 pat-source-survey.md），严禁逆向编造。
+A-INSL 保温图案未定稿（Phase 1 验证卡曾暂用 ANSI32 s100 验层色，系历史做法；生产图禁占位，
+见下）；波浪线 Hatch（A-WALL，间距 148mm）图案亦待投放。合法来源穷尽无果
+（见 pat-source-survey.md），严禁逆向编造。
 投放接口（已写死）：文件 `assets/patterns/arch-drafter.pat`（单文件多图案，源名原样保留）；
 加载 `hatch {patternFile, pattern, scale}` 或 `hatch.patterns {file}` 预加载（机制已实测）；
 scale 取本节源实测值（多孔 75/100、碎沙 20、纤维 50、MUDST 50、沼泽 97.5；岩棉/波浪按间距
 51.4/148 折算，投放验收时定）；验证口径 R4（1000 框线数差 ≤2）。
-缺图案时生产画法：画精确边界 + 内置图案临占位 + 运行记录逐项声明；投放后
-`hatchedit {pattern: <真图案>}` 原位替换，复验 R4。占位须逐项入运行记录，
-真图案到位前 R4②（线数）不判通过；投放验收入库 7 项标准见 pat-source-survey.md §3，
-Phase 5 三联以真图案复验为准。
+缺图案时生产画法：只画精确边界（多段线闭合环，落对应图层），不套用任何近似图案
+（错图案≈编造，总管裁决 T8）；运行记录逐项声明待投放；投放后按边界画 hatch +
+真图案，复验 R4。真图案到位前 R4①②皆不判通过（无 hatch 无包络，如实挂起）；
+投放验收入库 7 项标准见 pat-source-survey.md §3，Phase 5 三联以真图案复验为准。
 
 ## 6 MCP 标准画法（按构件）
 
@@ -233,7 +234,7 @@ Phase 5 三联以真图案复验为准。
 1. A-WALL：平面墙双线（Cyan），`line/plline`；立面墙身线同层（源白色收敛为 Cyan）。
 2. A-INSL（252）：岩棉 Hatch。起点＝墙段首笔起点（墙线第一点），方向＝墙走向，间距 51.4mm（X 众数 51.3~51.6）；
    波浪线 Hatch（间距 148mm，众数 147.7~150.0）画在 A-WALL。图案名 `ARCH_INSL`/`ARCH_WAVE`，
-   真图案待投放（§5.4 接口；占位规则见 arch-draw SKILL），投放前按 §5.4 占位画法执行。
+   真图案待投放（§5.4 接口；缺图案规则见 arch-draw SKILL），投放前只画精确边界（§5.4）。
    禁止插入 $LinePat$（已删）。多段线边界 + `hatch {handles, pattern, scale}` 表达。
 3. 轻质隔墙 A-WALL-PART（Yellow）单线。
 
@@ -337,4 +338,6 @@ Phase 5 三联以真图案复验为准。
   源中区内沟 y4250/y4750 与北檐沟 y8500/y9000 双处实测）；门窗编号统一间距 390
   （§6.3：源 3 处基线 gap 390.1/388.5/388.5 众数）；图题起止轴号字高 750 约定值待哥确认
   （§6.6）；真图案名补 `ARCH_INSL`/`ARCH_WAVE` + `.pat` 投放接口写死（§5.4，
-  穷尽记录见 pat-source-survey.md）。残缺口：7 种真图案待投放/裁决，收齐后升 1.0。
+  穷尽记录见 pat-source-survey.md）。残缺口：7 种真图案待用户投放（已裁决，见 pat-source-survey.md §2），收齐后升 1.0。
+- 0.9.0 + Phase 4 品味返工（T8）：缺图案生产口径改为只画精确边界（禁占位图案，
+  错图案≈编造）；R4①②真图案到位前皆不判通过。

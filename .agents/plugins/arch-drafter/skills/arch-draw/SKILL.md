@@ -36,7 +36,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 | S1 | 轴网（通长线 + 气泡短线 + 轴号） | A-AXIS / A-AXIS-NUM | mapping §6.1；缺号按原样不补 |
 | S2 | 柱墙幕墙（柱 + 墙双线 + 竖挺/入口） | S-COLS / A-WALL / A-CURT | mapping §6.2–6.3/§6.5 |
 | S3 | 门窗洞口（插块 + 编号 + 洞口叉/遮罩） | A-DOOR / A-WIND / A-ANNO-SYMB | mapping §6.3；编号 `_TCH_WINDOW` 446.25，洞口上方居中，间距取 `label_rule.offset_mm` |
-| S4 | 填充保温（通用填充 + 岩棉/波浪 Hatch） | A-HATCH / A-INSL / A-WALL | mapping §6.2/§5.4；真图案缺失时画精确边界 + 内置图案占位 + 运行记录声明（见本 skill §.pat） |
+| S4 | 填充保温（通用填充 + 岩棉/波浪 Hatch） | A-HATCH / A-INSL / A-WALL | mapping §6.2/§5.4；真图案缺失时只画精确边界、不套用任何近似图案（错图案≈编造）+ 运行记录声明待投放（见本 skill §.pat） |
 | S5 | 屋面排水/设备洁具（屋脊 + 沟斗管口 + VRF + 洁具） | A-ROOF / A-ROOF-DRAIN / A-EQPM / A-FIXT | mapping §6.4/§6.5；沟画法见下 |
 | S6 | 尺寸/标高/轴号/文字（标注 + 标高 + 房名 + 说明） | A-ANNO-* | mapping §6.6；样式 `_TCH_ARCH&&150`，字高三档 |
 | S7 | 图框图签 + 室外地坪/散水/看线/台阶 | A-FRAM / A-SITE | mapping §6.6 |
@@ -79,11 +79,33 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 - P-STEP：每步结束必须有脚本输出（PASS 行）或检查点记录为证；口头"画完了"不算过。
 - P-CP：CP1–CP4 逐个放行；跳过检查点画下一段视为违规，回退重验。
 - P-COUNT：script 批量生成数 == 锚点项数；inspect 图层实体归属 100% 标准图层。
-- P-0MM：跨图轴网/标高/洞口取自同一锚点表；任两图同名轴坐标差 ≠0 即 FAIL。
+- P-0MM：跨图轴网/标高线取自同一锚点表；一致性跑跨图 diff，不口头断言
+  （仓库根执行；`anchor.json` 为 `build_anchor.py --out` 产物）：
+  ```bash
+  python3 .agents/plugins/arch-drafter/benchmarks/workshop-annex/draw-evidence/scripts/xdiff.py .tmp/anchor.json \
+    ground-floor-plan=outputs/ground-floor-plan.dxf roof-plan=outputs/roof-plan.dxf \
+    front-elevation=outputs/front-elevation.dxf rear-elevation=outputs/rear-elevation.dxf \
+    gable-elevation-1=outputs/gable-elevation-1.dxf gable-elevation-2=outputs/gable-elevation-2.dxf
+  ```
+  每图机查 A-AXIS 归一集 vs 锚点期望集（含 applies_to 本图的无号轴）双向比对；
+  `XDIFF: PASS`（6 图全过）才算过，任一漂移即 FAIL。夹具演示见
+  `draw-evidence/`（xdiff-a/b 通过、xdiff-c-neg 准确拦截）。
 - 拦截-1（停 + 修图复验）：validate/anchor/review 任一 FAIL/BLOCKED；生成数不符；杂层实体。
 - 拦截-2（停 + 挂卡，不擅改）：spec 与画法矛盾（如沟宽 null 且 schema 无默认、F2 重算不符、
-  斗无沟可落、图案缺 .pat 又无占位口径）；挂卡写明冲突项 + 实测值 + 候选项。
-- WARN 处理：WARN 不拦截，但须逐条入运行记录；同一 WARN 在 6 张图重复出现须升级为待修项。
+  斗无沟可落）；挂卡写明冲突项 + 实测值 + 候选项。图案缺 `.pat` 不拦截：
+  按只画边界口径执行（S4），运行记录声明待投放。
+- WARN 处理：WARN 不拦截，但须逐条入运行记录；运行记录按图落盘
+  `run-<英文图名>.log`（脚本输出全文粘入）。升级判定不人工数记录，跑聚合命令：
+  ```bash
+  ls run-*.log >/dev/null 2>&1 || { echo "无运行记录"; exit 2; }
+  for f in run-*.log; do
+    { grep -hoE '\[WARN\] [A-Za-z0-9-]+' "$f" | sed 's/\[WARN\] //';
+      grep -hoE '^\[[A-Za-z0-9-]+\] (WARN|PENDING-待实点)' "$f" | tr -d '[]' | awk '{print $1}';
+      grep -c '! WARNING' "$f" | awk '$1>0{print "R5c"}'; } | sort -u
+  done | sort | uniq -c | awk '$1==6{print "待修项:", $2}'
+  ```
+  同一检查 ID 在 6 份记录中全出现（计数==6）→ 升级为待修项：
+  修 spec/画法/脚本口径后 6 图重验；计数<6 的 WARN 留记录备查。
 
 ## 自带脚本（随 skill 进版本）
 
@@ -107,11 +129,29 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 - 加载：`hatch {patternFile: "assets/patterns/arch-drafter.pat", ...}` 或
   `hatch.patterns {file: ...}` 预加载；scale 取 mapping §5.4 各图案源实测 scale。
 - 验证：加载后画 sample 边界 hatch → render 目检 + R4 口径（1000 框线数差 ≤2）即 ACCEPT。
-- 缺图案时：画精确边界 + 内置图案临占位 + 运行记录逐项声明占位图案名；
-  `.pat` 投放后用 `hatchedit {pattern: <真图案>}` 原位替换，复验 R4。
+- 缺图案时：只画精确边界（多段线闭合环，落对应图层），不套用任何近似图案
+  （错图案≈编造）；运行记录逐项声明待投放；投放后按边界画 hatch + 真图案，复验 R4。
+
+## 覆盖面（画什么 / 不画什么 + 判定方法）
+
+画（prompt-schema v0.3.0 七域内 + mapping 有画法）：
+单栋单层工业建筑——轴网/标高/房间/外墙+保温/隔墙/幕墙（§4 四块）/
+门窗（有块洞口 + 百叶 `paint_spec`）/屋面坡度 + 斗/管/口/直线沟/
+VRF + 冷媒管/洁具（七块）/留洞/散水地坪/图题注记；图元限 24 层/21 块/
+ZYWK + 446.25/`_TCH_ARCH&&150`/引擎内置填充。
+
+不画（超覆盖面 → 运行记录"未覆盖项"，逐条记理由，不硬画）：
+多层/曲面/斜轴网/异形沟（只画直线沟）/线画洞口编号（DFR-1 类无块洞口，
+待 schema 扩展）/新块新层/真图案未投放的 hatch（只画边界，T8）。
+
+判定方法（脚本优先，检查表兜底）：
+1. `validate_spec.py` 报 R4"未定义字段" → 超面（机判）。
+2. 块名未命中 template 21 块 → R5 拦截 → 超面（机判）。
+3. 上两条皆过但 mapping §6 无画法 → 人工三问（prompt 有字段？mapping 有块？
+   §6 有画法？任一无 → 未覆盖项，记哪一问挂住）。
 
 ## 回退与边界
 
-- 同一错误连续 3 次即停：向调用方汇报，不硬试（总管红线）。
+- 同一错误连续 3 次即停，见 rules/AGENTS.md §5 红线。
 - 超出覆盖面（多层/曲面/新图元）：只画覆盖面内项，超面逐条记"未覆盖项"，不硬画。
 - 模板/映射/契约三者冲突时停手挂卡，不得自选口径；版本以各文件头 `version` 行为准。

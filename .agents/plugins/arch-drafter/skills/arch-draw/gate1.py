@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """arch-draw 存盘前门禁一自查器（Step 5 存盘关口），随 skill 进版本。
 
-用法：python3 skills/arch-draw/gate1.py <drawing.dxf>
+用法：python3 .agents/plugins/arch-drafter/skills/arch-draw/gate1.py <drawing.dxf>
 G1 零杂层：全量实体图层 ⊆ mapping-schema.json 图层全集（杂层 FAIL 列名+计数）。
 G2 零跳过：info skipped.count==0 且 readNotes==[]。
 G3 标注样式：含 _TCH_ARCH&&150。

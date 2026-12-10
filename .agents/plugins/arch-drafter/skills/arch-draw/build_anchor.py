@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """arch-draw 锚点表生成/校验器（Step 1：先算表再画图），随 skill 进版本。
 
-用法：python3 skills/arch-draw/build_anchor.py <building-spec.yaml> [--out anchor.json]
+用法：python3 .agents/plugins/arch-drafter/skills/arch-draw/build_anchor.py <building-spec.yaml> [--out anchor.json]
 P0：先跑 arch-grill/validate_spec.py（FAIL 则直接 ANCHOR: FAIL(P0)，不往下走）。
 A1 轴网锚点：id->mm 归并（重复 id 则 FAIL；单调性归 review 判）。
 A2 标高锚点：m->mm 归并 + 立面 Y 向轴线缺省生成。

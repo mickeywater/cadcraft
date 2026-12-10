@@ -399,7 +399,7 @@ zones_envelope:
       applies_to: all
 
 openings:
-  doors:  # user（5 组 10 樘逐条报点位；隔墙门 wall_ref 取 INTERIOR 哨兵 E7；MQ1/MQ2/MD1824 洞口待定，本轮未进表）
+  doors:  # user（5 组 10 樘逐条报点位；隔墙门 wall_ref 取 INTERIOR 哨兵 E7；延期项 DFR-1：MQ1/MQ2/MD1824 为线画洞口/幕墙编号、无块实例，spec 无 LINE-opening 表达，缺 prompt-schema 扩展+用户确认洞口归属，Phase 5 回修时定）
     - mark: M1024
       width_mm: 1000
       block: A-DOR-01
@@ -606,7 +606,7 @@ equipment_annotations:
     - {block: A-FIXT-04, at: [19850, 5075], scale: [0.8, 0.8]}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（盥洗区）
     - {block: A-FIXT-04, at: [18300, 8500], scale: [-1, 1]}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（中顶）
   fire_equipment: []  # user（无）
-  reserved_holes:  # user 口述"C 墙 6 个留洞均布" + calc F2(10000,17000,6) 展点位经确认；洞尺寸待定 null
+  reserved_holes:  # user 口述"C 墙 6 个留洞均布" + calc F2(10000,17000,6) 展点位经确认；延期项 DFR-2：洞尺寸无源值（源无统一量），缺用户指定，v0.3.0 仍待定 null，后票定
     - {at: [10000, 9150], size_mm: null}
     - {at: [27000, 9150], size_mm: null}
     - {at: [44000, 9150], size_mm: null}
@@ -614,7 +614,7 @@ equipment_annotations:
     - {at: [78000, 9150], size_mm: null}
     - {at: [95000, 9150], size_mm: null}
   site:
-    apron_width_mm: null  # 待定（用户未定，已告知 Phase 4 定）
+    apron_width_mm: null  # 延期项 DFR-3：散水宽用户未定（Phase 4 未排入，未定），缺用户指定，后票定
     ground_line: true  # D9
     steps:  # user（后立面台阶 1 条）
       - {at: [102500, 0]}

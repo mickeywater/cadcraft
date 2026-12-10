@@ -44,10 +44,11 @@
   5. 目检：render 裁图与源基准同区对照，风格一致、无错乱。
   6. scale 对账：hatch scale 与 mapping §5.4 源实测值一致。
   7. 记录：投放来源（用户何时提供/何文件）+ 本 7 项证据写入运行记录。
-- 缺图案时生产画法：画精确边界 + 内置图案临占位 + 运行记录逐项声明；投放后
-  `hatchedit {pattern: <真图案>}` 原位替换，复验 R4。
-- 机制证据：`patternText` 自定义 45° 图案在 template.dxf 上一次跑通并渲染正确
-  （Phase 4 自测，产物留 `.tmp/pat-if-test.png`，测试图案 `TESTDIAG` 不进版本）。
+- 缺图案时生产画法：只画精确边界（多段线闭合环，落对应图层），不套用任何近似图案
+  （错图案≈编造）；运行记录逐项声明待投放；投放后按边界画 hatch + 真图案，复验 R4。
+- 机制证据（进版本）：`benchmarks/workshop-annex/draw-evidence/`——`scripts/pat-if-test.sh`
+  （完整再生指令）+ `renders/pat-if-test.png`（45° 渲染）+ `logs/pat-if-test.log`
+ （hatch 建成输出全文）；测试图案 `TESTDIAG` 仅机制验证，不冒充真图案。
 
 ## 4 可复跑机查（只读）
 ```bash

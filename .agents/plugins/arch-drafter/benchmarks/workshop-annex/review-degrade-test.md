@@ -1,6 +1,6 @@
 # 验证记录 2：空 library 优雅降级测试（arch-review Phase 3）
 
-- 日期：2026-12-10；执行：分支 openchamber/phase3-library-review @ 737de11。
+- 日期：2026-12-10；执行：分支 openchamber/phase3-library-review @ ad0fe3c。
 - 工具：cadcraft-cli 0.21.0 (8c0f7658a3cadea9c9b303bd1cc80b5108328bc6)、agy 1.5.28。
 - 前置：`library/index.yaml` 6 槽位 `status` 全 `missing`、`file` 全 `null`（交付态，未投放）。
 - 证据（进版本）：`benchmarks/workshop-annex/review-evidence/logs/`（完整 log）+ `dxf/review-pass.dxf`。

@@ -1,6 +1,6 @@
 # 验证记录 1：故意违规拦截测试（arch-review Phase 3）
 
-- 日期：2026-12-10；执行：分支 openchamber/phase3-library-review @ 737de11。
+- 日期：2026-12-10；执行：分支 openchamber/phase3-library-review @ ad0fe3c。
 - 工具：cadcraft-cli 0.21.0 (8c0f7658a3cadea9c9b303bd1cc80b5108328bc6)、agy 1.5.28。
 - 判定口径：SKILL.md §3（B1–B15/D1–D4/C1–C6）；总 verdict `BLOCKED` = 拦截成功。
 - 关键证据链：13 个违规 spec 的 P0（validate_spec.py）全部 `PASS`，
@@ -59,7 +59,7 @@
 | `review-pass.png` | PASS 闭合 | PASS 19 号齐全 | PASS 中文无乱码 | PASS（无填充构件） | PASS（门存在，机查 insert [5000, 0] 落南墙段内；测试图非 spec 生成，不判 spec 相等） | PASS 齐全 | PASS |
 | `review-fail.png` | PASS | FAIL（缺 19 号） | PASS | PASS（无填充构件） | PASS | PASS | BLOCKED |
 
-审查人：分支 openchamber/phase3-library-review @ 737de11；日期 2026-12-10；
+审查人：分支 openchamber/phase3-library-review @ ad0fe3c；日期 2026-12-10；
 PNG 由 §6 导出命令生成（`review-evidence/png/` 进版本，可直接对照）。
 
 ## 5 结论

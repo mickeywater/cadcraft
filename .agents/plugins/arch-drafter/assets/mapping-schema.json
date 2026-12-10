@@ -130,7 +130,7 @@
             "all6"
           ],
           "mode": "full",
-          "note": "incl 19 roof SOLID slope blocks + 1 ground"
+          "note": "incl 20 SOLID slope triangles (roof 19 + ground 1): right-triangles 60x450 vertical for 5%% texts / 450x60 horizontal for 0.5%% texts, 1:1 paired; full 19-coord table + orientation census in md S6.4.3"
         },
         {
           "name": "AA-DIM_LEAD",
@@ -1522,7 +1522,7 @@
     "C6 rear 建-轴线 7 wipeouts are 1430x1430 WINDOW masks (Y1035-2465), not axis-bubble masks -> A-WIND.",
     "C7 A-ANNO-ROOM (Color 40) added beyond TASK S3 frame per report S12.8 (independent text layer for room names)."
   ],
-  "maturity_note": "0.9.0 placeholder: A-INSL hatch pattern + .pat files pending Phase 4; all else frozen",
+  "maturity_note": "0.9.0 gaps: A-INSL pattern, gutter method (functional); tag spacing, title axis-number height (parametric, Phase 4); .pat files undelivered; all else frozen",
   "linetype_pseudo_entries": [
     "ByBlock",
     "ByLayer"

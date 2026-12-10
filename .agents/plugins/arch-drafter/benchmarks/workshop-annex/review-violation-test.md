@@ -62,6 +62,17 @@
 审查人：分支 openchamber/phase3-library-review @ ad0fe3c；日期 2026-12-10；
 PNG 由 §6 导出命令生成（`review-evidence/png/` 进版本，可直接对照）。
 
+### 4b R5 端到端 0mm 比对真测（Q2②）
+
+spec 真值（真品 `building-spec.yaml`）：`doors.MLC2442.instances[0].at = [2500, 9150]`。
+
+| DXF（`review-evidence/dxf/`） | 机查 insert（`entities {"layer": "A-DOOR"}`） | 与 spec 偏差 | R5 结论 |
+|---|---|---|---|
+| `r5-pass.dxf` | [2500.0, 9150.0]（A-DOR-01） | dx=0, dy=0 | PASS |
+| `r5-fail.dxf` | [2501.0, 9150.0]（A-DOR-01） | dx=1mm | FAIL（错位，记偏差值） |
+
+两向皆实测：0mm 放行、1mm 拦截，R5 细则"任一维 ≠0 即 FAIL"成立。命令见 §6。
+
 ## 5 结论
 
 - 故意违规 13（spec）+ 3（图面）+ 1（Tier C fixture）= 17 项拦截全部命中，无漏网、无误伤正例。
@@ -92,6 +103,10 @@ cadcraft-cli run $EV/dxf/review-pass.dxf --export .tmp/review-pass.png
 cadcraft-cli run $EV/dxf/review-fail.dxf --export .tmp/review-fail.png
 # R5 机查示例（取门插入点；预期 insert x=5000.0 y=0.0）
 cadcraft-cli run $EV/dxf/review-pass.dxf --cmd 'entities {"layer": "A-DOOR"}'
+# §4b R5 端到端（spec 真值 + 两向 insert；预期 dx=0 PASS / dx=1 FAIL）
+python3 -c "import yaml; d=yaml.safe_load(open('$SPEC')); print([it['instances'][0]['at'] for it in d['openings']['doors'] if it['mark']=='MLC2442'])"
+cadcraft-cli run $EV/dxf/r5-pass.dxf --cmd 'entities {"layer": "A-DOOR"}'
+cadcraft-cli run $EV/dxf/r5-fail.dxf --cmd 'entities {"layer": "A-DOOR"}'
 # 夹具再生（输出写 .tmp/，内容应与 evidence/ 一致）
 python3 $EV/scripts/mk_violation_specs.py
 python3 $EV/scripts/mk_test_dxf.py

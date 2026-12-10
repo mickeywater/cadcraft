@@ -70,11 +70,33 @@ description: Review building-spec.yaml before drawing (Tier B base checks + Tier
 | R1 | 轮廓完整 | 建筑外轮廓闭合，无缺边 | FAIL，记缺边位置 |
 | R2 | 轴网轴号 | 轴线通长不断线，轴号与 spec 数量一致 | FAIL，记缺号 |
 | R3 | 文字 | 无方框/问号乱码，无文字压线、重叠 | FAIL，截图记位置 |
-| R4 | 填充 | ①填充区边界与基准 PNG 重合、无漏填区 ②任取一填充区中心 1000×1000mm 框，相交填充线数与基准同框差异 ≤2 条（源：`inputs/功能辅房/` 6 张原图 + `benchmarks/workshop-annex/reference-renders/` 6 张基准 PNG 同名对照；真图案机查待 Phase 4；无填充构件时记 PASS 并注明） | FAIL，记漏填区/线数差 |
-| R5 | 构件 | 齐全且定位点与 spec `at` 偏差 0mm：任一构件任一维 ≠0 即错位。机查优先（`entities {"layer": "<构件层>"}` 取 `geometry.insert.{x,y}` 与 spec `at` 逐项比对，块类 A-DOOR/A-WIND/A-CURT/A-ROOF-DRAIN/A-EQPM/A-FIXT/S-COLS；线画构件以端点为准），目视只筛有无，争议以机查为准 | FAIL，记漏项/偏差值 |
+| R4 | 填充 | ①待审最大填充区包络与原图同区包络四边偏差全 0mm（机查，见 R4 细则）②1000 框线数差 ≤2 条（机查定位＋人工数线） | FAIL，记偏差边/线数差 |
+| R5 | 构件 | 齐全且 0mm：块类 insert 点任一维 ≠spec `at` 即错位；线类两端各与 spec from/to 任一维 ≠ 即错位（形状与清单见 R5 细则）。机查优先，目视只筛有无，争议以机查为准 | FAIL，记漏项/偏差值 |
 | R6 | 图框图签 | 图框、图题、比例注记齐全 | FAIL，记缺项 |
 
 自检表（含 PNG 路径 + 审查人 + 日期）粘入运行记录 `§Render` 节；任一不通过 → `BLOCKED`。
+
+R4 细则（取区/中心/容差/源对照，两人同判）：
+- 源（仓库相对路径全写，根不同）：原图 `inputs/功能辅房/<中文名>.dxf`（仓库根下，只读机查）；
+  基准 `.agents/plugins/arch-drafter/benchmarks/workshop-annex/reference-renders/<英文名>.png`
+  （插件目录下，目视对照）。中英名按 TASK.md §2 映射对应（抄表如下，禁止称"同名"）：
+  山墙2.dxf→gable-elevation-2.png、山墙1.dxf→gable-elevation-1.png、
+  功能车间-屋面.dxf→roof-plan.png、功能车间-后立面图.dxf→rear-elevation.png、
+  功能车间-正立面图.dxf→front-elevation.png、功能车间-地面.dxf→ground-floor-plan.png。
+- 取区：待审 DXF 内包络面积最大的 Hatch 区（`entities {"layer": "A-INSL"}` 与
+  `{"layer": "A-HATCH"}` 取 loops 顶点算包络面积，跨层比，最大者胜；并列取 handle 字典序最小）。
+  原图侧对同规则下该图的最大 Hatch 区（按 mapping-schema `legacy_layers` 溯源旧层）。
+- 中心：该区包络矩形几何中心（(xmin+xmax)/2, (ymin+ymax)/2），机查计算值为准，人工不得估读。
+- 容差：①包络四边（xmin/xmax/ymin/ymax）待审 vs 原图偏差全 0mm，任一边 ≠0 即 FAIL；
+  ②以机查中心为框心取 1000×1000mm 框（待审 PNG 与基准 PNG 同框），相交填充线数差 ≤2 条，
+  >2 即 FAIL。无填充构件时记 PASS 并注明；真图案机查待 Phase 4。
+
+R5 细则（机查形状与构件清单）：
+- 块类（`geometry.insert.{x,y}` vs spec `at`）：A-DOOR/A-WIND/A-CURT/A-ROOF-DRAIN/A-EQPM/A-FIXT/S-COLS。
+- 线类（两端都要：Line 取 `geometry.a`↔from、`geometry.b`↔to；Polyline 取首顶点↔from、末顶点↔to）：
+  beams（S-BEAM）、partition_walls（A-WALL-PART）、hvac_pipes（A-EQPM）。
+- gutters：只比沿墙向两端（from_mm/to_mm），横向定位 Phase 4 定，本版不判横向。
+- 任一端任一维偏差 ≠0mm 即 FAIL。
 
 ## 3 检查定义总表（什么算过：一次写清）
 
@@ -108,9 +130,9 @@ verdict 符号：`PASS` 通过；`FAIL` 拦截（总 verdict 置 `BLOCKED`）；
 | ID | 输入 | 槽位 | 空库行为 | 有文件行为（人工比对清单） |
 |---|---|---|---|---|
 | C1 疏散门 | `doors[]`（mark/width/instances） | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW：逐门抄 mark/width_mm/点位数量，在命中行定位净宽/数量/间距条款，逐门判定并按统一格式记录 |
-| C2 防火组合 | `building_class` + `fire_rating` | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW：抄两字段实测值，在命中行定位类别×耐火组合条款，判定组合允许性并按统一格式记录 |
+| C2 防火组合 | `building_class` + `fire_rating` | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW 五步：①抄两字段实测值 ②在命中行定位类别×耐火组合条款 ③列实测组合落矩阵哪行 ④允许→PASS(人工)/禁止→FAIL(人工)/无对应条款→记"无条款，转人工裁决"不擅判 ⑤按统一格式记录 |
 | C3 制图 | 图面实体 + `drawing_scale`/`label_rule`/`title_rule` | GB/T 50001 + GB/T 50104 | `SKIP-待规范` | NEEDS-REVIEW：用 entities/texts/dimstyle.list 取字高/线型/标注样式实测值，在命中行定位条款，逐项判定并按统一格式记录 |
-| C4 保温 | `insulation.material` | GB 51245 | `SKIP-待规范` | NEEDS-REVIEW：逐墙段抄 material 实测值，在命中行核对材料允许性与构造要求，逐墙段判定并按统一格式记录 |
+| C4 保温 | `insulation` + `finish_notes` | GB 51245 | `SKIP-待规范` | NEEDS-REVIEW：①逐墙段抄 id/along/material/hatch_spacing_mm ②抄 applies_to 归属该墙的 finish_notes 原文 ③核对材料允许性与构造要求 ④逐墙段按统一格式记录；厚度/层数 spec 无字段，记细项 SKIP-待扩展（缺字段名写明） |
 | C5 屋面排水 | `slopes/drains/overflows`（值+数量） | GB 50345（扩展槽） | `SKIP-待规范` | NEEDS-REVIEW：抄坡度值/斗数/溢流口数实测值，在命中行定位设置要求条款，逐项判定并按统一格式记录 |
 | C6 采光 | （需窗高，schema 无此字段） | GB 50033（扩展槽） | `SKIP-待规范` | `SKIP-待扩展`：缺 `windows[]` 高度字段，待 prompt-schema 扩展 |
 

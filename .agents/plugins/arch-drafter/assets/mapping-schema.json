@@ -49,7 +49,7 @@
       "color_name": "Green",
       "linetype": "Continuous",
       "purpose": "尺寸标注 (all 88 aligned dims)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-PUB_DIM",
           "entities": 88,
@@ -70,7 +70,7 @@
       "color_name": "White",
       "linetype": "Continuous",
       "purpose": "标高数值 (white numbers; triangles on A-ANNO-SYMB)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-文字",
           "entities": 39,
@@ -101,7 +101,7 @@
       "color_name": "Color 40",
       "linetype": "Continuous",
       "purpose": "房间名与图名 (orange; beyond TASK S3 per report S12.8)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-文字",
           "entities": 35,
@@ -121,7 +121,7 @@
       "color_name": "Green",
       "linetype": "Continuous",
       "purpose": "引线/符号/门窗编号/标高三角/坡度块",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-DIM_SYMB",
           "entities": 190,
@@ -190,7 +190,7 @@
       "color_name": "White",
       "linetype": "Continuous",
       "purpose": "做法说明/图题/坡度/注释正文 (white)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-DIM_LEAD",
           "entities": 213,
@@ -228,7 +228,7 @@
       "color_name": "Red",
       "linetype": "CENTER",
       "purpose": "轴网主线 (full-span grid lines)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AD-AXIS-AXIS",
           "entities": 61,
@@ -257,7 +257,7 @@
       "color_name": "Green",
       "linetype": "Continuous",
       "purpose": "轴号 (_AXISO bubbles + stubs grid-to-bubble)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-AXIS",
           "entities": 168,
@@ -283,7 +283,7 @@
       "color_name": "Yellow",
       "linetype": "Continuous",
       "purpose": "钢梁 (empty in source; reserved)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "建-梁-平面-钢梁",
           "entities": 0,
@@ -309,7 +309,7 @@
       "color_name": "Color 134",
       "linetype": "Continuous",
       "purpose": "柱间支撑 (empty in source; reserved)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "S-钢_柱间支撑",
           "entities": 0,
@@ -326,7 +326,7 @@
       "color_name": "Cyan",
       "linetype": "Continuous",
       "purpose": "柱 (steel + concrete + _FZH symbols)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "S-钢_钢柱",
           "entities": 38,
@@ -379,7 +379,7 @@
       "color_name": "Cyan",
       "linetype": "Continuous",
       "purpose": "主墙/外墙 (plan double-lines + elevation walls)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-WALL",
           "entities": 124,
@@ -435,7 +435,7 @@
       "color_name": "Yellow",
       "linetype": "Continuous",
       "purpose": "轻质隔墙",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "建-墙-轻质墙",
           "entities": 51,
@@ -452,7 +452,7 @@
       "color_name": "Color 140",
       "linetype": "Continuous",
       "purpose": "幕墙/竖挺/入口组合",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "建-幕墙",
           "entities": 52,
@@ -545,7 +545,7 @@
       "color_name": "Yellow",
       "linetype": "Continuous",
       "purpose": "门 (refs + leaves + plan opening X-marks)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-WINDOW",
           "entities": 10,
@@ -590,7 +590,7 @@
       "color_name": "Yellow",
       "linetype": "Continuous",
       "purpose": "窗/百叶 + 窗遮罩",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-WINDOW",
           "entities": 65,
@@ -656,7 +656,7 @@
       "color_name": "Color 21",
       "linetype": "Continuous",
       "purpose": "屋面/屋脊",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "建-屋面",
           "entities": 10,
@@ -683,7 +683,7 @@
       "color_name": "Cyan",
       "linetype": "Continuous",
       "purpose": "排水沟/雨水斗/落水管/溢流口",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "VPIPE-雨水",
           "entities": 20,
@@ -755,7 +755,7 @@
       "color_name": "Color 144",
       "linetype": "Continuous",
       "purpose": "散水/室外地坪/看线/台阶",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "建-平-看线",
           "entities": 44,
@@ -814,7 +814,7 @@
       "color_name": "Color 9",
       "linetype": "Continuous",
       "purpose": "通用填充",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "建-填充",
           "entities": 60,
@@ -840,7 +840,7 @@
       "color_name": "Color 252",
       "linetype": "Continuous",
       "purpose": "保温构造 (rock-wool Hatch re-expression)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "JC-01-02-1F$0$A-PUB_HATCH",
           "entities": 3715,
@@ -857,7 +857,7 @@
       "color_name": "Green",
       "linetype": "Continuous",
       "purpose": "节点细部/辅助线",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "建-节点-3号笔",
           "entities": 6,
@@ -923,7 +923,7 @@
       "color_name": "White",
       "linetype": "Continuous",
       "purpose": "暖通/消防设备 (VRF units + pads + pipes + openings)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "暖-VRF室外机",
           "entities": 19,
@@ -978,7 +978,7 @@
       "color_name": "Color 8",
       "linetype": "Continuous",
       "purpose": "洁具 (refs + partition lines)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "AA-洁具及厨具",
           "entities": 68,
@@ -1013,7 +1013,7 @@
       "color_name": "White",
       "linetype": "Continuous",
       "purpose": "图框图签",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "CDCC_Frame",
           "entities": 26,
@@ -1030,7 +1030,7 @@
       "color_name": "White",
       "linetype": "Continuous",
       "purpose": "AutoCAD system layer (kept; insert-inheriting def parts live here)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "0",
           "entities": 64,
@@ -1047,7 +1047,7 @@
       "color_name": "White",
       "linetype": "Continuous",
       "purpose": "AutoCAD system layer (kept, undeletable)",
-      "legacy": [
+      "legacy_layers": [
         {
           "name": "Defpoints",
           "entities": 0,
@@ -1109,6 +1109,10 @@
       ],
       "rotation": 0,
       "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "single door; scale.x = nominal width (1000/1050)",
+      "tag_values": {
         "A": {
           "values": [
             "M1024",
@@ -1116,8 +1120,7 @@
           ],
           "note": "2 valued + 3 empty in source"
         }
-      },
-      "note": "single door; scale.x = nominal width (1000/1050)"
+      }
     },
     "A-DOR-02": {
       "legacy": "$DorLib2D$00000002",
@@ -1129,6 +1132,10 @@
       ],
       "rotation": 0,
       "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "double door; scales 1500/2400 by nominal",
+      "tag_values": {
         "A": {
           "values": [
             "M1524",
@@ -1136,8 +1143,7 @@
             "MLC2447"
           ]
         }
-      },
-      "note": "double door; scales 1500/2400 by nominal"
+      }
     },
     "A-FIXT-01": {
       "legacy": "$DorLib2D$00000228",
@@ -1149,14 +1155,17 @@
       ],
       "rotation": 0,
       "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "sanitary unit; columns X=16600/20100; mirror ±x",
+      "tag_values": {
         "A": {
           "values": [
             ""
           ],
           "note": "all empty"
         }
-      },
-      "note": "sanitary unit; columns X=16600/20100; mirror ±x"
+      }
     },
     "A-WIN-01": {
       "legacy": "$WINLIB2D$00000001",
@@ -1168,14 +1177,17 @@
       ],
       "rotation": 0,
       "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "window; y-mirrored (-300)",
+      "tag_values": {
         "A": {
           "values": [
             "C1313",
             "XC1313"
           ]
         }
-      },
-      "note": "window; y-mirrored (-300)"
+      }
     },
     "A-WIN-02": {
       "legacy": "$WINLIB2D$00000007",
@@ -1187,14 +1199,17 @@
       ],
       "rotation": 180,
       "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "single window at (17650,8900)",
+      "tag_values": {
         "A": {
           "values": [
             ""
           ],
           "note": "empty, HD2008-styled in source"
         }
-      },
-      "note": "single window at (17650,8900)"
+      }
     },
     "A-DRAIN-01": {
       "legacy": "$TwtSys$00000139 (roof-plan)",

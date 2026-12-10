@@ -79,8 +79,8 @@
 - G-03 visual: 6 triptychs (same viewport/resolution) judged per AC-G2/G1/RF/RE/FE/GF; all pass (warnings only for practice layout). Verified by coordinator inspection (no structural red/blue; hatch white; downgrade red documented).
 - G-04 blind test: scenario A (AC-A all pass) + scenario B (this table all pass) + redline execution record (zero forbidden reads; only isolation declarations mention inputs/). Verified by log grep + blind reports.
 - G-05 repair list: 5/5 closed + DFR-1/2/3 closed + tool fixes (D3, xdiff) + hatch compensation
-  (§10 incl. fix-up-4 triangle + fix-up-5 strips addenda) closed with re-verification.
-  See repair-closeout.md §1-§10.
+  (§10 incl. fix-up-4 triangle, fix-up-5 strips/west-band, fix-up-6 ground ×25.4 addenda) closed
+  with re-verification. See repair-closeout.md §1-§10.
 - G-06 delivery complete: prompt + checklist + triptych script + conclusion + evidence pack
   (metrology, east-triangle, ground-rings, sweep stats, spec-extract log, compliance grep:
   all in acceptance-evidence/) complete in version control; outputs/ covered by
@@ -126,11 +126,11 @@ non-hatch window content; clean re-measure red 0), frontW 16 -> 0, porch band
 7469 -> 0 (full window 21563 -> 13618 persists = L1 swamp interior, by design);
 R4 10/10 PASS (7 origin zones + LINE/37/ground count zones). No multi-px hatch
 misalignment remains; every residual is itemized above.
-Note: diff-ratio uses tolerance 0 strict binary; it is informative only. The sweep
-shows most ref-only pixels lie within 1-2px of gen (hatch: hires trips red->0 at t1,
-porch band 7469->0; R4 7/7 PASS in metrology/). Residual at t2 = multi-px font
-glyph strokes + L1 downgrade interiors (span >>2px, by design) + sub-pixel hatch
-aliasing + one waived r30 leader circle (rear). G3 judgment uses human structural
+Note: diff-ratio uses tolerance 0 strict binary; it is informative only. Residual
+composition follows the two tables above (sweep drops + hires red t0->t1 with
+per-zone attribution) and metrology/ R4 10/10: multi-px font glyph strokes +
+L1 downgrade interiors (span >>2px, by design) + sub-pixel hatch aliasing +
+one waived r30 leader circle (rear). G3 judgment uses human structural
 inspection, not a ratio threshold.
 
 ## 5 Legacy and tolerances (non-blocking)

@@ -1,5 +1,5 @@
-# code78-residue grep (E5/F2) -- worktree text files (tracked + untracked)
-# date: 2026-12-10T21:28:14Z
+# code78-residue grep (E5/F2/G2) -- worktree text files (tracked + untracked)
+# date: 2026-12-10T21:39:07Z
 # scope note: plain 'grep -r' (not git grep) so untracked evidence text is covered too; binaries skipped (-I).
 # decimal source: values transcribed from the single inadvertent 'entities Hatch' stdout on source DXFs during 2026-12-11 diagnosis (display-only, output never saved; see repair-closeout §10 incident note). Listing them here makes the sweep reproducible: anyone re-running the commands below must get 0.
 
@@ -25,22 +25,22 @@ $ grep -r -I -E -e <decimal> -- <prompt> <checklist> <evidence/>   # per pattern
 
 $ grep -r -I -n -E -e patternLines -- <same scope>   # expect only rule-discussion lines:
 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:201:注：源 HATCH 只读头字段（DXF code 2/41/52/8：图案/比例/角度/图层）＋重渲染像素计量；勿对源跑 `entities {"type":"Hatch"}`（其 patternLines 系 code 78 嵌入定义，属天正私有数据，pat-source-survey §2 已否决提取）。盲测图 HATCH 可用该命令（属 CADCraft 自建数据）。
-.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:209:- 合规声明：诊断中曾误跑源 `entities Hatch` 一次（返回含 patternLines），数据仅屏幕显示、未写入任何版本文件；修正值已全部用像素计量＋头字段重推（本节系数/角度/origin 皆可由重渲染 PNG＋code 2/41/52 复算），SUP-HATCH-FIX 不含 code 78 内容；§9 已删该条机查并加注警示。
+.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:209:- 合规声明：2026-12-11 03:30–04:30 UTC 诊断期间误跑源 `entities {"type":"Hatch"}`（文件：inputs/功能辅房内山墙2/屋面/后立面/正立面/地面 DXF；返回：JSON patternLines 含 angle/delta/origin/dashes，显示于终端未落盘；早于 SUP-HATCH-FIX 提交 482973a）；修正值已全部用像素计量＋头字段重推（系数/角度/origin 皆可由 metrology/ PNG＋code 2/41/52 复算，脚本 metrology.py 入版）；版本库 code78 残留 grep 全 0（compliance-grep.log，命令＋小数来源俱全）；§9 已删该条机查并加注警示。
 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.py:11:  pitch_bltin = builtin base (blind DXF patternLines delta) * nominal scale
-.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.py:111:            pls = g.get("patternLines", [])
+.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.py:122:            pls = g.get("patternLines", [])
 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/compliance-grep.log:26:$ grep -r -I -n -E -e patternLines -- <same scope>   # expect only rule-discussion lines:
 
 $ grep -r -I -n -E -e "code.?78" -- <same scope>   # rule discussion only:
 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-prompt.md:2505:> 修正值由源重渲染像素计量＋头字段（code 2/41/52/8，未动 code 78 私有图案数据）推导：比例＝nominal×系数，角度＝源头值，origin＝各区首线/首段对齐量（容差 ±20mm，整图三联亚像素）。推导证据：`acceptance-evidence/metrology/`（METROLOGY.md＋metrology.log＋PNG）。
 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:201:注：源 HATCH 只读头字段（DXF code 2/41/52/8：图案/比例/角度/图层）＋重渲染像素计量；勿对源跑 `entities {"type":"Hatch"}`（其 patternLines 系 code 78 嵌入定义，属天正私有数据，pat-source-survey §2 已否决提取）。盲测图 HATCH 可用该命令（属 CADCraft 自建数据）。
-.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:206:- 根因（两项，皆干净推导，未用 code 78 内容）：① prompt 初版 SUP 表漏注 HATCH 角度（源头 code 52：33s120/s200＝45°、32s100＝225°、BL1 32s20＝135°、LINE s20＝45°、37＝0°、地面 33s20＝0°；盲测缺省 0°）；② 引擎内置图案基线单位与源嵌入定义差固定倍数——同窗像素计量源/盲测线距得 ANSI 系 ×12.7（s120 线距 190.5 对 15.0、s100 对偶 158.75/317.5 对 12.5/25、s200 317.5 对 25、s25 39.7 对 3.1）、LINE ×7.6（19.0 对 2.5）。
-.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:209:- 合规声明：诊断中曾误跑源 `entities Hatch` 一次（返回含 patternLines），数据仅屏幕显示、未写入任何版本文件；修正值已全部用像素计量＋头字段重推（本节系数/角度/origin 皆可由重渲染 PNG＋code 2/41/52 复算），SUP-HATCH-FIX 不含 code 78 内容；§9 已删该条机查并加注警示。
+.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:206:- 根因（两项，皆干净推导，未用 code 78 内容）：① prompt 初版 SUP 表漏注 HATCH 角度（源头 code 52：33s120/s200＝45°、32s100＝225°、BL1 32s20＝135°、LINE s20＝45°、37＝0°、地面 33s20＝0°；盲测缺省 0°）；② 引擎内置图案基线单位与源嵌入定义差固定倍数——同窗像素计量（metrology/）：ANSI 33s120/s200 与 32s100 系 ×12.67–12.70（同族距 380/635.2/476.2 对 30/50/37.5）、37s25 系 ×12.717（39.74 对 3.125）、LINE s20 系 ×7.608（19.02 对 2.5）、地面 33s20 系 ×25.456（127.28 对 5.0，s20 另族，fix-up-6 纠正 254→508）。
+.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:209:- 合规声明：2026-12-11 03:30–04:30 UTC 诊断期间误跑源 `entities {"type":"Hatch"}`（文件：inputs/功能辅房内山墙2/屋面/后立面/正立面/地面 DXF；返回：JSON patternLines 含 angle/delta/origin/dashes，显示于终端未落盘；早于 SUP-HATCH-FIX 提交 482973a）；修正值已全部用像素计量＋头字段重推（系数/角度/origin 皆可由 metrology/ PNG＋code 2/41/52 复算，脚本 metrology.py 入版）；版本库 code78 残留 grep 全 0（compliance-grep.log，命令＋小数来源俱全）；§9 已删该条机查并加注警示。
 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.log:33:note: code-78 pattern bodies never read (parser breaks at first 78).
 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.py:5:8 layer) and STOPS before code 78 (embedded vendor pattern data, never read).
-.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.py:75:    """Parse HATCH header codes only; stop each entity before code 78."""
-.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.py:211:    L("note: code-78 pattern bodies never read (parser breaks at first 78).")
-.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/compliance-grep.log:1:# code78-residue grep (E5/F2) -- worktree text files (tracked + untracked)
+.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.py:86:    """Parse HATCH header codes only; stop each entity before code 78."""
+.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metrology.py:271:    L("note: code-78 pattern bodies never read (parser breaks at first 78).")
+.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/compliance-grep.log:1:# code78-residue grep (E5/F2/G2) -- worktree text files (tracked + untracked)
 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/compliance-grep.log:27:.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:201:注：源 HATCH 只读头字段（DXF code 2/41/52/8：图案/比例/角度/图层）＋重渲染像素计量；勿对源跑 `entities {"type":"Hatch"}`（其 patternLines 系 code 78 嵌入定义，属天正私有数据，pat-source-survey §2 已否决提取）。盲测图 HATCH 可用该命令（属 CADCraft 自建数据）。
-.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/compliance-grep.log:28:.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:209:- 合规声明：诊断中曾误跑源 `entities Hatch` 一次（返回含 patternLines），数据仅屏幕显示、未写入任何版本文件；修正值已全部用像素计量＋头字段重推（本节系数/角度/origin 皆可由重渲染 PNG＋code 2/41/52 复算），SUP-HATCH-FIX 不含 code 78 内容；§9 已删该条机查并加注警示。
+.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/compliance-grep.log:28:.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md:209:- 合规声明：2026-12-11 03:30–04:30 UTC 诊断期间误跑源 `entities {"type":"Hatch"}`（文件：inputs/功能辅房内山墙2/屋面/后立面/正立面/地面 DXF；返回：JSON patternLines 含 angle/delta/origin/dashes，显示于终端未落盘；早于 SUP-HATCH-FIX 提交 482973a）；修正值已全部用像素计量＋头字段重推（系数/角度/origin 皆可由 metrology/ PNG＋code 2/41/52 复算，脚本 metrology.py 入版）；版本库 code78 残留 grep 全 0（compliance-grep.log，命令＋小数来源俱全）；§9 已删该条机查并加注警示。
 
 verdict: zero embedded-value hits = no code78 residue in acceptance text files.

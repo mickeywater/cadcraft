@@ -23,7 +23,10 @@ EMPTY in the engine; blind correctly omits any 37 fill in this band
 ## Counter-check (small strips DO render)
 
 Source HATCH #11 (two strips (3765.1,0,4600.2,53.7) + (400.0,0,1235.1,91.2))
-renders normally (strip11-src.png in coordinator .tmp); blind counterparts
-restored in fix-up-5 (PL 7425/7424 + hatch 7426/8579, 317.5/0).
+renders normally (strip11-src.png / strip11-gen.png in this dir, window
+200,-300,1500,500; crosshatch band visible in both); blind counterparts
+restored in fix-up-5 (PL 7425/7424 + hatch 7426/8579, 317.5/0). The strips also
+read white-equivalent in the versioned rear final triptych (no blue block at
+either strip).
 
 Conclusion: west-band 37 = omit (SUP-ELEV-REAR 不画行); strips = draw.

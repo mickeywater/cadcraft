@@ -1,4 +1,4 @@
-882d0d20218ade9b42d4a0604edc9b08ababc72722766bc1ba8554b9aade42da  ./acceptance/ACCEPTANCE-CONCLUSION.md
+3a4da440feb29158d6df41adb4879f019912ae411cad1453a1aace7c6119cdec  ./acceptance/ACCEPTANCE-CONCLUSION.md
 b9d4fd43b79b8a8b176972d2b720518f4068a99dfd3d239c7f9be3c983f3e986  ./acceptance/gen-render/front-elevation.png
 d2ad26b7f69a4a02a201f1aa54b15e45bf9df6b211719ca9ab0d28134f752e88  ./acceptance/gen-render/gable-elevation-1.png
 8489aab3d46ecdf86f1631dc47a3d204fd5a96c7a39edd75abded076642a115b  ./acceptance/gen-render/gable-elevation-2.png
@@ -31,7 +31,7 @@ c44ace3cd6b04c36625dc87c707d99fe2583885c11669e2e9c9a762d80b26c95  ./acceptance/t
 b2c4e3bbf695e05124d08cafed75ed94bcff970dfaecae453290826e783660c3  ./acceptance/triptych/roof-plan-t1.png
 f42ebc2459634e0dd7ad240f6760eeeb3668d4b1c56278307ef5fb442faa6127  ./acceptance/triptych/roof-plan-t2.png
 e5405bddc8e0424220677cc0586491839b0cb986ad5d7855382521b8f10c2ca7  ./acceptance/triptych/SHA256SUMS
-f51b407d4fe49903921ea68672d83768b13c274b8a0b460cd86742922c4b2a65  ./acceptance/triptych/stats.log
+da9c338877c67c6e12b9f4d7bba4ab7bd65f689ff1edf219a92c5ef6be98056d  ./acceptance/triptych/stats.log
 76d119a6add6d03c9c9e5ac6e1cac2981758d47ec83dd7b3ead396e6f7850897  ./blind-tmp/anchor.json
 a5a115644388617306189fe26aafa17d9ac22c45024c3abeb81dad95f594d830  ./blind-tmp/blind-gates.log
 4a7e986b7c2e0644796194c4e470a70a2827af0d67e3186f473b0a54d7bbc475  ./blind-tmp/blind-record.md

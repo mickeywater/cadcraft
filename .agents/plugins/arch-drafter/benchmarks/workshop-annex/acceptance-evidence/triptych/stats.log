@@ -14,7 +14,7 @@ ref=outputs/acceptance/src-rerender/front-elevation.png gen=outputs/acceptance/g
 ref-only(red)=23222 gen-only(blue)=16772 both=115079 union=155073 diff-ratio=0.2579
 wrote outputs/acceptance/triptych/front-elevation.png
 ref=outputs/acceptance/src-rerender/ground-floor-plan.png gen=outputs/acceptance/gen-render/ground-floor-plan.png size=2400x1600 tolerance=0
-ref-only(red)=40566 gen-only(blue)=16380 both=41845 union=98791 diff-ratio=0.5764
+ref-only(red)=40666 gen-only(blue)=16353 both=41745 union=98764 diff-ratio=0.5773
 wrote outputs/acceptance/triptych/ground-floor-plan.png
 === tolerance sweep 1px ===
 ref=outputs/acceptance/src-rerender/gable-elevation-2.png gen=outputs/acceptance/gen-render/gable-elevation-2.png size=2400x1600 tolerance=1

@@ -2492,5 +2492,31 @@ SP15（49 点）：`[(58624.5, 2584.7), (58598.3, 2611.6), (58566.2, 2633.2), (5
 | Y5 | 西南角 tick：(-300,-254)→(-300,-300) | A-CURT（源 JC 幕墙层） |
 | Y6 | VRF 区短线：(82800.4,9510.5)→(83620.4,9510.5) | A-FRAM（源 CDCC 层） |
 
+### SUP-HATCH-FIX 填充引擎补偿修正（S4/S5；hatchedit 批量，按表执行后重验门禁一＋重渲染）
+
+> 背景：源 HATCH 头字段（图案/比例/角度）见各 SUP 表 nominal 值；引擎内置图案基线单位与源嵌入定义差 12.7 倍（ANSI 系）/7.6 倍（LINE），且 prompt 初版漏注角度，致盲测填充方向/密度失配（三联差异主因）。
+> 修正值由源重渲染像素计量＋头字段（code 2/41/52/8，未动 code 78 私有图案数据）推导：比例＝nominal×系数，角度＝源头值，origin＝各区首线/首段对齐量（容差 ±20mm，整图三联亚像素）。
+> 执行：对 outputs/6 图按柄逐项 `hatchedit`（不删不重画，仅改参数；删 4 冗余柄见表末），复跑 gate1＋info＋xdiff（应仍 PASS）＋重渲染 6 图。
+
+| 图 | 柄（pattern s nominal） | hatchedit 参数（scale/angle/origin） | 说明 |
+|---|---|---|---|
+| gable-elevation-2 | `3CE1`（ANSI33 s120） | scale 1524，angle 45，origin [-43, 20] | 主区；37×3 仅改 scale 317.5（angle 0 不变，origin 缺省） |
+| gable-elevation-2 | `3CE7/3CE5/3CE3`（ANSI37 s25） | scale 317.5 | 65mm 压条，origin 缺省（亚像素） |
+| gable-elevation-1 | `3CE0`（ANSI33 s120） | scale 1524，angle 45，origin [-25.5, -23] | 主区 |
+| gable-elevation-1 | `3CE6/3CE4/3CE2`（ANSI37 s25） | scale 317.5 | 压条 |
+| roof-plan | `3D31/3D33`（ANSI32 s100） | scale 1270，angle 45，origin [50.7, 0] | 西/东大区（同网格） |
+| roof-plan | `3D2D/3D2F/3D35`（ANSI32 s100） | scale 1270，angle 45，origin [260.7, 0] | 中南/中北/小块（同网格）；`3D5B` 与 `3D35` 重复，删 `3D5B` |
+| rear-elevation | 13×ANSI33 s200（`3DD4/3DD2/3DC6/3DC4/3DC2/3DA8/3DA6/3DA4/3DA2/3DA0/3D9E/3D9C/3D9A`） | scale 2540，angle 45，origin [-45, -34] | 西/中/东＋小块全局网格 |
+| rear-elevation | 16×ANSI37 s25（A-HATCH 13＋`3D4A/3D48/3D46` 另处置） | scale 317.5 | A-HATCH 压条 origin 缺省；`3D4A/3D48/3D46`（A-CURT 系误画，SUP 无此项）删除 |
+| rear-elevation | `3D76`（ANSI32 s20，BL1） | scale 254，angle 135 | 百叶框内，origin 缺省 |
+| front-elevation | 4×ANSI33 s200（`3D7B/3DA3/3D9D/3D79`） | scale 2540，angle 45，origin [-45, 25] | 西/东/窄条全局网格 |
+| front-elevation | `3D85`（ANSI33 s120，门廊） | scale 1524，angle 45，origin [-173.7, -70] | 门廊独立网格 |
+| front-elevation | 14×ANSI37 s25 | scale 317.5 | 压条＋东大区，origin 缺省 |
+| front-elevation | 4×LINE s20（`3DA1/3D9F/3D89/3D87`） | scale 152，angle 45 | 65mm 条带，origin 缺省 |
+| ground-floor-plan | `3F4D`（ANSI33 s20） | scale 254（angle 0 不变） | 200 宽墙带，origin 缺省 |
+
+删柄（4）：roof `3D5B`（与 `3D35` 同框重复）；rear `3D4A/3D48/3D46`（A-CURT 误画）。
+复验：gate1×6＋info×6＋xdiff（期望全 PASS，XDIFF: PASS）；6 图按 render-windows 重渲染；R4（1000 框线数差 ≤2）抽主区复核。
+
 ---
 （全文完。配套清单见 acceptance-checklist.md。）

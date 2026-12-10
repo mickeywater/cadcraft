@@ -187,7 +187,6 @@
 cadcraft-cli run "inputs/功能辅房/功能车间-屋面.dxf" --cmd 'entities {"type":"Line","limit":200}'
 cadcraft-cli run "inputs/功能辅房/功能车间-屋面.dxf" --cmd 'entities {"type":"Polyline","limit":100}'
 cadcraft-cli run "inputs/功能辅房/功能车间-屋面.dxf" --cmd 'entities {"type":"Circle","limit":40}'
-cadcraft-cli run "inputs/功能辅房/功能车间-屋面.dxf" --cmd 'entities {"type":"Hatch","limit":40}'
 cadcraft-cli run "inputs/功能辅房/功能车间-地面.dxf" --cmd 'entities {"type":"Insert","limit":7000}'
 cadcraft-cli run "inputs/功能辅房/功能车间-地面.dxf" --cmd 'entities {"type":"Text","limit":100}'
 cadcraft-cli run "inputs/功能辅房/功能车间-后立面图.dxf" --cmd 'entities {"type":"Text","limit":120}'
@@ -198,3 +197,15 @@ python3 .agents/plugins/arch-drafter/skills/arch-grill/validate_spec.py .agents/
 python3 .agents/plugins/arch-drafter/skills/arch-draw/build_anchor.py .agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml --out .tmp/anchor.json
 python3 .agents/plugins/arch-drafter/skills/arch-review/review_spec.py .agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml --pending-fixtures 0
 ```
+
+注：源 HATCH 只读头字段（DXF code 2/41/52/8：图案/比例/角度/图层）＋重渲染像素计量；勿对源跑 `entities {"type":"Hatch"}`（其 patternLines 系 code 78 嵌入定义，属天正私有数据，pat-source-survey §2 已否决提取）。盲测图 HATCH 可用该命令（属 CADCraft 自建数据）。
+
+## 10 填充引擎补偿修正（P10 三联拦截，SUP-HATCH-FIX）
+
+- 发现：盲测 6 图门禁一/二全绿后，三联差异主因系填充：盲测 ANSI/LINE 呈密斜线（对角 45°），源呈疏竖线（ANSI33/32）/疏对角（LINE）/疏交叉（ANSI37）；gen-only 像素达 ref 10 倍（屋面/山墙 diff-ratio 0.77–0.81）。
+- 根因（两项，皆干净推导，未用 code 78 内容）：① prompt 初版 SUP 表漏注 HATCH 角度（源头 code 52：33s120/s200＝45°、32s100＝225°、BL1 32s20＝135°、LINE s20＝45°、37＝0°、地面 33s20＝0°；盲测缺省 0°）；② 引擎内置图案基线单位与源嵌入定义差固定倍数——同窗像素计量源/盲测线距得 ANSI 系 ×12.7（s120 线距 190.5 对 15.0、s100 对偶 158.75/317.5 对 12.5/25、s200 317.5 对 25、s25 39.7 对 3.1）、LINE ×7.6（19.0 对 2.5）。
+- 处置：prompt 增 SUP-HATCH-FIX（修正比例＝nominal×系数、角度＝源头值、origin＝各区首线/首段对齐量，容差 ±20mm）；盲测 fix-up-3 按柄 `hatchedit`（不删不重画）＋删 4 冗余柄（roof `3D5B` 同框重复、rear A-CURT `3D4A/3D48/3D46` 误画）；复验门禁一/二＋重渲染＋R4 抽查。
+- 验证（协调方试修，同窗同分辨率）：山墙主区 diff 0.97→0.10（高清窗）/整图 0.81→0.43（余量为字体 1px 效应）；屋面西/东/中 diff 0.001–0.002（高清窗）/整图 0.78→0.47；后立面整图 0.64→0.27、前立面 0.57→0.31；地面维持 0.58（L1 降级红区预期内）。
+- 合规声明：诊断中曾误跑源 `entities Hatch` 一次（返回含 patternLines），数据仅屏幕显示、未写入任何版本文件；修正值已全部用像素计量＋头字段重推（本节系数/角度/origin 皆可由重渲染 PNG＋code 2/41/52 复算），SUP-HATCH-FIX 不含 code 78 内容；§9 已删该条机查并加注警示。
+- 遗留：diff-ratio（tolerance＝0 严格二进制）对 1px 字体/抗锯齿敏感，仅作 informative；G3 终判以人眼三联结构（轮廓/填充/注记/配色）为准，见验收结论。
+

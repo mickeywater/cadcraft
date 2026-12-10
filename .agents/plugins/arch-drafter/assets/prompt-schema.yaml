@@ -1,0 +1,1010 @@
+# =============================================================================
+# prompt-schema.yaml — arch-drafter 整栋建筑规格输入模式（Single Source of Truth）
+# ---------------------------------------------------------------------------
+# 配套说明：assets/prompt-schema.md（字段定义、必填项、默认建议值、Grill 话术）。
+# 上游依据：benchmarks/workshop-annex/source-analysis.md（6 张原图反向提炼），
+#           assets/mapping-schema.md（图元画法，绘图层引用，本文件只引用不重复）。
+# 实例：benchmarks/workshop-annex/building-spec.yaml（Grill 模拟产出，须通过结构校验）。
+# 版本：0.2.0（Phase 2 品味返工：E5 百叶结构化 paint_spec、E7 wall_ref 必填+哨兵、
+#   E8 fire_note 引用化、E10 类别 enum 化、R2 缺键口径修正、R5b/R5c；见 prompt-schema.md §6）。
+# ---------------------------------------------------------------------------
+# 数字口径（全文件统一，T1 教训）：
+#   - 长度 / 坐标 / 尺寸：毫米（mm），整数优先，小数至多 1 位；与 template.dxf 一致。
+#   - 标高：米（m），一律 3 位小数（如 -0.150、5.300）。
+#   - 坡度：百分比（%），至多 1 位小数（如 0.5、5）。
+#   - 角度：度（°），整数。
+#   - 轴号 id：字符串（"1".."18"、"A".."C"），保持字符串型，禁止数字型混入。
+# 嵌套口径（C3 教训）：list 元素一律 map（items 定义），map 子字段一律 fields 定义，
+#   每层必有 type；实例中 list 不得混入标量，map 不得多出未定义字段（校验拦截）。
+# 默认建议口径：凡 default 皆为"常规工业建筑建议值，建议待规范确认"，不引用国标条文
+#   （library/ Phase 3 才建）；Grill 必须向用户明示该来源。
+# ---------------------------------------------------------------------------
+
+schema: prompt-schema
+version: "0.2.0"
+
+# building-spec.yaml 顶层形态（校验锚点）：
+#   spec_version: "0.2.0"   # 必填，须等于本文件 version
+#   schema: prompt-schema   # 必填，固定值
+#   project: {...}          # 域 1，必填
+#   axes_structure: {...}   # 域 2，必填
+#   elevations: {...}       # 域 3，必填
+#   zones_envelope: {...}   # 域 4，必填
+#   openings: {...}         # 域 5，必填
+#   roof_drainage: {...}    # 域 6，必填
+#   equipment_annotations: {...}  # 域 7，必填
+
+domains:
+
+  # ===========================================================================
+  # 域 1：项目与图幅（project）
+  # ===========================================================================
+  project:
+    description: "项目标识、单体定性、出图图幅。Grill 第 1 轮首问。"
+    fields:
+      project_name:
+        type: string
+        required: true
+        description: "项目名称（中文，写入图签）。"
+        # workshop-annex 实例：功能辅房
+      building_name:
+        type: string
+        required: true
+        description: "单体建筑名称（中文，如功能车间）。"
+        # workshop-annex 实例：功能车间
+      building_class:
+        type: enum
+        required: false
+        enum: ["甲类", "乙类", "丙类", "丁类", "戊类"]
+        default: "戊类"
+        default_note: "建议待规范确认"
+        description: "火灾危险性类别（E10：enum 化，错别字由 R3 拦截；类别名本身为通用称谓，不引用国标条文）。"
+        # workshop-annex 实例：戊类（地面 4 处房间注记）
+      fire_rating:
+        type: enum
+        required: false
+        enum: ["一级", "二级", "三级", "四级"]
+        default: "二级"
+        default_note: "建议待规范确认"
+        description: "耐火等级（E10：enum 化，错别字由 R3 拦截；等级名本身为通用称谓，不引用国标条文）。"
+        # workshop-annex 实例：耐火等级二级
+      floors_above_ground:
+        type: integer
+        required: true
+        description: "地上层数（ workshop-annex 为单层，取 1）。"
+        # workshop-annex 实例：1
+      drawing_scale:
+        type: enum
+        required: true
+        enum: ["1:50", "1:100", "1:150", "1:200"]
+        default: "1:150"
+        default_note: "建议待规范确认"
+        description: "出图比例（须与 template.dxf 标注样式 _TCH_ARCH&&150 配套使用）。"
+        # workshop-annex 实例：1:150（6 图统一）
+      sheet_set:
+        type: list
+        required: true
+        description: "出图清单（标准英文图名，顺序即验收顺序，见 TASK.md §2）。"
+        items:
+          type: map
+          fields:
+            drawing:
+              type: enum
+              required: true
+              enum: ["gable-elevation-2", "gable-elevation-1", "roof-plan",
+                     "rear-elevation", "front-elevation", "ground-floor-plan"]
+              description: "标准英文图名。"
+            title:
+              type: string
+              required: true
+              description: "图题中文名（如：1~18 轴立面图；字高 1050/750 见域 7）。"
+        # workshop-annex 实例：6 张全套（gable-elevation-2 → ground-floor-plan）。
+      length_unit:
+        type: enum
+        required: true
+        enum: ["mm"]
+        default: "mm"
+        description: "长度单位（固定 mm，与 template.dxf 一致，不可更改）。"
+      elevation_unit:
+        type: enum
+        required: true
+        enum: ["m"]
+        default: "m"
+        description: "标高单位（固定 m，3 位小数）。"
+
+  # ===========================================================================
+  # 域 2：轴网与结构（axes_structure）
+  # ===========================================================================
+  axes_structure:
+    description: "全楼统一坐标系、轴网、结构柱梁支撑。Grill 第 1 轮主问；坐标表是 6 图对齐锚点。"
+    fields:
+      origin:
+        type: map
+        required: true
+        description: "坐标原点定义（禁止实例更改：原点恒为数字 1 轴与字母 A 轴交点）。"
+        fields:
+          at_numbered_axis:
+            type: string
+            required: true
+            default: "1"
+            description: "原点所在数字轴号。"
+          at_lettered_axis:
+            type: string
+            required: true
+            default: "A"
+            description: "原点所在字母轴号。"
+      numbered_axes:
+        type: list
+        required: true
+        description: "数字轴（沿 X 向）。允许缺号（workshop-annex 无 2/17 轴，按原样列出，不脑补）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "轴号（字符串，如 1、18）。"
+            position_mm:
+              type: number
+              required: true
+              unit: mm
+              description: "轴线 X 坐标（整数轴；后立面镜像语义由 arch-draw 处理，spec 只存一套整数轴）。"
+        # workshop-annex 实例（16 轴）：1=0, 3=7500, 4=15000, 5=22500, 6=30000,
+        #   7=37500, 8=45000, 9=50550, 10=52250, 11=62700, 12=73500, 13=75600,
+        #   14=82500, 15=90000, 16=97500, 18=105000（无 2/17 轴）。
+      lettered_axes:
+        type: list
+        required: true
+        description: "字母轴（沿 Y 向）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "轴号（字符串，如 A、B、C）。"
+            position_mm:
+              type: number
+              required: true
+              unit: mm
+              description: "轴线 Y 坐标。"
+        # workshop-annex 实例：A=0, B=2400, C=9000。
+      unnumbered_axes:
+        type: list
+        required: false
+        default: []
+        description: "无号附加轴（只画 A-AXIS 通线，不插气泡不编号）。"
+        items:
+          type: map
+          fields:
+            direction:
+              type: enum
+              required: true
+              enum: ["X", "Y"]
+              description: "轴线走向：X=垂直于X轴的竖线（定位给X坐标），Y=水平线（定位给Y坐标）。"
+            position_mm:
+              type: number
+              required: true
+              unit: mm
+              description: "轴线位置坐标。"
+            applies_to:
+              type: list
+              required: false
+              default: ["ground-floor-plan", "roof-plan", "front-elevation", "rear-elevation"]
+              description: "适用图纸（英文图名子集；缺省四图全用）。"
+              items:
+                type: string
+        # workshop-annex 实例：X=51150/51650/74100/75000（屋面/正立面），
+        #   地面另加 X=18500/60000/Y=4500（X=60000 与 200 宽墙带重合）。
+      columns:
+        type: list
+        required: false
+        default: []
+        description: "结构柱（钢柱多段线 + _FZH 符号，画法见 mapping-schema §6.5）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "柱编号（如 C1；Grill 自动编）。"
+            at:
+              type: list
+              required: true
+              description: "柱中心坐标 [x, y]（mm）。"
+              items:
+                type: number
+            column_type:
+              type: enum
+              required: true
+              enum: ["steel", "concrete"]
+              description: "柱类型：steel=钢柱，concrete=混凝土柱。"
+            symbol_scale:
+              type: number
+              required: false
+              default: 200
+              default_note: "建议待规范确认"
+              description: "_FZH 符号缩放（源值 200；个别拉伸至 500 者单列实例）。"
+      beams:
+        type: list
+        required: false
+        default: []
+        description: "钢梁（S-BEAM；workshop-annex 源空，预留）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "梁编号（如 B1）。"
+            from:
+              type: list
+              required: true
+              description: "梁起点 [x, y]（mm）。"
+              items:
+                type: number
+            to:
+              type: list
+              required: true
+              description: "梁终点 [x, y]（mm）。"
+              items:
+                type: number
+      bracings:
+        type: list
+        required: false
+        default: []
+        description: "柱间支撑（S-BRAC；workshop-annex 源空，预留）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "支撑编号（如 BR1）。"
+            bay:
+              type: list
+              required: true
+              description: "所在柱间 [数字轴号1, 数字轴号2]（字符串对）。"
+              items:
+                type: string
+
+  # ===========================================================================
+  # 域 3：竖向标高（elevations）
+  # ===========================================================================
+  elevations:
+    description: "全楼统一标高表（m，3 位小数）。Grill 第 1 轮主问；立面/剖面/标高注记锚点。"
+    fields:
+      levels:
+        type: list
+        required: true
+        description: "标高点表（至少含室内外地坪；三角符号画法见 mapping-schema §6.6）。"
+        items:
+          type: map
+          fields:
+            key:
+              type: string
+              required: true
+              description: "标高键（英文，如 indoor_floor；供他域 height_ref 引用）。"
+            value_m:
+              type: number
+              required: true
+              unit: m
+              description: "标高值（m，3 位小数；室内 ±0.000 存 0.000，图面写作 %%P0.000）。"
+            label:
+              type: string
+              required: true
+              description: "中文标注名（如室内地坪、室外地坪、檐口、女儿墙顶）。"
+        # workshop-annex 实例：outdoor_ground=-0.150, indoor_floor=0.000,
+        #   corridor_rail=4.700, eaves=5.300/5.400（前后立面 5.300、山墙 5.400，按源分列）,
+        #   parapet_top=6.000；地面另有 -0.008/-0.020（卫生区降板）。
+      facade_axis_lines:
+        type: map
+        required: false
+        default: {}
+        description: "立面 Y 向轴线（画在 A-AXIS；缺省由 arch-draw 按 levels 自动生成）。"
+        fields:
+          front:
+            type: list
+            required: false
+            default: []
+            description: "正立面 Y 向轴线高程（m），如 [-0.150, 0.000, 5.300]。"
+            items:
+              type: number
+          rear:
+            type: list
+            required: false
+            default: []
+            description: "后立面 Y 向轴线高程（m）。workshop-annex 后立面缺 -0.150（疑似源疏漏，按源绘制不补）。"
+            items:
+              type: number
+
+  # ===========================================================================
+  # 域 4：功能分区与围护（zones_envelope）
+  # ===========================================================================
+  zones_envelope:
+    description: "房间分区、外墙/隔墙/幕墙、保温构造、做法说明。Grill 第 2 轮主问。"
+    fields:
+      rooms:
+        type: list
+        required: true
+        description: "功能房间表（房间名橙字 750/525 落 A-ANNO-ROOM，见 mapping-schema §6.6）。"
+        items:
+          type: map
+          fields:
+            name:
+              type: string
+              required: true
+              description: "房间中文名（如车间、门廊、连廊、男卫）。"
+            bounds:
+              type: map
+              required: true
+              description: "房间范围（轴线包络；arch-draw 由此算墙线）。"
+              fields:
+                from_numbered_axis:
+                  type: string
+                  required: true
+                  description: "起始数字轴号。"
+                to_numbered_axis:
+                  type: string
+                  required: true
+                  description: "终止数字轴号。"
+                from_lettered_axis:
+                  type: string
+                  required: true
+                  description: "起始字母轴号。"
+                to_lettered_axis:
+                  type: string
+                  required: true
+                  description: "终止字母轴号。"
+            floor_level_key:
+              type: string
+              required: false
+              default: "indoor_floor"
+              description: "楼面标高键（引用域 3 levels.key；卫生区降板单列 -0.020 等）。"
+            fire_note:
+              type: string
+              required: false
+              default: ""
+              description: "防火注记（E8 单源：填 REF=引用 project.building_class/fire_rating 由 arch-draw 拼接；空串=无；其他原文为例外，须用户亲口指定并记入运行记录，校验报 warning R5c）。"
+            label_height:
+              type: enum
+              required: false
+              enum: [525, 750]
+              default: 750
+              description: "房间名字高（车间/门廊 750，卫生间 525；源值规律）。"
+        # workshop-annex 实例：车间×6（750）、门廊（750）、连廊×2（750）、
+        #   男卫/女卫/盥洗室（525，楼面 -0.020/-0.008）。
+      exterior_walls:
+        type: list
+        required: true
+        description: "外墙段表（平面双线落 A-WALL；立面墙身线同层）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "墙段编号（如 W-S1，南墙第 1 段；Grill 自动编）。"
+            along:
+              type: enum
+              required: true
+              enum: ["south", "north", "east", "west"]
+              description: "墙体朝向：south=A 轴侧，north=C 轴侧，east=18 轴侧，west=1 轴侧。"
+            from_mm:
+              type: number
+              required: true
+              unit: mm
+              description: "墙段起点坐标（南/北墙给 X，东/西墙给 Y）。"
+            to_mm:
+              type: number
+              required: true
+              unit: mm
+              description: "墙段终点坐标。"
+            base_line_mm:
+              type: number
+              required: true
+              unit: mm
+              description: "墙中线定位坐标（南/北墙给 Y，workshop-annex 如 C 墙 9150；东/西墙给 X）。"
+            insulation:
+              type: map
+              required: false
+              default: {}
+              description: "保温构造（A-INSL 岩棉 Hatch；图案 0.9.0 占位，字段照建）。"
+              fields:
+                material:
+                  type: string
+                  required: true
+                  description: "保温材料名（如岩棉板；E10：材料无权威全集，保持 string，常用名直填）。"
+                hatch_spacing_mm:
+                  type: number
+                  required: false
+                  default: 51.4
+                  default_note: "建议待规范确认"
+                  description: "Hatch 排布间距（mm；源众数 51.3~51.6，取 51.4）。"
+      partition_walls:
+        type: list
+        required: false
+        default: []
+        description: "轻质隔墙段表（单线落 A-WALL-PART）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "隔墙编号（如 PW1）。"
+            from:
+              type: list
+              required: true
+              description: "起点 [x, y]（mm）。"
+              items:
+                type: number
+            to:
+              type: list
+              required: true
+              description: "终点 [x, y]（mm）。"
+              items:
+                type: number
+      curtain_walls:
+        type: list
+        required: false
+        default: []
+        description: "幕墙/竖挺/入口组合（落 A-CURT；块名见 mapping-schema §4）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "幕墙编号（如 CW1）。"
+            kind:
+              type: enum
+              required: true
+              enum: ["mullion_row", "panel", "entry"]
+              description: "类型：mullion_row=竖挺排布，panel=幕墙面板，entry=端部入口组合。"
+            block:
+              type: enum
+              required: true
+              enum: ["A-CUR-MULL-01", "A-CUR-MULL-02", "A-CUR-01", "A-ENTRY-01"]
+              description: "图块名（须与 template.dxf 块定义一致）。"
+            instances:
+              type: list
+              required: true
+              description: "插入实例表。"
+              items:
+                type: map
+                fields:
+                  at:
+                    type: list
+                    required: true
+                    description: "插入点 [x, y]（mm）。"
+                    items:
+                      type: number
+                  scale:
+                    type: list
+                    required: false
+                    default: [1, 1]
+                    description: "缩放向量 [sx, sy]（镜像用负值；南侧竖挺排取 [-1, 1]）。"
+                    items:
+                      type: number
+        # workshop-annex 实例：南侧 Y=-335 竖挺排 11 个（A-CUR-MULL-01, [-1,1]）；
+        #   端部入口 2 个（A-ENTRY-01, 西 7150 / 东 107150, Y=0）。
+      finish_notes:
+        type: list
+        required: false
+        default: []
+        description: "围护做法说明（白字 525 落 A-ANNO-TEXT，引线落 A-ANNO-SYMB；原文抄录）。"
+        items:
+          type: map
+          fields:
+            text:
+              type: string
+              required: true
+              description: "说明文字原文（如：0.6mm 厚 750 型闪银色压型钢板 + 预辊涂氟碳漆金属粉）。"
+            applies_to:
+              type: string
+              required: false
+              default: "all"
+              description: "适用范围（墙段 id / 幕墙 id / all）。"
+        # workshop-annex 实例：0.6mm厚750型闪银色压型钢板/65mm宽收边/RAL7024 深灰扣盖等
+        #   （前后立面 100+ 条做法文字，Grill 时按墙面归纳为 5~8 条，逐条抄录原文）。
+
+  # ===========================================================================
+  # 域 5：门窗洞口表（openings）
+  # ===========================================================================
+  openings:
+    description: "门窗编号、规格、定位。Grill 第 2 轮主问；编号独立 TEXT 落 A-ANNO-SYMB。"
+    fields:
+      doors:
+        type: list
+        required: false
+        default: []
+        description: "门表（插块落 A-DOOR；平面洞口叉同层）。"
+        items:
+          type: map
+          fields:
+            mark:
+              type: string
+              required: true
+              description: "门编号（如 M1024、M1524、MLC2442；无编号门填 NONE_序号）。"
+            width_mm:
+              type: integer
+              required: true
+              unit: mm
+              description: "洞口宽度=块 scale.x（M1024→1000，无编号→1050，M1524→1500，MLC→2400）。"
+            block:
+              type: enum
+              required: true
+              enum: ["A-DOR-01", "A-DOR-02"]
+              description: "门图块名。"
+            instances:
+              type: list
+              required: true
+              description: "安装实例（插入点居洞口中心、墙中线）。"
+              items:
+                type: map
+                fields:
+                  at:
+                    type: list
+                    required: true
+                    description: "插入点 [x, y]（mm）。"
+                    items:
+                      type: number
+                  mirror_x:
+                    type: boolean
+                    required: false
+                    default: false
+                    description: "是否 X 镜像（true 则 scale.x 取负）。"
+                  mirror_y:
+                    type: boolean
+                    required: false
+                    default: false
+                    description: "是否 Y 镜像（true 则 scale.y 取负）。"
+                  wall_ref:
+                    type: string
+                    required: true
+                    description: "所在墙体（E7：必填；外墙 id 引用域 4，或哨兵 INTERIOR=隔墙/室内洞口、FACADE=立面特有无平面对应；空串非法，R5 拦截）。"
+        # workshop-annex 实例：M1024×2（A-DOR-01, 1000）、无编号×3（1050）、
+        #   M1524×1（A-DOR-02, 1500）、MLC2442×2/MLC2447×2（2400）。
+      windows:
+        type: list
+        required: false
+        default: []
+        description: "窗表（含百叶；插块落 A-WIND；1430 遮罩同层）。"
+        items:
+          type: map
+          fields:
+            mark:
+              type: string
+              required: true
+              description: "窗编号（如 C1313、XC1313、MQ1、MQ2）。"
+            width_mm:
+              type: integer
+              required: true
+              unit: mm
+              description: "洞口宽度=块 scale.x（源窗 1300）。"
+            kind:
+              type: enum
+              required: false
+              enum: ["casement", "louver", "curtain_window"]
+              default: "casement"
+              description: "窗类：casement=平开窗，louver=百叶（ANSI32 填充），curtain_window=幕墙窗。"
+            block:
+              type: enum
+              required: true
+              enum: ["A-WIN-01", "A-WIN-02", "A-WIN-03", "NONE"]
+              description: "窗图块名（E5：NONE=无块定义，须配 kind=louver + paint_spec，Phase 4 按注记画填充；R5b 一致性）。"
+            paint_spec:
+              type: map
+              required: false
+              description: "无块构件画法参数（E5：仅 kind=louver 时必填；无 default 键，缺键允许=无，R2v2；R5b）。"
+              fields:
+                pattern:
+                  type: string
+                  required: true
+                  description: "填充图案名（如 ANSI32）。"
+                scale:
+                  type: number
+                  required: true
+                  description: "填充图案比例（如 20）。"
+            instances:
+              type: list
+              required: true
+              description: "安装实例（源窗中线 Y=9150 即 C 墙中；百叶 at 为洞口中心立面坐标）。"
+              items:
+                type: map
+                fields:
+                  at:
+                    type: list
+                    required: true
+                    description: "插入点 [x, y]（mm）。"
+                    items:
+                      type: number
+                  rotation:
+                    type: integer
+                    required: false
+                    default: 0
+                    description: "旋转角（度；A-WIN-02 源实例取 180）。"
+                  wall_ref:
+                    type: string
+                    required: true
+                    description: "所在墙体（E7：必填；外墙 id 引用域 4，或哨兵 INTERIOR=隔墙/室内洞口、FACADE=立面特有无平面对应；空串非法，R5 拦截）。"
+        # workshop-annex 实例：C1313×5/XC1313×2（A-WIN-01, [1300,-300]）、
+        #   A-WIN-02×1（(17650,8900), rot 180）、后立面 A-WIN-03×3（门廊 Y=1100）、
+        #   百叶 BL1×1（kind=louver, block=NONE, paint ANSI32 s20）。
+      label_rule:
+        type: map
+        required: true
+        description: "门窗编号注记规则（固定画法引用，实例一般不改）。"
+        fields:
+          style:
+            type: enum
+            required: true
+            enum: ["_TCH_WINDOW"]
+            default: "_TCH_WINDOW"
+            description: "编号文字样式（固定）。"
+          height:
+            type: number
+            required: true
+            default: 446.25
+            description: "编号字高（固定源值）。"
+          placement:
+            type: string
+            required: true
+            default: "above_opening_centered"
+            description: "编号位置（固定：洞口上方居中）。"
+          offset_mm:
+            type: number
+            required: false
+            default: null
+            description: "编号距洞口偏移（mm；源 3 处无一致规律，统一间距 Phase 4 定，本版填 null）。"
+      # 校验：doors + windows 至少一项非空（纯墙体建筑须经用户确认，Grill 记录豁免理由）。
+
+  # ===========================================================================
+  # 域 6：屋面与排水（roof_drainage）
+  # ===========================================================================
+  roof_drainage:
+    description: "屋面类型、坡度、雨水斗、落水管、溢流口、排水沟。Grill 第 3 轮主问。"
+    fields:
+      roof_type:
+        type: enum
+        required: true
+        enum: ["accessible", "inaccessible"]
+        description: "屋面类型：accessible=上人屋面，inaccessible=不上人屋面。"
+        # workshop-annex 实例：inaccessible（屋面（不上人））。
+      slopes:
+        type: list
+        required: false
+        default: []
+        description: "坡度注记表（坡度字白字 525 落 A-ANNO-TEXT，三角 SOLID 落 A-ANNO-SYMB；几何见 mapping-schema §6.4）。"
+        items:
+          type: map
+          fields:
+            value_percent:
+              type: number
+              required: true
+              unit: percent
+              description: "坡度值（%，如 0.5、5；图面写作 0.5%%%/5%%%）。"
+            triangle_orientation:
+              type: enum
+              required: true
+              enum: ["vertical", "horizontal"]
+              description: "坡度三角朝向：vertical=竖坡 60×450（配 5%），horizontal=横坡 450×60（配 0.5%）。"
+            label_at:
+              type: list
+              required: true
+              description: "坡度字插入点 [x, y]（mm；三角按 mapping-schema §6.4 定位规则自动配对）。"
+              items:
+                type: number
+        # workshop-annex 实例：0.5%×10（横三角）+ 5%×9（竖三角），共 19 对（§6.4 全表）。
+      drains:
+        type: list
+        required: false
+        default: []
+        description: "雨水斗表（A-DRAIN-01, scale 1.5, Ø281，落 A-ROOF-DRAIN）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "雨水斗编号（如 RD1）。"
+            at:
+              type: list
+              required: true
+              description: "定位点 [x, y]（mm）。"
+              items:
+                type: number
+            mirror_y:
+              type: boolean
+              required: false
+              default: false
+              description: "是否 Y 镜像（源 ±y 皆见）。"
+        # workshop-annex 实例：6 处（(7150/37200/82850/97850,8750)+(52100/74375,4500)）。
+      downspouts:
+        type: list
+        required: false
+        default: []
+        description: "雨水立管/落水管表（短线落 A-ROOF-DRAIN，线型覆盖 TG_Y，唯一实体覆盖例外）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "立管编号（如 DP1）。"
+            at:
+              type: list
+              required: true
+              description: "定位点 [x, y]（mm）。"
+              items:
+                type: number
+      overflows:
+        type: list
+        required: false
+        default: []
+        description: "溢流口表（r75 圆落 A-ROOF-DRAIN；DN150 钢套管注记见域 7）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "溢流口编号（如 OF1）。"
+            at:
+              type: list
+              required: true
+              description: "圆心 [x, y]（mm）。"
+              items:
+                type: number
+            diameter_mm:
+              type: integer
+              required: false
+              default: 150
+              default_note: "建议待规范确认"
+              description: "洞直径（mm；源值 150）。"
+        # workshop-annex 实例：后立面 22 个溢流口圆（洞直径 150mm）。
+      gutters:
+        type: list
+        required: false
+        default: []
+        description: "排水沟表（0.9.0 缺口：源层空无依据，字段照建，画法 Phase 4 定）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "排水沟编号（如 G1）。"
+            along:
+              type: enum
+              required: true
+              enum: ["south", "north", "east", "west"]
+              description: "走向（檐口侧）。"
+            from_mm:
+              type: number
+              required: true
+              unit: mm
+              description: "起点坐标（南/北沟给 X，东/西沟给 Y）。"
+            to_mm:
+              type: number
+              required: true
+              unit: mm
+              description: "终点坐标。"
+            width_mm:
+              type: integer
+              required: false
+              default: null
+              description: "沟宽（mm；源无依据，Phase 4 定，本版填 null 或用户指定）。"
+
+  # ===========================================================================
+  # 域 7：设备洁具与图面注记（equipment_annotations）
+  # ===========================================================================
+  equipment_annotations:
+    description: "暖通/消防设备、洁具、留洞、散水地坪、图题与通用注记规则。Grill 第 3 轮主问。"
+    fields:
+      hvac_outdoor_units:
+        type: list
+        required: false
+        default: []
+        description: "VRF 室外机表（A-VRF-01 落 A-EQPM；垫座 200×650 同层只画一次，见 mapping-schema §6.5）。"
+        items:
+          type: map
+          fields:
+            at:
+              type: list
+              required: true
+              description: "插入点 [x, y]（mm）。"
+              items:
+                type: number
+            mirror_x:
+              type: boolean
+              required: false
+              default: false
+              description: "是否 X 镜像（源 ±1 皆见）。"
+        # workshop-annex 实例：19 台（Y=9881.4 一排 6 台 / Y=9668.4 一排 13 台）。
+      hvac_pipes:
+        type: list
+        required: false
+        default: []
+        description: "冷媒管/设备连接短线表（落 A-EQPM）。"
+        items:
+          type: map
+          fields:
+            from:
+              type: list
+              required: true
+              description: "起点 [x, y]（mm）。"
+              items:
+                type: number
+            to:
+              type: list
+              required: true
+              description: "终点 [x, y]（mm）。"
+              items:
+                type: number
+      plumbing_fixtures:
+        type: list
+        required: false
+        default: []
+        description: "洁具表（A-FIXT-01~07 落 A-FIXT；隔断线同层由 arch-draw 按实例自动生成）。"
+        items:
+          type: map
+          fields:
+            block:
+              type: enum
+              required: true
+              enum: ["A-FIXT-01", "A-FIXT-02", "A-FIXT-03", "A-FIXT-04",
+                     "A-FIXT-05", "A-FIXT-06", "A-FIXT-07"]
+              description: "洁具图块名。"
+            at:
+              type: list
+              required: true
+              description: "插入点 [x, y]（mm）。"
+              items:
+                type: number
+            scale:
+              type: list
+              required: false
+              default: [1, 1]
+              description: "缩放向量 [sx, sy]（A-FIXT-01 取 [±600,-600]，A-FIXT-04 默认 [0.8,0.8]）。"
+              items:
+                type: number
+        # workshop-annex 实例：A-FIXT-01×7（X=16600/20100 两列）+A-FIXT-06×1 有实点已收敛；
+        #   A-FIXT-02×4/03×2/04×4/05×3/07×3 共 16 台点位无源值，按 §7 入未收敛项（F1），原图全量 24 台。
+      fire_equipment:
+        type: list
+        required: false
+        default: []
+        description: "消防设备表（workshop-annex 源空：EQUIP_灭火器空层；预留，落 A-EQPM）。"
+        items:
+          type: map
+          fields:
+            kind:
+              type: string
+              required: true
+              description: "设备种类（如灭火器、消火栓；E10：种类无权威全集，保持 string，常用名直填）。"
+            at:
+              type: list
+              required: true
+              description: "定位点 [x, y]（mm）。"
+              items:
+                type: number
+      reserved_holes:
+        type: list
+        required: false
+        default: []
+        description: "暖通留洞/管穿洞表（洞口叉落 A-EQPM）。"
+        items:
+          type: map
+          fields:
+            at:
+              type: list
+              required: true
+              description: "洞口中心 [x, y]（mm）。"
+              items:
+                type: number
+            size_mm:
+              type: integer
+              required: false
+              default: null
+              description: "洞口尺寸（mm；源无统一量，用户指定或 Phase 4 定，本版可 null）。"
+        # workshop-annex 实例：C 墙暖通留洞叉 6 个。
+      site:
+        type: map
+        required: false
+        default: {}
+        description: "室外工程（落 A-SITE；散水/地坪/看线/台阶）。"
+        fields:
+          apron_width_mm:
+            type: integer
+            required: false
+            default: null
+            description: "散水宽度（mm；源无统一量，用户指定或 Phase 4 定）。"
+          ground_line:
+            type: boolean
+            required: false
+            default: true
+            description: "是否绘制室外地坪宽线（宽 100 多段线，立面 Y=-150 通长）。"
+          steps:
+            type: list
+            required: false
+            default: []
+            description: "台阶表。"
+            items:
+              type: map
+              fields:
+                at:
+                  type: list
+                  required: true
+                  description: "台阶定位点 [x, y]（mm）。"
+                  items:
+                    type: number
+        # workshop-annex 实例：后立面台阶 1 条（100100→104901, Y=0）。
+      title_rule:
+        type: map
+        required: true
+        description: "图题规则（固定画法引用，实例一般不改）。"
+        fields:
+          main_height:
+            type: number
+            required: true
+            default: 1050
+            description: "图题主字字高（固定源值，如轴立面图）。"
+          scale_height:
+            type: number
+            required: true
+            default: 750
+            description: "比例编号字高（固定源值，如 1:150）。"
+          axis_range_note:
+            type: string
+            required: false
+            default: ""
+            description: "起止轴号注记（如 1~18；源字高不一 559/414，Phase 4 统一为 750，见 mapping-schema §6.6）。"
+      general_notes:
+        type: list
+        required: false
+        default: []
+        description: "图面通用说明文字（白字 525 落 A-ANNO-TEXT；原文抄录）。"
+        items:
+          type: map
+          fields:
+            text:
+              type: string
+              required: true
+              description: "说明文字原文。"
+            sheet:
+              type: string
+              required: false
+              default: "all"
+              description: "适用图纸（英文图名 / all）。"
+        # workshop-annex 实例：与道路顺坡连接、水泥找平层平整度正负差相加小于20mm、
+        #   LOGO 及背后骨架由总包单位二次深化、具体位置由业主确定后再施工 等。
+
+# =============================================================================
+# 顶层校验规则（结构校验脚本依据，与 prompt-schema.md §5 一致）
+# -----------------------------------------------------------------------------
+# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.2.0"）；
+#    7 域齐全（project / axes_structure / elevations / zones_envelope /
+#    openings / roof_drainage / equipment_annotations），无多余顶层键。
+# R2 必填（v2，E5 口径修正）：required=true 不得缺失、不得为 null；required=false 缺键时：
+#    有非空 default→用默认通过，无 default 键→允许缺键（=无）通过，
+#    仅 default 显式 null 者（offset_mm/width_mm/size_mm/apron_width_mm）须显式给值或 null。
+#    required=false 值为 null 一律允许（显式空）。
+# R3 类型：string / number（int 或 float 皆可）/ integer（bool 不算 integer）/
+#    boolean / enum（值须在 enum 表内）/ list / map；number 字段若带 unit，
+#    小数位数须符合文件头数字口径（标高 3 位、坡度至多 1 位、长度至多 1 位）。
+# R4 嵌套：list 元素须为 items 声明的 type；map 子键须在 fields 内（未知键拦截）；
+#    递归检查至叶子（C3 教训：嵌套层层校验，不因深度截断而漏报）。
+# R5 引用完整性：floor_level_key 须命中 elevations.levels[].key；
+#    wall_ref 必填（E7）：外墙 id 须命中 zones_envelope.exterior_walls[].id，
+#    或哨兵 INTERIOR（隔墙/室内洞口）/ FACADE（立面特有无平面对应），空串非法；
+#    block 枚举值（NONE 除外）须在 template.dxf 块定义内（对照 mapping-schema §4）。
+# R5b 百叶一致性（E5）：windows[].kind == louver ⟺ block == NONE ⟺ paint_spec 必填；
+#    三者任一不合即错。
+# R5c 防火注记（E8，warning 不判 FAIL）：fire_note 非空且非 REF 时告警，
+#    须在运行记录说明用户亲口指定的例外原文。
+# R6 门窗非空：openings.doors + openings.windows 至少一项非空，否则须在
+#    grill-simulation.md 记录用户确认的豁免理由（纯墙体建筑）。
+# =============================================================================
+

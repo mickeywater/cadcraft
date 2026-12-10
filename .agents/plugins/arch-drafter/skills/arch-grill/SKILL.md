@@ -10,7 +10,7 @@ Phase 4），不引规范条文（library/ Phase 3 才建）。
 
 输入：用户一句话（白话，例"建一栋 105 米长的单层车间，1:150 出全套图"）。
 输出：`building-spec.yaml`（顶层 `schema: prompt-schema` + `spec_version` + 7 域齐全，
-通过 prompt-schema.md §5 R1–R6 结构校验）+ 本轮运行记录。
+通过 prompt-schema.md §5 R1–R6 + R5b/R5c 结构校验）+ 本轮运行记录。
 
 约束文件（执行前必读）：
 - `assets/prompt-schema.yaml`（机器约束，v0.2.0）

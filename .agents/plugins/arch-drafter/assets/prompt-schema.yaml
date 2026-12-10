@@ -24,7 +24,7 @@ schema: prompt-schema
 version: "0.2.0"
 
 # building-spec.yaml 顶层形态（校验锚点）：
-#   spec_version: "0.1.0"   # 必填，须等于本文件 version
+#   spec_version: "0.2.0"   # 必填，须等于本文件 version
 #   schema: prompt-schema   # 必填，固定值
 #   project: {...}          # 域 1，必填
 #   axes_structure: {...}   # 域 2，必填
@@ -414,7 +414,7 @@ domains:
                 material:
                   type: string
                   required: true
-                  description: "保温材料名（如岩棉板）。"
+                  description: "保温材料名（如岩棉板；E10：材料无权威全集，保持 string，常用名直填）。"
                 hatch_spacing_mm:
                   type: number
                   required: false
@@ -870,7 +870,8 @@ domains:
               description: "缩放向量 [sx, sy]（A-FIXT-01 取 [±600,-600]，A-FIXT-04 默认 [0.8,0.8]）。"
               items:
                 type: number
-        # workshop-annex 实例：A-FIXT-01×7（X=16600/20100 两列）、A-FIXT-02×4（4~6 轴卫生区）等共 24 台。
+        # workshop-annex 实例：A-FIXT-01×7（X=16600/20100 两列）+A-FIXT-06×1 有实点已收敛；
+        #   A-FIXT-02×4/03×2/04×4/05×3/07×3 共 16 台点位无源值，按 §7 入未收敛项（F1），原图全量 24 台。
       fire_equipment:
         type: list
         required: false
@@ -882,7 +883,7 @@ domains:
             kind:
               type: string
               required: true
-              description: "设备种类（如灭火器、消火栓）。"
+              description: "设备种类（如灭火器、消火栓；E10：种类无权威全集，保持 string，常用名直填）。"
             at:
               type: list
               required: true

@@ -225,7 +225,8 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 - v0.1.0（Phase 2 初稿）：7 域 × 40 字段；待定 4 项（编号间距/沟宽/洞尺寸/散水宽）Phase 4 定。
 - v0.2.0（Phase 2 品味返工 E1–E10）：`building_class`/`fire_rating` enum 化（E10）；
   `wall_ref` 必填+哨兵（E7）；`fire_note` REF 引用化（E8）；windows 加 `paint_spec`、
-  `block` 加 `NONE`（E5）；R2 缺键口径 v2、R5b/R5c（E5/E7/E8）；新增 §7 展开公式（E6）。
+  `block` 加 `NONE`（E5）；R2 缺键口径 v2、R5b/R5c（E5/E7/E8）；新增 §7 展开公式（E6）；
+  `insulation.material`/`fire_equipment.kind` 无权威全集，保持 string（E10 留痕，F2）。
   校验器随 skill 进版本：`skills/arch-grill/validate_spec.py`（E1）。
 - Phase 5 三联验收若发现字段缺失/口径漂移，回修本 schema（升版本）后重跑 Grill 模拟复验。
 
@@ -238,7 +239,7 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 | 编号 | 公式 | 输入 | 适用 |
 |---|---|---|---|
 | F1 | 枚举展开：`值 = 笛卡尔(集合A × 集合B)` | 两集合（如 16 数字轴 × 南北排） | columns 柱网、rooms 均分提议 |
-| F2 | 线性均布：`at_k = start + k·step`（k=0..n-1） | start/step/n（+固定轴坐标） | 竖挺/门廊窗/溢流口/留洞/VRF/分区洁具 |
+| F2 | 线性均布：`at_k = start + k·step`（k=0..n-1） | start/step/n（+固定轴坐标） | 竖挺/门廊窗/溢流口/留洞/VRF（用户明确授权均布者；F1：只授权"分区摆"未授权参数者不得套用） |
 | F3 | 随附生成：`派生点 = f(源点)`（如冷媒管 `to=[x,9300]`） | 源点集 + 映射 | hvac_pipes 随外机 |
 | F4 | 奇偶交错：`mirror_k = (k 为奇数)` | 序号 k | drains/VRF/FIXT-01 镜像交错 |
 

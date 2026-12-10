@@ -3,7 +3,7 @@
 - 时间：2026-12-10（初稿），品味返工复验同日。执行：arch-grill SKILL.md + prompt-schema v0.2.0。
 - 输入（一句口头简略需求，用户原话）：
   > "建一栋105米长、9米进深的单层功能车间，1:150出全套6张图，常规做法就行。"
-- 输出：`benchmarks/workshop-annex/building-spec.yaml`（627 行，通过 R1–R6 + R5b，见 §5）。
+- 输出：`benchmarks/workshop-annex/building-spec.yaml`（611 行，通过 R1–R6 + R5b，见 §5）。
 - 角色扮演：本记录中"用户"按 workshop-annex 原图规律作答（依据 source-analysis.md），
   "Grill" 严格按 skills/arch-grill/SKILL.md + prompt-schema.md §4 话术追问。
 - 问答计数：第 1 轮 11 问、第 2 轮 10 问、第 3 轮 12 问，共 33 问，零补问轮（一次收敛）。
@@ -143,11 +143,11 @@ U7 「行。」→ `hvac_outdoor_units` 19 + `hvac_pipes` 19（user 口述 + cal
 
 G8 洁具：类型块、点位、缩放？
 U8 「FIXT-01 七台点位我报（16600/20100 两列七个点），FIXT-06 一台（18600,8500），其余你按卫生区分区摆。」
-G8 FIXT-01 七台 + FIXT-06 一台按实点写入（FIXT-01 镜像 F4）；其余 16 台按 F2 分区均布
-（02 用 F2(18000,3000,4)@Y6000、03 用 F2(19000,500,2)@Y5000、04 两组 F2(17000,500,2)+F2(20500,500,2)@Y7000、
-05 用 F2(18000,2000,3)@Y5580、07 用 Y 向 F2(6000,1000,3)@X18400），公式输入与首末值请用户确认；
-块名七选一，缩放取源值（FIXT-01 [±600,-600]、FIXT-04 默认 [0.8,0.8]）。
-U8 「行。」→ `plumbing_fixtures` 24 台（user 实点 + calc F2/F4）。
+G8 「分区摆需要具体点位或均布授权：你只说了分区（02 在 4~6 轴卫生区、05 在 Y=5580 一排、
+07 在 X=18400 一列），没授权均布 start/step，我不能反凑公式。8 台实点先入表
+（FIXT-01 镜像 F4 奇偶交错请确认），其余 16 台（02×4/03×2/04×4/05×3/07×3）记未收敛项，
+待你补实点或书面确认均布方案后补收敛。」
+U8 「行，就这样。」→ `plumbing_fixtures` 8 台（user 实点 + F4）；16 台入 §4 未收敛项（F1）。
 
 G9 消防设备、暖通留洞？
 U9 「消防没有；C 墙 6 个留洞均布，尺寸没定。」
@@ -182,15 +182,19 @@ D4（无号轴适用图用户逐条指定）。
 本轮未收敛项（用户未提/待定，Grill 不脑补，不硬填）：
 1. 幕墙 MULL-02/面板/门廊样条：用户只确认竖挺排 + 两端入口，其余未提。
 2. MQ1/MQ2/MD1824 三编号：洞口位置用户待定，未进表。
+3. 洁具 16 台（FIXT-02×4/03×2/04×4/05×3/07×3）：点位无源值（源仅给分区/排列），
+   用户只授权"分区摆"未授权均布参数，按 §7 自立规矩入未收敛项（F1）；
+   待用户补实点或书面确认均布方案后 Grill 补收敛。块缩放源值已确认
+   （FIXT-01 [±600,-600]、FIXT-04 默认 [0.8,0.8]），点位确认后直接套用。
 （E5 复验：百叶已结构化入表，不再列未收敛项。）
 
-## 5 结构校验输出全文（Q2 证据，v0.2.0 复验重跑）
+## 5 结构校验输出全文（Q2 证据，v0.2.0 复验重跑＋F1 收尾重跑）
 
 命令：`python3 .agents/plugins/arch-drafter/skills/arch-grill/validate_spec.py .agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml`
 
 ```text
 schema: prompt-schema v0.2.0 | spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml
-checked: 1704 fields, 296 lists
+checked: 1576 fields, 264 lists
 RESULT: PASS (R1-R6 + R5b 全过)
 ```
 
@@ -210,12 +214,12 @@ Validation passed，EXIT=0。唯一 warning 为 Phase 0 既有 no-logo 提示（
 
 | # | 返工内容 | 复验方式 | 结论 |
 |---|---|---|---|
-| E1 | 校验器进版本：`skills/arch-grill/validate_spec.py`（223 行，路径自适应，Phase 3–4 可重跑）；`.tmp/` 只留 `validate-rerun.log` 运行痕迹 | 新路径重跑 §5 | PASS（1704/296） |
+| E1 | 校验器进版本：`skills/arch-grill/validate_spec.py`（223 行，路径自适应，Phase 3–4 可重跑）；`.tmp/` 只留 `validate-rerun.log` 运行痕迹 | 新路径重跑 §5（F1 后 1576/264） | PASS |
 | E2 | 默认计数改实数 7/9（D3/D4 未触发），spec 注释 + §4 全文统一 | 全文 grep `D3`/`D4`/`9/9` | 无残留矛盾表述 |
 | E3 | `drawing_scale` provenance 二选一：`# user`（亲口指定，未触发 D3）；SKILL 补 provenance 契约第 5 条 | spec 注释 + §4 | 干净 |
 | E4 | 无号轴注释 6→7；自查抓到 windows"13 樘"加总笔误→12（含百叶后 5 组 12 樘）；G10/§4 同步 | 全文计数复核 | 对账一致 |
 | E5 | 百叶结构化：BL1（louver/NONE/paint ANSI32 s20/at 换算/FACADE）入表，R5b 互锁；注记删除 | 正向 PASS + N1 负向 R5b 拦截 | 收敛 |
-| E6 | md 新增 §7 公式 F1–F4；spec 12 处 calc 挂公式编号；rooms 改 user 拍板 | 抽查重算：F2(2500,4750,22) 末项=2500+21×4750=102250=OF22 ✓ | 可重算 |
+| E6 | md 新增 §7 公式 F1–F4；spec calc 挂公式编号；rooms 改 user 拍板；F1 收尾：16 台洁具反凑公式删除，按 §7 入未收敛项 | 抽查重算：F2(2500,4750,22) 末项=2500+21×4750=102250=OF22 ✓ | 可重算 |
 | E7 | `wall_ref` 必填+哨兵（schema+md§2.5+实例三处统一）；8 樘门 INTERIOR、MC1/BL1 FACADE | 正向 PASS + N2 空串拦截 | 收紧 |
 | E8 | 6 间房 `fire_note: REF` 单源引用；R5c warning | 正向零 warning + N3 手抄 warning+PASS | 单源 |
 | E9 | md §2.5 展开 instances 子表 + wall_ref 定义域 + R5b，不跳 yaml 可懂 R5 | 通读 §2.5 | 自足 |

@@ -5,7 +5,8 @@
 # 上游依据：benchmarks/workshop-annex/source-analysis.md（6 张原图反向提炼），
 #           assets/mapping-schema.md（图元画法，绘图层引用，本文件只引用不重复）。
 # 实例：benchmarks/workshop-annex/building-spec.yaml（Grill 模拟产出，须通过结构校验）。
-# 版本：0.3.0（Phase 4：D10 沟宽默认 500、D11 编号间距默认 390；见 prompt-schema.md §6）。
+# 版本：0.4.0（Phase 5：沟 along 加 center＋center_mm 内天沟表达；doors/plumbing/curtain/hvac 实例加 rotation；见 prompt-schema.md §6）。
+#   v0.3.0（Phase 4：D10 沟宽默认 500、D11 编号间距默认 390）。
 #   v0.2.0（Phase 2 品味返工：E5 百叶结构化 paint_spec、E7 wall_ref 必填+哨兵、
 #   E8 fire_note 引用化、E10 类别 enum 化、R2 缺键口径修正、R5b/R5c）。
 # ---------------------------------------------------------------------------
@@ -22,10 +23,10 @@
 # ---------------------------------------------------------------------------
 
 schema: prompt-schema
-version: "0.3.0"
+version: "0.4.0"
 
 # building-spec.yaml 顶层形态（校验锚点）：
-#   spec_version: "0.3.0"   # 必填，须等于本文件 version
+#   spec_version: "0.4.0"   # 必填，须等于本文件 version
 #   schema: prompt-schema   # 必填，固定值
 #   project: {...}          # 域 1，必填
 #   axes_structure: {...}   # 域 2，必填
@@ -488,6 +489,11 @@ domains:
                     description: "缩放向量 [sx, sy]（镜像用负值；南侧竖挺排取 [-1, 1]）。"
                     items:
                       type: number
+                  rotation:
+                    type: integer
+                    required: false
+                    default: 0
+                    description: "插入旋转角（度；常规 0/90/180/270；南侧竖挺排取 180，135 系源图外残留复刻）。"
         # workshop-annex 实例：南侧 Y=-335 竖挺排 11 个（A-CUR-MULL-01, [-1,1]）；
         #   端部入口 2 个（A-ENTRY-01, 西 7150 / 东 107150, Y=0）。
       finish_notes:
@@ -561,6 +567,11 @@ domains:
                     required: false
                     default: false
                     description: "是否 Y 镜像（true 则 scale.y 取负）。"
+                  rotation:
+                    type: integer
+                    required: false
+                    default: 0
+                    description: "插入旋转角（度；常规 0/90/180/270；workshop-annex M1024a 取 270、M1524/MLC2447 取 90）。"
                   wall_ref:
                     type: string
                     required: true
@@ -781,8 +792,13 @@ domains:
             along:
               type: enum
               required: true
-              enum: ["south", "north", "east", "west"]
-              description: "走向（檐口侧）。"
+              enum: ["south", "north", "east", "west", "center"]
+              description: "走向（檐口侧；center=中间内天沟，不依附外墙，须配 center_mm）。"
+            center_mm:
+              type: number
+              required: false
+              unit: mm
+              description: "内天沟中心线坐标（along=center 时必填，X 向沟给 Y；由 build_anchor.py A4 强制；本版仅支持 X 向内天沟）。"
             from_mm:
               type: number
               required: true
@@ -825,6 +841,11 @@ domains:
               required: false
               default: false
               description: "是否 X 镜像（源 ±1 皆见）。"
+            rotation:
+              type: integer
+              required: false
+              default: 0
+              description: "插入旋转角（度；workshop-annex 北排 6 台取 180）。"
         # workshop-annex 实例：19 台（Y=9881.4 一排 6 台 / Y=9668.4 一排 13 台）。
       hvac_pipes:
         type: list
@@ -873,6 +894,11 @@ domains:
               description: "缩放向量 [sx, sy]（A-FIXT-01 取 [±600,-600]，A-FIXT-04 默认 [0.8,0.8]）。"
               items:
                 type: number
+            rotation:
+              type: integer
+              required: false
+              default: 0
+              description: "插入旋转角（度；常规 0/90/180/270；FIXT-01 按列取 270/90，F02 取 90，F07 取 270，F06 取 90）。"
         # workshop-annex 实例：A-FIXT-01×7（X=16600/20100 两列）+A-FIXT-06×1 有实点已收敛；
         #   Phase 4 回填 A-FIXT-02×3/05×3/07×3 共 9 台（F2 calc，见 fixtures-f2-survey.md §3）；
         #   A-FIXT-02×1/03×2/04×4 共 7 台无均布结构，按 # surveyed 实测单点入表（survey §4），原图全量 24 台。
@@ -988,7 +1014,7 @@ domains:
 # =============================================================================
 # 顶层校验规则（结构校验脚本依据，与 prompt-schema.md §5 一致）
 # -----------------------------------------------------------------------------
-# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.3.0"）；
+# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.4.0"）；
 #    7 域齐全（project / axes_structure / elevations / zones_envelope /
 #    openings / roof_drainage / equipment_annotations），无多余顶层键。
 # R2 必填（v2，E5 口径修正）：required=true 不得缺失、不得为 null；required=false 缺键时：
@@ -1010,5 +1036,9 @@ domains:
 #    须在运行记录说明用户亲口指定的例外原文。
 # R6 门窗非空：openings.doors + openings.windows 至少一项非空，否则须在
 #    grill-simulation.md 记录用户确认的豁免理由（纯墙体建筑）。
+# R7 内天沟条件必填（v0.4.0，build_anchor.py A4 强制执行）：gutters[].along == center
+#    时 center_mm 必填（缺失 A4-center FAIL）；本版仅支持 X 向内天沟（span_axis=x）。
+# R8 插入旋转（v0.4.0）：doors/plumbing/curtain/hvac/windows 实例 rotation 为整数
+#    （R3 类型覆盖；常规 0/90/180/270，135 系源残留复刻，arch-draw 照值插入）。
 # =============================================================================
 

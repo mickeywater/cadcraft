@@ -1,6 +1,6 @@
 {
   "schema": "arch-drafter/mapping-schema",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "template": "template.dxf",
   "basis": "source-analysis.md Phase0 929-line report + Phase1 extraction probes (merge-table.json, .tmp/ev crops)",
   "units": {
@@ -1091,7 +1091,7 @@
       "attributes": {
         "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
       },
-      "note": "single door; scale.x = nominal width (1000/1050)",
+      "note": "single door; scale.x = nominal width (1000/1050); rotation per spec R8 (M1024a 270)",
       "tag_values": {
         "A": {
           "values": [
@@ -1112,7 +1112,7 @@
       "attributes": {
         "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
       },
-      "note": "double door; scales 1500/2400 by nominal",
+      "note": "double door; scales 1500/2400 by nominal; rotation per spec R8 (M1524/MLC2447 90)",
       "tag_values": {
         "A": {
           "values": [
@@ -1136,7 +1136,7 @@
       "attributes": {
         "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
       },
-      "note": "sanitary unit; columns X=16600/20100; mirror ±x",
+      "note": "sanitary unit; columns X=16600 rot270 / X=20100 rot90 (uniform per column); scales [-600,-600]/[600,-600]",
       "tag_values": {
         "A": {
           "values": [
@@ -1212,7 +1212,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "outdoor unit; rows Y=9881.4 (6) / Y=9668.4 (13); ±x mirror"
+      "note": "outdoor unit; 19 surveyed pairs (non-uniform); north row rotation 180; pads local(-300,+320)"
     },
     "A-FIXT-02": {
       "legacy": "$plan$00002878",
@@ -1224,7 +1224,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "73-entity complex fixture; 4-6轴 卫生间区"
+      "note": "73-entity complex fixture; 4-6轴卫生区; rotation 90 (all 4)"
     },
     "A-FIXT-03": {
       "legacy": "$plan$00002826",
@@ -1236,7 +1236,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "±1 mirrors"
+      "note": "rotation per spec R8 (use equivalent rot0 nets where exact)"
     },
     "A-FIXT-04": {
       "legacy": "JC-01-02-1F$0$$lvtry$00000171",
@@ -1245,7 +1245,7 @@
       "scale": null,
       "rotation": 0,
       "attributes": {},
-      "note": "scales 0.8 / [-1,1]",
+      "note": "scales 0.8 / [-1,1]; rotation 270 for the two [0.8,0.8]",
       "scale_rule": "[0.8,0.8] (2 refs) or [-1,1] (2 refs); default [0.8,0.8]"
     },
     "A-FIXT-05": {
@@ -1270,7 +1270,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "at (18600,8500)"
+      "note": "at (18600,8500); rotation 90"
     },
     "A-FIXT-07": {
       "legacy": "JC-01-02-1F$0$$lvtry$00000219",
@@ -1282,7 +1282,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "column X=18400 Y=6250/7150/8100"
+      "note": "column X=18400 Y=6250/7175/8100; rotation 270 (all 3)"
     },
     "A-CUR-MULL-01": {
       "legacy": "JC-01-02-1F$0$A$C3AC55402",
@@ -1294,7 +1294,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "curtain mullion; south row Y=-335 x11 mirrored [-1,1], plus (51550,2368) straight [1,1] and (-321,-321) mirrored; contains 65x335 Wipeout"
+      "note": "curtain mullion; south end-clusters 5+6 @Y-335 rotation 180 [-1,1]; (51550,2367.5) rot270; (-321,-321) rot135"
     },
     "A-CUR-MULL-02": {
       "legacy": "JC-01-02-1F$0$JC-01-02-1F$0$A$C3AC55402",
@@ -1522,7 +1522,7 @@
     "C6 rear 建-轴线 7 wipeouts are 1430x1430 WINDOW masks (Y1035-2465), not axis-bubble masks -> A-WIND.",
     "C7 A-ANNO-ROOM (Color 40) added beyond TASK S3 frame per report S12.8 (independent text layer for room names)."
   ],
-  "maturity_note": "0.9.0 + Phase 4: gutter method CLOSED (twin-line 500 band, drains on centerline), tag spacing 390 CLOSED, title axis-note height 750 conventional (pending user confirm), .pat drop-in interface specified; REMAINING: 7 true patterns pending drop-in/ruling (see pat-source-survey.md); bump to 1.0 when closed",
+  "maturity_note": "0.9.0 + Phase 4: gutter method CLOSED (twin-line 500 band, drains on centerline), tag spacing 390 CLOSED, title axis-note height 750 conventional (pending user confirm), .pat drop-in interface specified; REMAINING: 7 true patterns pending drop-in/ruling (see pat-source-survey.md); bump to 1.0 when closed | 0.9.1 Phase 5: rotation-per-spec R8, center-gutter R7, verbatim wall segments, rear mirror formula, title note sizes 559.29/414.51 (750 conventional voided).",
   "linetype_pseudo_entries": [
     "ByBlock",
     "ByLayer"

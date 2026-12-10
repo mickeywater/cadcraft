@@ -3,8 +3,10 @@
 
 用法：python3 xdiff.py <anchor.json> <sheet=dxf>... [--class plane|front|rear|gable]
   sheet 为 6 标准英文图名时类别自动判定；夹具名须配 --class。
-  每图：机查 A-AXIS 直线归一集 vs 锚点期望集（主轴 + applies_to 本图的无号轴），
-  diff 双向为空才 PASS；斜线/异形以 OTHER 行参比（必挂）。
+  每图：机查轴线归一集 vs 锚点期望集，双向为空才 PASS；斜线/异形以 OTHER 行参比（必挂）。
+  期望集（Phase 5 源实测修正）：标准 6 图按 SUP-AXIS verbatim 子集（屋面/地面数字轴缺 9/10/12/13
+  竖线、正/后立面仅 {1,11,18}＋缝轴、后立面 got-X 先镜像 105000-x、山墙查 NUM 层 {A,C}）；
+  非标准图名（夹具）走旧通用口径（数字全集＋字母/y 线＋applies_to）。
 输出：逐图 PASS/漂移 diff + `XDIFF: PASS/FAIL`。退出码 0/1/2。
 依赖：cadcraft-cli 在 PATH 上。
 """
@@ -16,14 +18,25 @@ CLASS_OF = {"ground-floor-plan": "plane", "roof-plan": "plane",
             "front-elevation": "front", "rear-elevation": "rear",
             "gable-elevation-1": "gable", "gable-elevation-2": "gable"}
 
+# 标准 6 图数字轴子集（ID 集合；源 verbatim：平面缺 9/10/12/13 竖线，立面仅 {1,11,18}）。
+NUMBERED_SUBSET = {
+    "roof-plan": None,  # None = 全集减 {"9","10","12","13"}（下式表达）
+    "ground-floor-plan": None,
+    "front-elevation": {"1", "11", "18"},
+    "rear-elevation": {"1", "11", "18"},
+}
+PLANE_DROP_IDS = {"9", "10", "12", "13"}
+# 后立面镜像：got-X（rear-x）→ plan-x。
+REAR_MIRROR_BASE = 105000
+
 
 def num(v):
     return int(v) if float(v) == int(float(v)) else float(v)
 
 
-def axes_of(dxf):
+def axes_of(dxf, layer="A-AXIS"):
     p = subprocess.run(["cadcraft-cli", "run", dxf,
-                        "--cmd", 'entities {"type":"Line","layer":"A-AXIS","limit":5000}'],
+                        "--cmd", f'entities {{"type":"Line","layer":"{layer}","limit":5000}}'],
                        capture_output=True, text=True)
     if p.returncode != 0:
         raise RuntimeError(f"entities 失败：{p.stderr.strip()[:200]}")
@@ -43,7 +56,54 @@ def axes_of(dxf):
     return got
 
 
+def mirror_rear(got):
+    out = set()
+    for s in got:
+        if s.startswith("X "):
+            out.add(f"X {num(REAR_MIRROR_BASE - float(s[2:]))}")
+        else:
+            out.add(s)
+    return out
+
+
 def expected(anchor, sheet, cls):
+    ax = anchor["axes"]
+    if sheet in CLASS_OF:
+        return expected_std(anchor, sheet, cls)
+    return expected_generic(anchor, sheet, cls)
+
+
+def expected_std(anchor, sheet, cls):
+    """标准 6 图期望集（SUP-AXIS verbatim 子集，锚点值驱动）。"""
+    ax = anchor["axes"]
+    numbered = ax["numbered_axes"]
+    lettered = ax["lettered_axes"]
+    exp = set()
+    if cls == "gable":
+        for i, v in lettered.items():
+            if i != "B":
+                exp.add(f"X {num(v)}")
+        return exp
+    if cls == "plane":
+        sub = {i for i in numbered if i not in PLANE_DROP_IDS}
+    else:  # front / rear
+        sub = set(NUMBERED_SUBSET[sheet])
+    for i in sub:
+        exp.add(f"X {num(numbered[i])}")
+    if cls == "plane":
+        for v in lettered.values():
+            exp.add(f"Y {num(v)}")
+    else:
+        for v in anchor["y_lines_mm"][cls]:
+            exp.add(f"Y {num(v)}")
+    for u in ax.get("unnumbered_axes", []) or []:
+        if sheet in (u.get("applies_to") or []):
+            exp.add(f"{u['direction']} {num(u['position_mm'])}")
+    return exp
+
+
+def expected_generic(anchor, sheet, cls):
+    """旧通用口径（夹具/未知图名）：数字全集＋字母/y 线＋applies_to。"""
     ax = anchor["axes"]
     exp = set()
     if cls in ("plane", "front", "rear"):
@@ -97,11 +157,14 @@ def main():
             fails += 1
             continue
         try:
-            got = axes_of(dxf)
+            layer = "A-AXIS-NUM" if cls == "gable" else "A-AXIS"
+            got = axes_of(dxf, layer)
         except RuntimeError as e:
             print(f"[{sheet}] FAIL：{e}")
             fails += 1
             continue
+        if sheet == "rear-elevation":
+            got = mirror_rear(got)
         exp = expected(anchor, sheet, cls)
         if not exp:
             print(f"[{sheet}] FAIL：锚点期望集为空（拒绝空对空通过）")

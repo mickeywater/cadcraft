@@ -169,7 +169,19 @@
   arch-review SKILL 表三 D3 行＋arch-draw SKILL CP 调用（加 `--sheet`）同步；prompt §B.2 同步。
   盲测 agent 已发 follow-up 补丁通知（场景 A 进行中，未及 CP，不影响）。
 
-## 8 可复跑机查（只读，仓库根）
+## 8 XDIFF 跨图机制修正＋轴网 verbatim 补全（盲测 fix-up-1 后）
+
+- 发现：xdiff 旧口径（数字全集＋字母/y 线＋applies_to）与源真相冲突：①屋面/地面缺 9/10/12/13 竖线
+  （缝轴替代，气泡仍在）；②正/后立面仅 {1,11,18}＋缝轴竖线；③后立面须镜像 105000-x 比对；
+  ④山墙无 AD 线（应查 NUM 层 {A,C}）；⑤缝轴 51150 组适用图漏地面/后立面（源四图皆有）。
+- 修复：xdiff 加标准 6 图期望子集（锚点值驱动：平面数字减 {9,10,12,13}、立面 {1,11,18}、山墙 {A,C}；
+  后立面 got-X 镜像；山墙查 NUM 层；夹具走旧通用口径）；spec 缝轴 applies_to 补 ground/rear；
+  SUP-AXIS 改写屋面/地面 verbatim 集（竖线/连线/气泡三分）；prompt §B.1 重嵌 spec（逐字节一致）＋§A.3 G7 改 surveyed 四图。
+- 验证：新 xdiff 在盲测图上精确诊断（屋面/地面各多 4 竖线待删，其余 4 图 PASS）；
+  draw-evidence 复跑（a/b PASS 21/20、c-neg 拦截 X7500/X7501）与入库日志一致；三脚本重绿。
+- 场景 A 影响：A-spec 与新 §B.1 仅差 applies_to 4 行＋注释 1 行，盲测补丁对齐后重验（AC-A 不变）。
+
+## 9 可复跑机查（只读，仓库根）
 
 ```bash
 cadcraft-cli run "inputs/功能辅房/功能车间-屋面.dxf" --cmd 'entities {"type":"Line","limit":200}'

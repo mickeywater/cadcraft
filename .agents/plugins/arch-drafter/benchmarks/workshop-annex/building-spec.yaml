@@ -81,19 +81,19 @@ axes_structure:
       position_mm: 2400
     - id: "C"
       position_mm: 9000
-  unnumbered_axes:  # user（7 条 + 适用图逐条报，未触发 D4 默认，E4 订正）
+  unnumbered_axes:  # surveyed（4 缝轴见于屋面/地面/正立面（正形）与后立面（镜像），3 轴仅地面）
     - direction: X
       position_mm: 51150
-      applies_to: [roof-plan, front-elevation]
+      applies_to: [roof-plan, ground-floor-plan, front-elevation, rear-elevation]
     - direction: X
       position_mm: 51650
-      applies_to: [roof-plan, front-elevation]
+      applies_to: [roof-plan, ground-floor-plan, front-elevation, rear-elevation]
     - direction: X
       position_mm: 74100
-      applies_to: [roof-plan, front-elevation]
+      applies_to: [roof-plan, ground-floor-plan, front-elevation, rear-elevation]
     - direction: X
       position_mm: 75000
-      applies_to: [roof-plan, front-elevation]
+      applies_to: [roof-plan, ground-floor-plan, front-elevation, rear-elevation]
     - direction: X
       position_mm: 18500
       applies_to: [ground-floor-plan]

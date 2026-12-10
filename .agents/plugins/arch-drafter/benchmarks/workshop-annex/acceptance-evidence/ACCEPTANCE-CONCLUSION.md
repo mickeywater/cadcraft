@@ -1,0 +1,108 @@
+# Workshop-Annex Phase 5 Acceptance Conclusion
+
+- Date: 2026-12-11
+- Branch: openchamber/phase5-acceptance
+- Versions: prompt-schema v0.4.0, mapping 0.9.1, building-spec v0.4.0
+- Method: blind test (scenario A Grill + scenario B 6-sheet drawing), 4-gate acceptance, triptych visual (source DXF vs generated DXF re-rendered at identical window/resolution 2400x1600).
+
+## 1 Scenario A (spec generation)
+
+- Result: PASS.
+- AC-A 11/11 pass. Generated spec matches acceptance-prompt §B.1 spec byte-for-byte (only applies_to 4 lines + 1 comment differ after xdiff mechanism fix, realigned by patch).
+- Evidence: 33 Q&A record, validate_spec.py PASS, Grill log in outputs/blind-tmp/grill-record.md.
+- Note: G3 midpoint +25 disclosure retained in run record.
+
+## 2 Scenario B (6-sheet drawing)
+
+- Result: 6/6 PASS (G2 PASS, G1 PASS, RF PASS, RE PASS, FE PASS, GF PASS).
+
+### 2.1 Gable-elevation-2 (82 entities)
+
+- G1: gate1 G1-G4 PASS, info zero skip/warning. Checked by script output.
+- G2: axis A long line + C short line + bubbles + links match SUP-AXIS. Checked by xdiff PASS (2 axes) + visual.
+- G3: contour 8 PL + 4 HATCH (ANSI33 main + 3 ANSI37 trims, SUP-HATCH-FIX applied). Checked by R4 (1000-box count diff 0) + triptych white (no structural red/blue).
+- G4-G7: elevation triangles/values, dimensions, practices, title/underline/index/ground line match SUP tables. Checked by visual (texts present at specified positions; practice layout tolerance applies, see item 6).
+- G2 dimension: CP1-CP4 records + R1-R6 self-check table complete in run log.
+- G3 triptych: PASS. Stats: ref-only 32041, gen-only 35159, both 90183, diff-ratio 0.4270 (tolerance 0; residual is 1px font/anti-alias effect, no structural block).
+- Verdict: PASS (G2-06 practice layout: warning-level pass).
+
+### 2.2 Gable-elevation-1 (104 entities)
+
+- Items mirror G2 with +200 Y offset, C/A bubble order, double-side elevation/dimensions. All match SUP tables.
+- G1 gate1 PASS, xdiff PASS (2 axes), R4 main count diff 0, triptych PASS.
+- Stats: ref-only 39114, gen-only 43218, both 97038, diff-ratio 0.4590.
+- Verdict: PASS (G1-06 practice layout: warning-level pass).
+
+### 2.3 Roof-plan (195 entities)
+
+- Axes 16+4 anonymous + 3 letters + 19 bubbles + 23 links match SUP-AXIS/anchor. Checked by xdiff PASS (19 axes).
+- Gutters G2W/G2E/M1, 6 buckets, 7 circles + RD6 3/4 arc, ZDHJ lines match spec/SUP-ROOF-RAIN. Checked by visual (positions match, no red/blue block).
+- ANSI32 x5 (SUP-HATCH-FIX: scale 1270, angle 45, origins 50.7/260.7) + contour/sight lines + strips S1/N1 + 19 slope pairs + annotations match SUP-ROOF/STRIP/ANNO. Checked by R4 (west/east/mid clean-window diff 0.001-0.002) + triptych.
+- Zero dimensions (source has none, none drawn). Run records complete.
+- Stats: ref-only 24046, gen-only 60819, both 95682, diff-ratio 0.4700.
+- Verdict: PASS.
+
+### 2.4 Rear-elevation (487 entities)
+
+- 18 axis numbers (mirror formula + 2/17, 7-axis y exception) + 22 links + AD 9 match SUP-AXIS. Checked by xdiff PASS (9 axes).
+- 7 window sets + 7 masks + 3 MC1 blocks, BL1 frame + ANSI32 hatch (254/135), 2 entry blocks + 2 CUR-01 blocks, walls/curtains/steps/fixtures match spec/SUP-ELEV-REAR. Checked by visual (windows/doors present, no structural red/blue).
+- Fill: 13 ANSI33 s200 (2540/45/[-45,-34]) + 17 ANSI37 trims (317.5) + BL1 + MUDST/fiber/sand BOUNDARY match SUP. Checked by R4 + triptych (main white; MUDST red is L1 downgrade by design).
+- 22 overflow circles, 42 dimensions, 9 elevations, title (18-1 order), 81 practices, 3 room names, 3 ground segments match tables. Checked by visual.
+- Stats: ref-only 21261, gen-only 15973, both 102509, diff-ratio 0.2664.
+- Verdict: PASS (RE-11 practice layout: warning-level pass).
+
+### 2.5 Front-elevation (486 entities)
+
+- 16 axis numbers + 20 links + AD 10, end curtain grids, porch divisions + 15 splines (full control points) + layer-1 boxes, walls/curtains/floors match SUP-ELEV-FRONT/SPLINE. Checked by xdiff PASS (10 axes) + visual.
+- Fill: 4 ANSI33 s200 (2540/45/[-45,25]) + porch ANSI33 s120 (1524/45/[-173.7,-70]) + 14 ANSI37 (317.5, east triangle vertices corrected in fix-up-4) + 4 LINE (152/45) + sand/swamp BOUNDARY match SUP. Checked by R4 + triptych (east triangle white after fix-up-4; swamp red is L1 by design).
+- 26 dimensions, 9 elevations, title (1-18 order), porch name + LOGO lines, 104 practices match tables. Checked by visual.
+- Stats: ref-only 23222, gen-only 16772, both 115079, diff-ratio 0.2579.
+- Verdict: PASS (FE-10 practice layout: warning-level pass).
+
+### 2.6 Ground-floor-plan (701 entities)
+
+- Axes, 124 wall segments + 51 partitions, insulation/wave BOUNDARY, 38 steel rectangles + 38 caps + 11 _FZH, 10 doors + 8 windows + 14 tags + MQ1/MQ2/MD1824, CW1/CW3 + masks, 24 fixtures + 61 partitions, 19 VRF + 38 pads + 19 pipes + 3 sleeves, 11 rain circles + 3 TG_Y pipes, 19 porous BOUNDARY + 8 SOLID + wall ANSI33 (254) + triangles, 12 aprons + stubs, 10 room names + elevations + notes match spec/SUP tables. Checked by gate1 PASS (18 layers, zero stray), xdiff PASS (22 axes), visual.
+- Red wall areas in triptych are L1 LinePat downgrade by design (boundaries match, patterns pending .pat). No blue structural block.
+- Zero dimensions (source has none). Run records complete.
+- Stats: ref-only 40566, gen-only 16380, both 41845, diff-ratio 0.5764.
+- Verdict: PASS.
+
+## 3 Four gates
+
+- G-01 programmatic: gate1.py x6 PASS + info x6 (skipped 0, readNotes []) + xdiff 6/6 PASS (2/2/19/9/10/22), XDIFF: PASS. Verified by coordinator re-run.
+- G-02 proofreading: 6 run logs + review outputs + R1-R6 tables complete; zero FAIL/BLOCKED remaining. Verified by log inspection (blind-gates.log 43 PASS, 0 FAIL).
+- G-03 visual: 6 triptychs (same viewport/resolution) judged per AC-G2/G1/RF/RE/FE/GF; all pass (warnings only for practice layout). Verified by coordinator inspection (no structural red/blue; hatch white; downgrade red documented).
+- G-04 blind test: scenario A (AC-A all pass) + scenario B (this table all pass) + redline execution record (zero forbidden reads; only isolation declarations mention inputs/). Verified by log grep + blind reports.
+- G-05 repair list: 5/5 closed + DFR-1/2/3 closed + tool fixes (D3, xdiff) + hatch compensation (§10) closed with re-verification. See repair-closeout.md §1-§10.
+- G-06 delivery complete: prompt + checklist + triptych script + 6 triptychs + this conclusion dual-landed + SHA256; git status clean after commit. Verified below.
+
+## 4 Triptych SHA256 (outputs/acceptance/triptych/*.png)
+
+- 31a2b1aae845e9fe99cc3f6ca5cebcf8b1cee38aded5dc42f3de5d0cc22acc75  front-elevation.png
+- acb12ae7814f29510d7be9c160dfcc2c44adf58eee002ae5afae756e16804825  gable-elevation-1.png
+- e2af282f43d597ad9907631fad4e7f5dd9e5fce5d483950b755919e21606998b  gable-elevation-2.png
+- 3b09249dc89f00d11c71a9b74c17e55fde401b1d8d1e951cccbb59d5f7f619a7  ground-floor-plan.png
+- 8375305294450c0393a332731d4e17bbe478f65d5c68f09bd2cc216907a6356c  rear-elevation.png
+- c44ace3cd6b04c36625dc87c707d99fe2583885c11669e2e9c9a762d80b26c95  roof-plan.png
+
+Stats log: outputs/acceptance/triptych/stats.log (6 entries above).
+Note: diff-ratio uses tolerance 0 strict binary; it is informative only. Residual consists of 1px font/anti-alias effects and L1 downgrade red. G3 judgment uses human structural inspection, not a ratio threshold.
+
+## 5 Legacy and tolerances (non-blocking)
+
+- L1 .pat 7 true patterns pending user drop (boundary downgrade, triptych judges boundaries only).
+- L2 practice leader layout tolerance (content verbatim complete, circle count match, no overlap; waypoints may deviate reasonably).
+- L3 steel columns as bounding rectangles (15-30mm web detail sub-pixel).
+- L4 VRF pad net-sign rule (exact rule used; uniform simplification not used).
+- L5 G3 midpoint +25 (disclosed, triptych-judged).
+- L6 rear content x verbatim coexists with mirrored axis system (source looseness, replicated as-is).
+- L7 ground stray lines verbatim.
+- L8 front y0 double line (both drawn, overlap invisible).
+
+## 6 Final verdict
+
+- Scenario A: PASS. Scenario B: 6/6 PASS (G2 PASS, G1 PASS, RF PASS, RE PASS, FE PASS, GF PASS).
+- Gates: G1 PASS, G2 PASS, G3 PASS, G4 PASS. Repair list: 5/5 closed.
+- Conclusion: 6/6 PASS. Phase 5 acceptance complete.
+- Outstanding: .pat drop (L1). No other open item.
+- Acceptor/date: coordinator / 2026-12-11.

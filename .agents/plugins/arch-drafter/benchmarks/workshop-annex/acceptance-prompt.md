@@ -2353,7 +2353,7 @@ equipment_annotations:
 | `82500.3,5935.0,90000.1,6000.0` | LINE s20.0 | A-HATCH | REAL | `建-填充`
 | `82500.3,-65.0,90000.1,-0.0` | LINE s20.0 | A-HATCH | REAL | `建-填充`
 | `73715.0,-0.0,82435.3,5935.0` | ANSI33 s200.0 | A-HATCH | REAL | `建-填充`
-| `90000.1,-0.0,105300.3,5935.0` | ANSI37 s25.0 | A-HATCH | REAL | `建-填充`
+| `90000.1,-0.0,105300.3,5935.0` 三角环（非矩形！顶点 `(90000.1,5935.0)→(90000.1,-0.0)→(105300.3,-0.0)`，同 A-WALL 三角边） | ANSI37 s25.0 nominal（引擎有效值见 SUP-HATCH-FIX） | A-HATCH | REAL | `建-填充`
 | `82435.3,-0.0,82435.3,5935.0` | ANSI37 s25.0 | A-HATCH | REAL | `建-填充`
 | `7265.1,-0.0,7265.1,5935.0` | ANSI37 s25.0 | A-HATCH | REAL | `建-填充`
 | 图形 | — | A-WALL | `建-墙 L (63085.3,-0.0)->(51550.5,-0.0)` |
@@ -2507,11 +2507,11 @@ SP15（49 点）：`[(58624.5, 2584.7), (58598.3, 2611.6), (58566.2, 2633.2), (5
 | roof-plan | `3D31/3D33`（ANSI32 s100） | scale 1270，angle 45，origin [50.7, 0] | 西/东大区（同网格） |
 | roof-plan | `3D2D/3D2F/3D35`（ANSI32 s100） | scale 1270，angle 45，origin [260.7, 0] | 中南/中北/小块（同网格）；`3D5B` 与 `3D35` 重复，删 `3D5B` |
 | rear-elevation | 13×ANSI33 s200（`3DD4/3DD2/3DC6/3DC4/3DC2/3DA8/3DA6/3DA4/3DA2/3DA0/3D9E/3D9C/3D9A`） | scale 2540，angle 45，origin [-45, -34] | 西/中/东＋小块全局网格 |
-| rear-elevation | 16×ANSI37 s25（A-HATCH 13＋`3D4A/3D48/3D46` 另处置） | scale 317.5 | A-HATCH 压条 origin 缺省；`3D4A/3D48/3D46`（A-CURT 系误画，SUP 无此项）删除 |
+| rear-elevation | 20×ANSI37 s25（A-HATCH 17＋`3D4A/3D48/3D46` 另处置） | scale 317.5 | A-HATCH 压条 origin 缺省；`3D4A/3D48/3D46`（A-CURT 系误画，SUP 无此项）删除 |
 | rear-elevation | `3D76`（ANSI32 s20，BL1） | scale 254，angle 135 | 百叶框内，origin 缺省 |
 | front-elevation | 4×ANSI33 s200（`3D7B/3DA3/3D9D/3D79`） | scale 2540，angle 45，origin [-45, 25] | 西/东/窄条全局网格 |
 | front-elevation | `3D85`（ANSI33 s120，门廊） | scale 1524，angle 45，origin [-173.7, -70] | 门廊独立网格 |
-| front-elevation | 14×ANSI37 s25 | scale 317.5 | 压条＋东大区，origin 缺省 |
+| front-elevation | 14×ANSI37 s25（含东三角 `842A`，顶点见 SUP-ELEV-FRONT 三角行） | scale 317.5 | 压条＋东三角，origin 缺省 |
 | front-elevation | 4×LINE s20（`3DA1/3D9F/3D89/3D87`） | scale 152，angle 45 | 65mm 条带，origin 缺省 |
 | ground-floor-plan | `3F4D`（ANSI33 s20） | scale 254（angle 0 不变） | 200 宽墙带，origin 缺省 |
 

@@ -875,7 +875,7 @@ domains:
                 type: number
         # workshop-annex 实例：A-FIXT-01×7（X=16600/20100 两列）+A-FIXT-06×1 有实点已收敛；
         #   Phase 4 回填 A-FIXT-02×3/05×3/07×3 共 9 台（F2 calc，见 fixtures-f2-survey.md §3）；
-        #   A-FIXT-02×1/03×2/04×4 共 7 台无均布结构待裁决（survey §4），原图全量 24 台。
+        #   A-FIXT-02×1/03×2/04×4 共 7 台无均布结构，按 # surveyed 实测单点入表（survey §4），原图全量 24 台。
       fire_equipment:
         type: list
         required: false

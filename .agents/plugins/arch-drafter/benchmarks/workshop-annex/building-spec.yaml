@@ -5,7 +5,8 @@
 #   "建一栋105米长、9米进深的单层功能车间，1:150出全套6张图，常规做法就行。"
 # 收敛过程：benchmarks/workshop-annex/grill-simulation.md（三轮追问实录，v0.2.0 复验；
 #   Phase 4 回填见该记录 §8：洁具 F2 9 台 + D10/D11 默认落地）。
-# 注释标记：# user=用户亲口确认，# Dn=默认建议（§3编号），# calc Fn=§7 公式展开（可重算）。
+# 注释标记：# user=用户亲口确认，# Dn=默认建议（§3编号），# calc Fn=§7 公式展开（可重算），
+#   # surveyed=源图实测复刻（Phase 4 16 台中无均布结构 7 台专用，见 fixtures-f2-survey.md §4）。
 # 通过 skills/arch-grill/validate_spec.py R1-R6+R5b/R5c 校验（输出全文见运行记录）。
 # =============================================================================
 
@@ -575,7 +576,7 @@ equipment_annotations:
     - {from: [80000, 9668.4], to: [80000, 9300]}
     - {from: [87500, 9668.4], to: [87500, 9300]}
     - {from: [95000, 9668.4], to: [95000, 9300]}
-  plumbing_fixtures:  # user（FIXT-01 七台 +FIXT-06 报实点，镜像 F4）+ Phase 4 回填 9 台（§3 G1/G2/G3 calc；7 台待裁见 fixtures-f2-survey.md §4）
+  plumbing_fixtures:  # user（FIXT-01 七台 +FIXT-06 报实点，镜像 F4）+ Phase 4 回填 9 台 calc（§3 G1/G2/G3）+ 7 台 surveyed 实测单点（§4，无均布结构；PENDING 清零）
     - {block: A-FIXT-01, at: [16600, 8150], scale: [600, -600]}
     - {block: A-FIXT-01, at: [16600, 6950], scale: [-600, -600]}
     - {block: A-FIXT-01, at: [16600, 4550], scale: [600, -600]}
@@ -596,6 +597,14 @@ equipment_annotations:
     - {block: A-FIXT-07, at: [18400, 6250], scale: [1, 1]}
     - {block: A-FIXT-07, at: [18400, 7175], scale: [1, 1]}
     - {block: A-FIXT-07, at: [18400, 8100], scale: [1, 1]}
+    # surveyed 实测单点 7 台（无均布结构，与上 9 台 calc 均布位区分；来源见 fixtures-f2-survey.md §2/§4）
+    - {block: A-FIXT-02, at: [18850, 6299.4], scale: [1, 1]}  # surveyed 地面.dxf/建-洁具/$plan$00002878（东单台，量取 6299.35 取 1 位）
+    - {block: A-FIXT-03, at: [15100, 7900], scale: [-1, -1]}  # surveyed 地面.dxf/建-洁具/$plan$00002826（西列顶格）
+    - {block: A-FIXT-03, at: [18600, 7300], scale: [1, 1]}  # surveyed 地面.dxf/建-洁具/$plan$00002826（东区，与上台跨室对角）
+    - {block: A-FIXT-04, at: [32500, 4873.7], scale: [0.8, 0.8]}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（车间二管井孤台，量取 4873.67 取 1 位）
+    - {block: A-FIXT-04, at: [20300, 8650], scale: [-1, 1]}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（东顶）
+    - {block: A-FIXT-04, at: [19850, 5075], scale: [0.8, 0.8]}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（盥洗区）
+    - {block: A-FIXT-04, at: [18300, 8500], scale: [-1, 1]}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（中顶）
   fire_equipment: []  # user（无）
   reserved_holes:  # user 口述"C 墙 6 个留洞均布" + calc F2(10000,17000,6) 展点位经确认；洞尺寸待定 null
     - {at: [10000, 9150], size_mm: null}

@@ -3,13 +3,13 @@
 # ---------------------------------------------------------------------------
 # 口头需求（一句白话，用户原话）：
 #   "建一栋105米长、9米进深的单层功能车间，1:150出全套6张图，常规做法就行。"
-# 收敛过程：benchmarks/workshop-annex/grill-simulation.md（三轮追问实录）。
-# 注释标记：# user=用户亲口确认，# Dn=默认建议（§3编号），# calc=规律展开经用户确认。
-# 通过 .tmp/validate_spec.py R1-R6 校验（输出全文见运行记录）。
+# 收敛过程：benchmarks/workshop-annex/grill-simulation.md（三轮追问实录，v0.2.0 复验）。
+# 注释标记：# user=用户亲口确认，# Dn=默认建议（§3编号），# calc Fn=§7 公式展开（可重算）。
+# 通过 skills/arch-grill/validate_spec.py R1-R6+R5b/R5c 校验（输出全文见运行记录）。
 # =============================================================================
 
 schema: prompt-schema
-spec_version: "0.1.0"
+spec_version: "0.2.0"
 
 project:
   project_name: 功能辅房  # user
@@ -17,7 +17,7 @@ project:
   building_class: 戊类  # D1
   fire_rating: 二级  # D2
   floors_above_ground: 1  # user
-  drawing_scale: "1:150"  # user（即 D3）
+  drawing_scale: "1:150"  # user（亲口指定，未触发 D3 默认，E3）
   sheet_set:  # user（6 张全套，顺序即验收顺序）
     - drawing: gable-elevation-2
       title: A~C 轴立面图
@@ -78,7 +78,7 @@ axes_structure:
       position_mm: 2400
     - id: "C"
       position_mm: 9000
-  unnumbered_axes:  # user（6 条 + 适用图逐条报）
+  unnumbered_axes:  # user（7 条 + 适用图逐条报，未触发 D4 默认，E4 订正）
     - direction: X
       position_mm: 51150
       applies_to: [roof-plan, front-elevation]
@@ -100,7 +100,7 @@ axes_structure:
     - direction: Y
       position_mm: 4500
       applies_to: [ground-floor-plan]
-  columns:  # user 口述"钢柱沿南北墙、每条数字轴一根" + calc 展开 32 根（D5）
+  columns:  # user 口述"钢柱沿南北墙、每条数字轴一根" + calc F1（16 轴 × {Y=0,Y=9000}）展开 32 根（D5）
     - id: C1
       at: [0, 0]
       column_type: steel
@@ -261,36 +261,36 @@ elevations:
   facade_axis_lines: {}  # user（自动生成）
 
 zones_envelope:
-  rooms:  # user（12 间逐条报范围；车间 6 间均分轴网，calc 展轴号经确认）
+  rooms:  # user（12 间起止轴逐段拍板；F1 均分仅作提议，拍板后 provenance 为 user，E6）
     - name: 车间一
       bounds: {from_numbered_axis: "1", to_numbered_axis: "4", from_lettered_axis: A, to_lettered_axis: C}
       floor_level_key: indoor_floor
-      fire_note: 戊类，耐火等级二级
+      fire_note: REF
       label_height: 750
     - name: 车间二
       bounds: {from_numbered_axis: "4", to_numbered_axis: "7", from_lettered_axis: A, to_lettered_axis: C}
       floor_level_key: indoor_floor
-      fire_note: 戊类，耐火等级二级
+      fire_note: REF
       label_height: 750
     - name: 车间三
       bounds: {from_numbered_axis: "7", to_numbered_axis: "9", from_lettered_axis: A, to_lettered_axis: C}
       floor_level_key: indoor_floor
-      fire_note: 戊类，耐火等级二级
+      fire_note: REF
       label_height: 750
     - name: 车间四
       bounds: {from_numbered_axis: "9", to_numbered_axis: "12", from_lettered_axis: A, to_lettered_axis: C}
       floor_level_key: indoor_floor
-      fire_note: 戊类，耐火等级二级
+      fire_note: REF
       label_height: 750
     - name: 车间五
       bounds: {from_numbered_axis: "12", to_numbered_axis: "14", from_lettered_axis: A, to_lettered_axis: C}
       floor_level_key: indoor_floor
-      fire_note: 戊类，耐火等级二级
+      fire_note: REF
       label_height: 750
     - name: 车间六
       bounds: {from_numbered_axis: "14", to_numbered_axis: "18", from_lettered_axis: A, to_lettered_axis: C}
       floor_level_key: indoor_floor
-      fire_note: 戊类，耐火等级二级
+      fire_note: REF
       label_height: 750
     - name: 门廊
       bounds: {from_numbered_axis: "9", to_numbered_axis: "11", from_lettered_axis: A, to_lettered_axis: B}
@@ -360,7 +360,7 @@ zones_envelope:
     - id: PW4
       from: [22500, 2400]
       to: [22500, 9000]
-  curtain_walls:  # user（南墙竖挺排均布 11 个 calc + 两端入口；其余幕墙用户未提，本轮未收敛）
+  curtain_walls:  # user（南墙竖挺排 F2(5000,9500,11) calc + 两端入口实点；其余幕墙用户未提，本轮未收敛）
     - id: CW1
       kind: mullion_row
       block: A-CUR-MULL-01
@@ -397,25 +397,25 @@ zones_envelope:
       applies_to: all
 
 openings:
-  doors:  # user（5 组 10 樘逐条报点位；MQ1/MQ2/MD1824 洞口待定，本轮未进表）
+  doors:  # user（5 组 10 樘逐条报点位；隔墙门 wall_ref 取 INTERIOR 哨兵 E7；MQ1/MQ2/MD1824 洞口待定，本轮未进表）
     - mark: M1024
       width_mm: 1000
       block: A-DOR-01
       instances:
-        - {at: [18500, 4350], mirror_x: false, mirror_y: true, wall_ref: ""}
-        - {at: [21798.8, 5700], mirror_x: false, mirror_y: true, wall_ref: ""}
+        - {at: [18500, 4350], mirror_x: false, mirror_y: true, wall_ref: INTERIOR}
+        - {at: [21798.8, 5700], mirror_x: false, mirror_y: true, wall_ref: INTERIOR}
     - mark: NONE_1
       width_mm: 1050
       block: A-DOR-01
       instances:
-        - {at: [25825, 3600], mirror_x: false, mirror_y: true, wall_ref: ""}
-        - {at: [23225, 3600], mirror_x: false, mirror_y: true, wall_ref: ""}
-        - {at: [29425, 3600], mirror_x: false, mirror_y: true, wall_ref: ""}
+        - {at: [25825, 3600], mirror_x: false, mirror_y: true, wall_ref: INTERIOR}
+        - {at: [23225, 3600], mirror_x: false, mirror_y: true, wall_ref: INTERIOR}
+        - {at: [29425, 3600], mirror_x: false, mirror_y: true, wall_ref: INTERIOR}
     - mark: M1524
       width_mm: 1500
       block: A-DOR-02
       instances:
-        - {at: [15000, 2050], mirror_x: true, mirror_y: false, wall_ref: ""}
+        - {at: [15000, 2050], mirror_x: true, mirror_y: false, wall_ref: INTERIOR}
     - mark: MLC2442
       width_mm: 2400
       block: A-DOR-02
@@ -426,9 +426,9 @@ openings:
       width_mm: 2400
       block: A-DOR-02
       instances:
-        - {at: [63000, 5700], mirror_x: false, mirror_y: false, wall_ref: ""}
-        - {at: [73800, 5700], mirror_x: false, mirror_y: true, wall_ref: ""}
-  windows:  # user（4 组 13 樘；百叶无块定义，转 general_notes 注记）
+        - {at: [63000, 5700], mirror_x: false, mirror_y: false, wall_ref: INTERIOR}
+        - {at: [73800, 5700], mirror_x: false, mirror_y: true, wall_ref: INTERIOR}
+  windows:  # user（5 组 12 樘；BL1 百叶 E5 结构化：louver/NONE/paint_spec，R5b）
     - mark: C1313
       width_mm: 1300
       kind: casement
@@ -456,10 +456,17 @@ openings:
       width_mm: 1300
       kind: curtain_window
       block: A-WIN-03
-      instances:  # user 口述"后立面门廊 3 樘均布" + calc 展点位经确认
-        - {at: [20000, 1100], rotation: 0, wall_ref: ""}
-        - {at: [50000, 1100], rotation: 0, wall_ref: ""}
-        - {at: [80000, 1100], rotation: 0, wall_ref: ""}
+      instances:  # user 口述"后立面门廊 3 樘均布" + calc F2(20000,30000,3) 展点位经确认
+        - {at: [20000, 1100], rotation: 0, wall_ref: FACADE}
+        - {at: [50000, 1100], rotation: 0, wall_ref: FACADE}
+        - {at: [80000, 1100], rotation: 0, wall_ref: FACADE}
+    - mark: BL1  # user 口述"后立面 10~11 轴间、檐口下 1 米、洞口 1300 宽"换算：X=(52250+62700)/2=57475，Y=5300-1000=4300
+      width_mm: 1300
+      kind: louver
+      block: NONE
+      paint_spec: {pattern: ANSI32, scale: 20}  # user（源 A-百叶 ANSI32 s20 实测值）
+      instances:
+        - {at: [57475, 4300], rotation: 0, wall_ref: FACADE}
   label_rule:
     style: _TCH_WINDOW
     height: 446.25
@@ -488,7 +495,7 @@ roof_drainage:
     - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [78582, 8938]}
     - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [101889, 8938]}
     - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [93942, 8938]}
-  drains:  # user（6 处逐条报）
+  drains:  # user（6 处逐条报；镜像 F4 奇偶交错经确认）
     - {id: RD1, at: [7150, 8750], mirror_y: false}
     - {id: RD2, at: [37200, 8750], mirror_y: true}
     - {id: RD3, at: [82850, 8750], mirror_y: false}
@@ -499,7 +506,7 @@ roof_drainage:
     - {id: DP1, at: [7150, 8750]}
     - {id: DP2, at: [37200, 8750]}
     - {id: DP3, at: [82850, 8750]}
-  overflows:  # user 口述"后立面檐口下 400 均布 22 个" + calc 展点位经确认（D8）
+  overflows:  # user 口述"后立面檐口下 400 均布 22 个" + calc F2(2500,4750,22) 展点位经确认（D8）
     - {id: OF1, at: [2500, 4900], diameter_mm: 150}
     - {id: OF2, at: [7250, 4900], diameter_mm: 150}
     - {id: OF3, at: [12000, 4900], diameter_mm: 150}
@@ -527,7 +534,7 @@ roof_drainage:
     - {id: G2, along: north, from_mm: 0, to_mm: 105600, width_mm: null}
 
 equipment_annotations:
-  hvac_outdoor_units:  # user 口述"北墙外两排 6+13 均布"+calc 展点位经确认（镜像交错）
+  hvac_outdoor_units:  # user 口述"北墙外两排 6+13 均布" + calc F2 排1(10000,16000,6)/排2(5000,7500,13) 展点位经确认（镜像 F4 交错）
     - {at: [10000, 9881.4], mirror_x: false}
     - {at: [26000, 9881.4], mirror_x: true}
     - {at: [42000, 9881.4], mirror_x: false}
@@ -547,7 +554,7 @@ equipment_annotations:
     - {at: [80000, 9668.4], mirror_x: false}
     - {at: [87500, 9668.4], mirror_x: true}
     - {at: [95000, 9668.4], mirror_x: false}
-  hvac_pipes:  # user 口述"冷媒管随外机、每台一条进墙短线"+calc 展 19 条经确认
+  hvac_pipes:  # user 口述"冷媒管随外机、每台一条进墙短线" + calc F3（to=[x,9300]）展 19 条经确认
     - {from: [10000, 9881.4], to: [10000, 9300]}
     - {from: [26000, 9881.4], to: [26000, 9300]}
     - {from: [42000, 9881.4], to: [42000, 9300]}
@@ -567,7 +574,7 @@ equipment_annotations:
     - {from: [80000, 9668.4], to: [80000, 9300]}
     - {from: [87500, 9668.4], to: [87500, 9300]}
     - {from: [95000, 9668.4], to: [95000, 9300]}
-  plumbing_fixtures:  # user（FIXT-01 七台 +FIXT-06 报实点；其余按卫生区分区摆 calc，经确认）
+  plumbing_fixtures:  # user（FIXT-01 七台 +FIXT-06 报实点，镜像 F4；其余 calc F2 分区均布经确认：02(18000,3000,4)@Y6000、03(19000,500,2)@Y5000、04 两组(17000,500,2)+(20500,500,2)@Y7000、05(18000,2000,3)@Y5580、07 Y 向(6000,1000,3)@X18400）
     - {block: A-FIXT-01, at: [16600, 8150], scale: [600, -600]}
     - {block: A-FIXT-01, at: [16600, 6950], scale: [-600, -600]}
     - {block: A-FIXT-01, at: [16600, 4550], scale: [600, -600]}
@@ -593,7 +600,7 @@ equipment_annotations:
     - {block: A-FIXT-07, at: [18400, 7000], scale: [1, 1]}
     - {block: A-FIXT-07, at: [18400, 8000], scale: [1, 1]}
   fire_equipment: []  # user（无）
-  reserved_holes:  # user 口述"C 墙 6 个留洞均布"+calc 展点位经确认；洞尺寸待定 null
+  reserved_holes:  # user 口述"C 墙 6 个留洞均布" + calc F2(10000,17000,6) 展点位经确认；洞尺寸待定 null
     - {at: [10000, 9150], size_mm: null}
     - {at: [27000, 9150], size_mm: null}
     - {at: [44000, 9150], size_mm: null}
@@ -609,7 +616,7 @@ equipment_annotations:
     main_height: 1050
     scale_height: 750
     axis_range_note: 1~18  # user
-  general_notes:  # user（5 条原文抄录；百叶无块定义转注记，已告知用户 Phase 4 按注记画填充）
+  general_notes:  # user（4 条原文抄录；E5：百叶已回 windows 结构化，不再放注记）
     - text: 与道路顺坡连接
       sheet: ground-floor-plan
     - text: 水泥找平层平整度正负差相加小于20mm
@@ -618,5 +625,3 @@ equipment_annotations:
       sheet: front-elevation
     - text: 具体位置由业主确定后再施工
       sheet: front-elevation
-    - text: 后立面百叶1处，ANSI32填充
-      sheet: rear-elevation

@@ -1,9 +1,9 @@
 # prompt-schema（arch-drafter 建筑规格输入模式说明）
 
-- 机器版：`assets/prompt-schema.yaml`（v0.1.0，字段约束以 yaml 为准，本文件为解读与话术）。
+- 机器版：`assets/prompt-schema.yaml`（v0.2.0，字段约束以 yaml 为准，本文件为解读与话术）。
 - 依据：`benchmarks/workshop-annex/source-analysis.md`（6 张原图反向提炼）+ `assets/mapping-schema.md`（画法引用）。
-- 产出：`building-spec.yaml`（Grill 收敛结果，须通过 §5 结构校验 R1–R6）。
-- 版本：0.1.0（Phase 2 终稿）。数字口径：长度/坐标 mm（整数优先，小数至多 1 位），标高 m（3 位小数），坡度 %（至多 1 位小数），轴号一律字符串。
+- 产出：`building-spec.yaml`（Grill 收敛结果，须通过 §5 结构校验 R1–R6 + R5b/R5c）。
+- 版本：0.2.0（Phase 2 品味返工 E1–E10；变更见 §6）。数字口径：长度/坐标 mm（整数优先，小数至多 1 位），标高 m（3 位小数），坡度 %（至多 1 位小数），轴号一律字符串。
 
 ## 1 七域总览
 
@@ -17,9 +17,8 @@
 | 6 屋面与排水 | `roof_drainage` | 第 3 轮 | 是 | 屋面类型、坡度、雨水斗/管、溢流口、排水沟 |
 | 7 设备与注记 | `equipment_annotations` | 第 3 轮 | 是 | 暖通/洁具/消防/留洞、散水地坪、图题、通用说明 |
 
-7 域在实例中一律齐全（R1）；域内选填字段可用 `[]` / `{}` / `null` / 缺省表达"无"，
-语义见各字段 `description`。`null` 与"缺键"语义不同：R2 要求 required=false 但有业务含义的
-空值必须显式写 `null`（如 `offset_mm: null`），不得整键缺失。
+7 域在实例中一律齐全（R1）；域内选填字段缺键/空值语义见 R2v2（§5）：
+有非空默认的缺键用默认，无 default 键的缺键=无，仅 4 个待定 null 字段须显式给值或 null。
 
 ## 2 字段定义（按域，必填 ★ / 选填 ☆）
 
@@ -29,8 +28,8 @@
 |---|---|---|---|---|
 | `project_name` | ★ | string | — | 项目名称（中文，写入图签） |
 | `building_name` | ★ | string | — | 单体名称（中文） |
-| `building_class` | ☆ | string | 戊类 ※ | 火灾危险性类别，原文抄录 |
-| `fire_rating` | ☆ | string | 二级 ※ | 耐火等级，原文抄录 |
+| `building_class` | ☆ | enum | 戊类 ※ | 甲/乙/丙/丁/戊五选一（E10，错别字 R3 拦截） |
+| `fire_rating` | ☆ | enum | 二级 ※ | 一/二/三/四级四选一（E10，错别字 R3 拦截） |
 | `floors_above_ground` | ★ | integer | — | 地上层数 |
 | `drawing_scale` | ★ | enum | 1:150 ※ | 1:50/1:100/1:150/1:200（须配 `_TCH_ARCH&&150` 样式族） |
 | `sheet_set` | ★ | list | — | 出图清单，元素 `{drawing, title}`，顺序即验收顺序 |
@@ -74,18 +73,36 @@ workshop-annex 注意：前后立面檐口 5.300、山墙 5.400，按源分列�
 | `curtain_walls` | ☆ | list | `[]` | 幕墙 `[{id, kind, block, instances}]`，块须命中 mapping-schema §4 |
 | `finish_notes` | ☆ | list | `[]` | 做法说明 `[{text, applies_to}]`，原文抄录，Grill 按墙面归纳 5~8 条 |
 
-`floor_level_key` 须命中域 3 `levels[].key`（R5）。保温 `hatch_spacing_mm` 默认 51.4（※）。
+`floor_level_key` 须命中域 3 `levels[].key`（R5）。`fire_note` 取值三选一（E8）：
+`""`=无，`REF`=引用 `project.building_class`/`fire_rating`（arch-draw 拼接渲染），
+其他原文为例外（须用户亲口指定，校验报 R5c warning）。保温 `hatch_spacing_mm` 默认 51.4（※）。
 
-### 2.5 openings（3 字段）
+### 2.5 openings（3 字段；instances 展开见下，E9）
 
 | 字段 | 必填 | 类型 | 默认 | 说明 |
 |---|---|---|---|---|
 | `doors` | ☆ | list | `[]` | 门 `[{mark, width_mm, block, instances}]`，`width_mm` 即块 scale.x |
-| `windows` | ☆ | list | `[]` | 窗 `[{mark, width_mm, kind, block, instances}]`，`kind` 含百叶 louver |
+| `windows` | ☆ | list | `[]` | 窗 `[{mark, width_mm, kind, block, paint_spec?, instances}]`，`kind` 含百叶 louver |
 | `label_rule` | ★ | map | — | 编号规则固定值：`_TCH_WINDOW` / 446.25 / 洞口上方居中；`offset_mm: null`（Phase 4 定统一间距） |
 
+门实例 `doors[].instances[]` 内部结构：
+
+| 子字段 | 必填 | 类型 | 定义域 |
+|---|---|---|---|
+| `at` | ★ | [number, number] | 插入点 [x, y]（mm），居洞口中心、墙中线 |
+| `mirror_x` | ☆ | boolean | 默认 false；true 则 scale.x 取负 |
+| `mirror_y` | ☆ | boolean | 默认 false；true 则 scale.y 取负 |
+| `wall_ref` | ★ | string | 外墙 id（须命中域 4，或哨兵 `INTERIOR`=隔墙/室内洞口、`FACADE`=立面特有无平面对应；空串非法，R5 拦截） |
+
+窗实例 `windows[].instances[]` 内部结构：`at`（★，洞口中心；百叶为立面坐标）、
+`rotation`（☆ integer，默认 0）、`wall_ref`（★，定义域同门，百叶填 `FACADE`）。
+
+百叶结构化（E5）：`kind: louver` 时 `block` 须为 `NONE` 且 `paint_spec: {pattern, scale}`
+必填（R5b 三者互锁：louver⟺NONE⟺paint_spec）；有块窗种不得填 `paint_spec`
+（无 default 键，缺键=无，R2v2）。不许把百叶扔进 `general_notes` 自由文本冒充收敛。
+
 R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并在运行记录留豁免理由。
-无编号门 `mark` 填 `NONE_序号`。`wall_ref` 非空须命中域 4 外墙 id（R5）。
+无编号门 `mark` 填 `NONE_序号`。
 
 ### 2.6 roof_drainage（6 字段）
 
@@ -191,18 +208,42 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 三轮问完 → 组装 `building-spec.yaml` → 跑 §5 结构校验 → 通过则交付，
 不通过则返回对应轮次补问（缺失/类型/引用错误定位到字段级）。
 
-## 5 结构校验规则 R1–R6（与 prompt-schema.yaml 尾部一致，yaml 为准）
+## 5 结构校验规则 R1–R6 + R5b/R5c（与 prompt-schema.yaml 尾部一致，yaml 为准）
 
 - R1 顶层：`schema` == `prompt-schema`，`spec_version` == yaml `version`，7 域齐全，无多余顶层键。
-- R2 必填：required=true 不得缺失、不得 null；required=false 的业务空值须显式 `null`，不得缺键。
-- R3 类型：string/number/integer（bool 不算）/boolean/enum（值在表内）/list/map；带 unit 的 number 须合数字口径。
+- R2 必填（v2）：required=true 不得缺失、不得 null；required=false 缺键时有非空默认用默认、
+  无 default 键允许缺键（=无），仅 4 个待定 null 字段须显式给值或 null。
+- R3 类型：string/number/integer（bool 不算）/boolean/enum（值在表内，E10 类别错别字拦截）/list/map；带 unit 的 number 须合数字口径。
 - R4 嵌套：list 元素合 items 声明，map 子键须在 fields 内；递归至叶子，不因深度截断漏报。
-- R5 引用：`floor_level_key` 命中 `levels[].key`；`wall_ref` 非空命中外墙 id；`block` 命中 template.dxf 块定义。
+- R5 引用：`floor_level_key` 命中 `levels[].key`；`wall_ref` 必填，外墙 id 命中或哨兵 INTERIOR/FACADE，空串非法；`block`（NONE 除外）命中 template.dxf 块定义。
+- R5b 百叶互锁：`kind: louver` ⟺ `block: NONE` ⟺ `paint_spec` 必填。
+- R5c 注记 warning：`fire_note` 非空非 REF 告警（不判 FAIL），运行记录须说明例外原文。
 - R6 门窗非空：`doors`+`windows` 至少一项非空，否则运行记录留用户确认的豁免理由。
 
 ## 6 版本与回修
 
-- v0.1.0（Phase 2）：7 域 × 40 字段终稿；待定 4 项（编号间距/沟宽/洞尺寸/散水宽）Phase 4 定。
+- v0.1.0（Phase 2 初稿）：7 域 × 40 字段；待定 4 项（编号间距/沟宽/洞尺寸/散水宽）Phase 4 定。
+- v0.2.0（Phase 2 品味返工 E1–E10）：`building_class`/`fire_rating` enum 化（E10）；
+  `wall_ref` 必填+哨兵（E7）；`fire_note` REF 引用化（E8）；windows 加 `paint_spec`、
+  `block` 加 `NONE`（E5）；R2 缺键口径 v2、R5b/R5c（E5/E7/E8）；新增 §7 展开公式（E6）。
+  校验器随 skill 进版本：`skills/arch-grill/validate_spec.py`（E1）。
 - Phase 5 三联验收若发现字段缺失/口径漂移，回修本 schema（升版本）后重跑 Grill 模拟复验。
+
+## 7 Grill 规律展开公式（E6：calc 可重算）
+
+凡标 `# calc` 的实例值必须能由本节公式重算；公式编号写入 spec 注释
+（如 `# calc F2(5000,9500,11)`）；Grill 请用户确认公式输入（起步/步长/个数）
+与首末值，确认过程记入运行记录。用户逐项拍板的值标 `# user`，不是 calc。
+
+| 编号 | 公式 | 输入 | 适用 |
+|---|---|---|---|
+| F1 | 枚举展开：`值 = 笛卡尔(集合A × 集合B)` | 两集合（如 16 数字轴 × 南北排） | columns 柱网、rooms 均分提议 |
+| F2 | 线性均布：`at_k = start + k·step`（k=0..n-1） | start/step/n（+固定轴坐标） | 竖挺/门廊窗/溢流口/留洞/VRF/分区洁具 |
+| F3 | 随附生成：`派生点 = f(源点)`（如冷媒管 `to=[x,9300]`） | 源点集 + 映射 | hvac_pipes 随外机 |
+| F4 | 奇偶交错：`mirror_k = (k 为奇数)` | 序号 k | drains/VRF/FIXT-01 镜像交错 |
+
+F1 均分提议（如车间 6 间展轴号）若分段不均匀，须用户逐段确认起止，确认后 provenance 为
+`# user`（Grill 提议 + 用户拍板 ≠ calc）。拿不定公式的摆位（如异形洁具）必须标待定、
+入运行记录未收敛项，不许拿用户一句话授权当数值依据（与"Grill 不脑补"一致）。
 
 

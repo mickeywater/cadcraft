@@ -5,7 +5,8 @@
 # 上游依据：benchmarks/workshop-annex/source-analysis.md（6 张原图反向提炼），
 #           assets/mapping-schema.md（图元画法，绘图层引用，本文件只引用不重复）。
 # 实例：benchmarks/workshop-annex/building-spec.yaml（Grill 模拟产出，须通过结构校验）。
-# 版本：0.1.0（Phase 2 终稿；随 Phase 4/5 回修升级）。
+# 版本：0.2.0（Phase 2 品味返工：E5 百叶结构化 paint_spec、E7 wall_ref 必填+哨兵、
+#   E8 fire_note 引用化、E10 类别 enum 化、R2 缺键口径修正、R5b/R5c；见 prompt-schema.md §6）。
 # ---------------------------------------------------------------------------
 # 数字口径（全文件统一，T1 教训）：
 #   - 长度 / 坐标 / 尺寸：毫米（mm），整数优先，小数至多 1 位；与 template.dxf 一致。
@@ -20,7 +21,7 @@
 # ---------------------------------------------------------------------------
 
 schema: prompt-schema
-version: "0.1.0"
+version: "0.2.0"
 
 # building-spec.yaml 顶层形态（校验锚点）：
 #   spec_version: "0.1.0"   # 必填，须等于本文件 version
@@ -52,18 +53,20 @@ domains:
         description: "单体建筑名称（中文，如功能车间）。"
         # workshop-annex 实例：功能车间
       building_class:
-        type: string
+        type: enum
         required: false
+        enum: ["甲类", "乙类", "丙类", "丁类", "戊类"]
         default: "戊类"
         default_note: "建议待规范确认"
-        description: "火灾危险性类别（原文抄录，如戊类）。"
+        description: "火灾危险性类别（E10：enum 化，错别字由 R3 拦截；类别名本身为通用称谓，不引用国标条文）。"
         # workshop-annex 实例：戊类（地面 4 处房间注记）
       fire_rating:
-        type: string
+        type: enum
         required: false
+        enum: ["一级", "二级", "三级", "四级"]
         default: "二级"
         default_note: "建议待规范确认"
-        description: "耐火等级（原文抄录，如二级）。"
+        description: "耐火等级（E10：enum 化，错别字由 R3 拦截；等级名本身为通用称谓，不引用国标条文）。"
         # workshop-annex 实例：耐火等级二级
       floors_above_ground:
         type: integer
@@ -362,7 +365,7 @@ domains:
               type: string
               required: false
               default: ""
-              description: "防火注记原文（如：戊类，耐火等级二级；空串=无）。"
+              description: "防火注记（E8 单源：填 REF=引用 project.building_class/fire_rating 由 arch-draw 拼接；空串=无；其他原文为例外，须用户亲口指定并记入运行记录，校验报 warning R5c）。"
             label_height:
               type: enum
               required: false
@@ -559,9 +562,8 @@ domains:
                     description: "是否 Y 镜像（true 则 scale.y 取负）。"
                   wall_ref:
                     type: string
-                    required: false
-                    default: ""
-                    description: "所在墙段 id（引用域 4；空串=隔墙/未指定）。"
+                    required: true
+                    description: "所在墙体（E7：必填；外墙 id 引用域 4，或哨兵 INTERIOR=隔墙/室内洞口、FACADE=立面特有无平面对应；空串非法，R5 拦截）。"
         # workshop-annex 实例：M1024×2（A-DOR-01, 1000）、无编号×3（1050）、
         #   M1524×1（A-DOR-02, 1500）、MLC2442×2/MLC2447×2（2400）。
       windows:
@@ -590,12 +592,25 @@ domains:
             block:
               type: enum
               required: true
-              enum: ["A-WIN-01", "A-WIN-02", "A-WIN-03"]
-              description: "窗图块名。"
+              enum: ["A-WIN-01", "A-WIN-02", "A-WIN-03", "NONE"]
+              description: "窗图块名（E5：NONE=无块定义，须配 kind=louver + paint_spec，Phase 4 按注记画填充；R5b 一致性）。"
+            paint_spec:
+              type: map
+              required: false
+              description: "无块构件画法参数（E5：仅 kind=louver 时必填；无 default 键，缺键允许=无，R2v2；R5b）。"
+              fields:
+                pattern:
+                  type: string
+                  required: true
+                  description: "填充图案名（如 ANSI32）。"
+                scale:
+                  type: number
+                  required: true
+                  description: "填充图案比例（如 20）。"
             instances:
               type: list
               required: true
-              description: "安装实例（源窗中线 Y=9150 即 C 墙中）。"
+              description: "安装实例（源窗中线 Y=9150 即 C 墙中；百叶 at 为洞口中心立面坐标）。"
               items:
                 type: map
                 fields:
@@ -612,11 +627,11 @@ domains:
                     description: "旋转角（度；A-WIN-02 源实例取 180）。"
                   wall_ref:
                     type: string
-                    required: false
-                    default: ""
-                    description: "所在墙段 id（空串=未指定）。"
+                    required: true
+                    description: "所在墙体（E7：必填；外墙 id 引用域 4，或哨兵 INTERIOR=隔墙/室内洞口、FACADE=立面特有无平面对应；空串非法，R5 拦截）。"
         # workshop-annex 实例：C1313×5/XC1313×2（A-WIN-01, [1300,-300]）、
-        #   A-WIN-02×1（(17650,8900), rot 180）、后立面 A-WIN-03×3（门廊 Y=1100）、百叶×1。
+        #   A-WIN-02×1（(17650,8900), rot 180）、后立面 A-WIN-03×3（门廊 Y=1100）、
+        #   百叶 BL1×1（kind=louver, block=NONE, paint ANSI32 s20）。
       label_rule:
         type: map
         required: true
@@ -968,19 +983,26 @@ domains:
 # =============================================================================
 # 顶层校验规则（结构校验脚本依据，与 prompt-schema.md §5 一致）
 # -----------------------------------------------------------------------------
-# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.1.0"）；
+# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.2.0"）；
 #    7 域齐全（project / axes_structure / elevations / zones_envelope /
 #    openings / roof_drainage / equipment_annotations），无多余顶层键。
-# R2 required=true 字段不得缺失、不得为 null（offset_mm / width_mm 等 required=false
-#    填 null 者豁免，但须显式给出 null，不得整键缺失——缺键与 null 语义不同）。
+# R2 必填（v2，E5 口径修正）：required=true 不得缺失、不得为 null；required=false 缺键时：
+#    有非空 default→用默认通过，无 default 键→允许缺键（=无）通过，
+#    仅 default 显式 null 者（offset_mm/width_mm/size_mm/apron_width_mm）须显式给值或 null。
+#    required=false 值为 null 一律允许（显式空）。
 # R3 类型：string / number（int 或 float 皆可）/ integer（bool 不算 integer）/
 #    boolean / enum（值须在 enum 表内）/ list / map；number 字段若带 unit，
 #    小数位数须符合文件头数字口径（标高 3 位、坡度至多 1 位、长度至多 1 位）。
 # R4 嵌套：list 元素须为 items 声明的 type；map 子键须在 fields 内（未知键拦截）；
 #    递归检查至叶子（C3 教训：嵌套层层校验，不因深度截断而漏报）。
 # R5 引用完整性：floor_level_key 须命中 elevations.levels[].key；
-#    wall_ref 非空时须命中 zones_envelope.exterior_walls[].id；
-#    block 枚举值须在 template.dxf 块定义内（对照 mapping-schema §4）。
+#    wall_ref 必填（E7）：外墙 id 须命中 zones_envelope.exterior_walls[].id，
+#    或哨兵 INTERIOR（隔墙/室内洞口）/ FACADE（立面特有无平面对应），空串非法；
+#    block 枚举值（NONE 除外）须在 template.dxf 块定义内（对照 mapping-schema §4）。
+# R5b 百叶一致性（E5）：windows[].kind == louver ⟺ block == NONE ⟺ paint_spec 必填；
+#    三者任一不合即错。
+# R5c 防火注记（E8，warning 不判 FAIL）：fire_note 非空且非 REF 时告警，
+#    须在运行记录说明用户亲口指定的例外原文。
 # R6 门窗非空：openings.doors + openings.windows 至少一项非空，否则须在
 #    grill-simulation.md 记录用户确认的豁免理由（纯墙体建筑）。
 # =============================================================================

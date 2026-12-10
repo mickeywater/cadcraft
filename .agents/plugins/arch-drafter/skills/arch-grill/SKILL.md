@@ -10,10 +10,10 @@ Phase 4），不引规范条文（library/ Phase 3 才建）。
 
 输入：用户一句话（白话，例"建一栋 105 米长的单层车间，1:150 出全套图"）。
 输出：`building-spec.yaml`（顶层 `schema: prompt-schema` + `spec_version` + 7 域齐全，
-通过 prompt-schema.md §5 R1–R6 + R5b/R5c 结构校验）+ 本轮运行记录。
+通过 prompt-schema.md §5 R1–R6 + R5b/R5c + R7/R8 结构校验）+ 本轮运行记录。
 
 约束文件（执行前必读）：
-- `assets/prompt-schema.yaml`（机器约束，v0.3.0）
+- `assets/prompt-schema.yaml`（机器约束，v0.4.0）
 - `assets/prompt-schema.md`（§2 字段定义、§3 默认建议、§4 分轮话术、§5 校验规则、§7 展开公式）
 - `assets/mapping-schema.md`（块名/图层/画法引用：Grill 只报块名四选一/七选一，不展开画法）
 
@@ -68,7 +68,7 @@ R6 通过（门窗至少一项非空或有豁免记录）。
 
 1. 组装 `building-spec.yaml`：顶层键顺序 `schema`、`spec_version`、域 1→7；
    数字口径按 yaml 文件头（标高 3 位小数等）；comment 标注来源（`# user` / `# Dn` / `# calc 公式编号` 三选一）。
-2. 跑结构校验（R1–R6 + R5b/R5c）：未通过则定位到字段级，返回对应轮次补问，最多补问 2 轮；
+2. 跑结构校验（R1–R6 + R5b/R5c + R7/R8）：未通过则定位到字段级，返回对应轮次补问，最多补问 2 轮；
    同一字段连续 2 次校验不过即停，向用户展示该字段的 yaml 原文求改。
 3. 交付：`building-spec.yaml` + 运行记录（含每轮问答摘要、默认使用清单、校验输出全文）。
 4. 校验器 `skills/arch-grill/validate_spec.py` 随 skill 进版本（E1），Phase 3–4 可重跑；
@@ -78,6 +78,6 @@ R6 通过（门窗至少一项非空或有豁免记录）。
 ## 回退与边界
 
 - 用户中途推翻已确认项：回跳对应轮次，该轮下游已填字段标 `[待复核]` 重问一遍。
-- 用户需求超出单栋工业建筑（如多层/曲面幕墙）：明确告知"超 prompt-schema v0.3.0 覆盖面"，
+- 用户需求超出单栋工业建筑（如多层/曲面幕墙）：明确告知"超 prompt-schema v0.4.0 覆盖面"，
   只收敛覆盖面内字段，超面需求逐条记入运行记录"未覆盖项"，不硬填。
 - 同一错误连续 3 次即停，见 rules/AGENTS.md §5 红线。

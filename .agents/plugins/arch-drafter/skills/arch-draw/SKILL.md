@@ -15,6 +15,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 - `assets/mapping-schema.json`（图层/块/样式机读全集）+ `mapping-schema.md`（§6 各构件 MCP 画法）
 - `skills/arch-review/SKILL.md`（联动协议：审查触发点、BLOCKED 处理、运行记录模板）
 - `rules/AGENTS.md`（绘图铁律）
+- 验收任务另有：`benchmarks/workshop-annex/acceptance-prompt.md` §B.4 SUP 表（实例实测坐标，与 anchor 表同等效力）
 
 ## 流程（5 步顺序执行，不可跳步）
 
@@ -33,18 +34,19 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 | 段 | 内容 | 主图层 | 画法 |
 |---|---|---|---|
-| S1 | 轴网（通长线 + 气泡短线 + 轴号） | A-AXIS / A-AXIS-NUM | mapping §6.1；缺号按原样不补 |
-| S2 | 柱墙幕墙（柱 + 墙双线 + 竖挺/入口） | S-COLS / A-WALL / A-CURT | mapping §6.2–6.3/§6.5 |
-| S3 | 门窗洞口（插块 + 编号 + 洞口叉/遮罩） | A-DOOR / A-WIND / A-ANNO-SYMB | mapping §6.3；编号 `_TCH_WINDOW` 446.25，洞口上方居中，间距取 `label_rule.offset_mm` |
+| S1 | 轴网（通长线 + 气泡连线 + 轴号） | A-AXIS / A-AXIS-NUM | mapping §6.1；缺号按原样不补；气泡中心/连线跨度按 SUP-AXIS；后立面轴号按镜像公式 |
+| S2 | 柱墙幕墙（钢柱矩形 + _FZH + 墙分段 + 竖挺/入口） | S-COLS / A-WALL / A-CURT | mapping §6.2–6.3/§6.5；钢柱矩形/墙分段/封口按 SUP-COLS/SUP-WALLS/SUP-COLS-CAP；插入 rotation 按 spec(R8) |
+| S3 | 门窗洞口（插块 + 编号 + 遮罩） | A-DOOR / A-WIND / A-ANNO-SYMB | mapping §6.3；编号 `_TCH_WINDOW` 446.25，洞口上方居中，间距取 `label_rule.offset_mm`；FACADE/无 mark 不编号；MQ/MD 按 SUP-TAG；门洞无叉线；立面线套按 SUP-ELEV |
 | S4 | 填充保温（通用填充 + 岩棉/波浪 Hatch） | A-HATCH / A-INSL / A-WALL | mapping §6.2/§5.4；真图案缺失时只画精确边界、不套用任何近似图案（错图案≈编造）+ 运行记录声明待投放（见本 skill §.pat） |
-| S5 | 屋面排水/设备洁具（屋脊 + 沟斗管口 + VRF + 洁具） | A-ROOF / A-ROOF-DRAIN / A-EQPM / A-FIXT | mapping §6.4/§6.5；沟画法见下 |
-| S6 | 尺寸/标高/轴号/文字（标注 + 标高 + 房名 + 说明） | A-ANNO-* | mapping §6.6；样式 `_TCH_ARCH&&150`，字高三档 |
-| S7 | 图框图签 + 室外地坪/散水/看线/台阶 | A-FRAM / A-SITE | mapping §6.6 |
+| S5 | 屋面排水/设备洁具（屋脊 + 沟斗管口 + VRF + 洁具） | A-ROOF / A-ROOF-DRAIN / A-EQPM / A-FIXT | mapping §6.4/§6.5；沟画法见下；条带按 SUP-ROOF-STRIP；垫座 local 规则；隔断线按 SUP-FIXT-LINES |
+| S6 | 尺寸/标高/轴号/文字（标注 + 标高 + 房名 + 说明） | A-ANNO-* | mapping §6.6；样式 `_TCH_ARCH&&150`，字高三档；坐标按 SUP-DIMS/SUP-ANNO/SUP-ROOM |
+| S7 | 图框图签 + 室外地坪/散水/看线/台阶 | A-FRAM / A-SITE | mapping §6.6；散水/坡道/台阶按 SUP-SITE；Y 偏移按 SUP-OFFSET |
 
 排水沟画法（L1 闭环，源双处实测）：沟 = 500mm 宽带（中心线 = 雨水斗连线），
 檐沟以内侧新建线 + 外侧借墙线为界，内天沟以双侧新建线为界；雨水斗居中心线；
 屋面 Hatch 止于沟边线；沟段按 spec `from_mm`/`to_mm` 逐段绘制，遇伸缩缝不断自连
 （多段沟须拆多条目，由 spec 表达）。落 A-ROOF-DRAIN。
+`along: center` 内天沟中心线取 anchor 表 `center_mm`（R7，本版仅 X 向）。
 斗不在沟段沿墙向范围内 → 停并挂审（A4-orphan 类问题，见拦截表）。
 
 ### Step 3 高密度规律图元 MCP `script` 批量
@@ -59,7 +61,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 | 检查点 | 覆盖段 | 联动动作 |
 |---|---|---|
-| CP1 | S1+S2 | `inspect_drawing` + `render` 目检 + `review_drawing.py`（带 `--spec`） |
+| CP1 | S1+S2 | `inspect_drawing` + `render` 目检 + `review_drawing.py`（带 `--spec --sheet <英文图名>`） |
 | CP2 | +S3+S4 | 同上 |
 | CP3 | +S5 | 同上 |
 | CP4 | +S6+S7（终图） | 同上 + Render 自检表 R1–R6（arch-review SKILL §2） |
@@ -134,15 +136,17 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 ## 覆盖面（画什么 / 不画什么 + 判定方法）
 
-画（prompt-schema v0.3.0 七域内 + mapping 有画法）：
+画（prompt-schema v0.4.0 七域内 + mapping 有画法）：
 单栋单层工业建筑——轴网/标高/房间/外墙+保温/隔墙/幕墙（§4 四块）/
-门窗（有块洞口 + 百叶 `paint_spec`）/屋面坡度 + 斗/管/口/直线沟/
+门窗（有块洞口 + 百叶 `paint_spec`）/屋面坡度 + 斗/管/口/直线沟（含 center 内天沟）/
 VRF + 冷媒管/洁具（七块）/留洞/散水地坪/图题注记；图元限 24 层/21 块/
-ZYWK + 446.25/`_TCH_ARCH&&150`/引擎内置填充。
+ZYWK + 446.25/`_TCH_ARCH&&150`/引擎内置填充；插入 rotation 按 spec（R8）。
 
 不画（超覆盖面 → 运行记录"未覆盖项"，逐条记理由，不硬画）：
 多层/曲面/斜轴网/异形沟（只画直线沟）/线画洞口编号（DFR-1 类无块洞口，
 待 schema 扩展）/新块新层/真图案未投放的 hatch（只画边界，T8）。
+验收任务的实例补充几何（SUP 表：墙体分段/线窗/条带/坡道/散水线/注记坐标等）
+按 SUP 表绘制，不记"未覆盖项"（SUP 系实例数据通道，与 spec 同源）。
 
 判定方法（脚本优先，检查表兜底）：
 1. `validate_spec.py` 报 R4"未定义字段" → 超面（机判）。

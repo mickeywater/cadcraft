@@ -1,9 +1,9 @@
 # prompt-schema（arch-drafter 建筑规格输入模式说明）
 
-- 机器版：`assets/prompt-schema.yaml`（v0.3.0，字段约束以 yaml 为准，本文件为解读与话术）。
+- 机器版：`assets/prompt-schema.yaml`（v0.4.0，字段约束以 yaml 为准，本文件为解读与话术）。
 - 依据：`benchmarks/workshop-annex/source-analysis.md`（6 张原图反向提炼）+ `assets/mapping-schema.md`（画法引用）。
-- 产出：`building-spec.yaml`（Grill 收敛结果，须通过 §5 结构校验 R1–R6 + R5b/R5c）。
-- 版本：0.3.0（Phase 4：D10/D11 定值；变更见 §6）。数字口径：长度/坐标 mm（整数优先，小数至多 1 位），标高 m（3 位小数），坡度 %（至多 1 位小数），轴号一律字符串。
+- 产出：`building-spec.yaml`（Grill 收敛结果，须通过 §5 结构校验 R1–R6 + R5b/R5c + R7/R8）。
+- 版本：0.4.0（Phase 5：内天沟 center 表达＋实例 rotation；变更见 §6）。数字口径：长度/坐标 mm（整数优先，小数至多 1 位），标高 m（3 位小数），坡度 %（至多 1 位小数），轴号一律字符串。
 
 ## 1 七域总览
 
@@ -76,6 +76,8 @@ workshop-annex 注意：前后立面檐口 5.300、山墙 5.400，按源分列�
 `floor_level_key` 须命中域 3 `levels[].key`（R5）。`fire_note` 取值三选一（E8）：
 `""`=无，`REF`=引用 `project.building_class`/`fire_rating`（arch-draw 拼接渲染），
 其他原文为例外（须用户亲口指定，校验报 R5c warning）。保温 `hatch_spacing_mm` 默认 51.4（※）。
+幕墙实例 `curtain_walls[].instances[]`：`at`（★，插入点）+ `scale`（☆，默认 `[1,1]`）
++ `rotation`（☆整数，默认 0，常规 0/90/180/270，见 R8）。
 
 ### 2.5 openings（3 字段；instances 展开见下，E9）
 
@@ -92,6 +94,7 @@ workshop-annex 注意：前后立面檐口 5.300、山墙 5.400，按源分列�
 | `at` | ★ | [number, number] | 插入点 [x, y]（mm），居洞口中心、墙中线 |
 | `mirror_x` | ☆ | boolean | 默认 false；true 则 scale.x 取负 |
 | `mirror_y` | ☆ | boolean | 默认 false；true 则 scale.y 取负 |
+| `rotation` | ☆ | integer | 默认 0；插入旋转角（度，常规 0/90/180/270，见 R8） |
 | `wall_ref` | ★ | string | 外墙 id（须命中域 4，或哨兵 `INTERIOR`=隔墙/室内洞口、`FACADE`=立面特有无平面对应；空串非法，R5 拦截） |
 
 窗实例 `windows[].instances[]` 内部结构：`at`（★，洞口中心；百叶为立面坐标）、
@@ -113,7 +116,7 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 | `drains` | ☆ | list | `[]` | 雨水斗 `[{id, at, mirror_y}]`（A-DRAIN-01, scale 1.5, Ø281） |
 | `downspouts` | ☆ | list | `[]` | 雨水立管 `[{id, at}]`（TG_Y 覆盖，唯一例外） |
 | `overflows` | ☆ | list | `[]` | 溢流口 `[{id, at, diameter_mm}]`（r75 圆，洞径默认 150 ※） |
-| `gutters` | ☆ | list | `[]` | 排水沟 `[{id, along, from_mm, to_mm, width_mm}]`（画法见 mapping §6.4；`width_mm` 默认 500，D10） |
+| `gutters` | ☆ | list | `[]` | 排水沟 `[{id, along, from_mm, to_mm, width_mm}]`（画法见 mapping §6.4；`width_mm` 默认 500，D10；`along` 另有 `center`=中间内天沟，此时 `center_mm` 必填（R7，X 向沟给 Y，本版仅 X 向）） |
 
 坡度字图面写作 `0.5%%%`/`5%%%`（渲染为 %）；5% 配竖三角、0.5% 配横三角。
 
@@ -121,9 +124,9 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 
 | 字段 | 必填 | 类型 | 默认 | 说明 |
 |---|---|---|---|---|
-| `hvac_outdoor_units` | ☆ | list | `[]` | VRF 室外机 `[{at, mirror_x}]`（垫座只画一次，见 mapping-schema §6.5） |
+| `hvac_outdoor_units` | ☆ | list | `[]` | VRF 室外机 `[{at, mirror_x, rotation}]`（垫座只画一次，见 mapping-schema §6.5；`rotation` ☆整数默认 0，见 R8） |
 | `hvac_pipes` | ☆ | list | `[]` | 冷媒管 `[{from, to}]` |
-| `plumbing_fixtures` | ☆ | list | `[]` | 洁具 `[{block, at, scale}]`（A-FIXT-01~07；FIXT-01 缩放 [±600,-600]） |
+| `plumbing_fixtures` | ☆ | list | `[]` | 洁具 `[{block, at, scale, rotation}]`（A-FIXT-01~07；FIXT-01 缩放 [±600,-600]；`rotation` ☆整数默认 0，见 R8） |
 | `fire_equipment` | ☆ | list | `[]` | 消防 `[{kind, at}]`（源空，预留） |
 | `reserved_holes` | ☆ | list | `[]` | 留洞 `[{at, size_mm}]`（`size_mm` 可 null） |
 | `site` | ☆ | map | `{}` | 室外 `{apron_width_mm, ground_line, steps}`（地坪宽线默认画） |
@@ -196,7 +199,7 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 3. 雨水斗：几个、坐标、是否镜像？（→ `drains`）
 4. 雨水立管位置？（→ `downspouts`；说明 TG_Y 线型自动处理）
 5. 溢流口：几个、圆心、洞径？（→ `overflows` + D8）
-6. 排水沟：走向、起止、沟宽？（→ `gutters` + D10；沟宽默认 500，源双处实测）
+6. 排水沟：走向、起止、沟宽？（→ `gutters` + D10；沟宽默认 500，源双处实测；追问有无中间内天沟（`along: center`，须报中心线坐标 `center_mm`，本版仅 X 向）与檐沟分段（遇伸缩缝拆多条目））
 7. VRF 室外机：几个、坐标、镜像？冷媒管走向？（→ `hvac_outdoor_units`/`hvac_pipes`）
 8. 洁具：类型块、点位、缩放？（→ `plumbing_fixtures`；块名七选一，缩放报源值）
 9. 消防设备、暖通留洞？（→ `fire_equipment`/`reserved_holes`；无则 `[]`，洞尺寸可 null）
@@ -220,6 +223,8 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 - R5b 百叶互锁：`kind: louver` ⟺ `block: NONE` ⟺ `paint_spec` 必填。
 - R5c 注记 warning：`fire_note` 非空非 REF 告警（不判 FAIL），运行记录须说明例外原文。
 - R6 门窗非空：`doors`+`windows` 至少一项非空，否则运行记录留用户确认的豁免理由。
+- R7 内天沟条件必填：`gutters[].along == center` 时 `center_mm` 必填，由 `build_anchor.py` A4 强制（缺失 `A4-center` FAIL）；本版仅支持 X 向内天沟。
+- R8 插入旋转：doors/plumbing/curtain/hvac/windows 实例 `rotation` 为整数（R3 类型覆盖；常规 0/90/180/270，135 系源残留复刻；arch-draw 照值插入）。
 
 ## 6 版本与回修
 
@@ -232,6 +237,9 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 - v0.3.0（Phase 4）：`label_rule.offset_mm` 默认 390（D11，源 3 处众数）、
   `gutters[].width_mm` 默认 500（D10，源双处实测）；待定 null 缩为 2 项
   （`reserved_holes[].size_mm`、`site.apron_width_mm`）；余冻结。
+- v0.4.0（Phase 5 源实测回修）：`gutters[].along` 加 `center`（中间内天沟）＋ `center_mm`
+  （R7，along=center 时必填，本版仅 X 向）；doors/plumbing/curtain/hvac 实例加 `rotation`
+  （R8，整数默认 0；windows 已有不改）；旧 spec 内容后向兼容（仅 `spec_version` 字串跟随）。
 - Phase 5 三联验收若发现字段缺失/口径漂移，回修本 schema（升版本）后重跑 Grill 模拟复验。
 
 ## 7 Grill 规律展开公式（E6：calc 可重算）

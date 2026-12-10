@@ -1,0 +1,56 @@
+ref=outputs/acceptance/src-rerender/gable-elevation-2.png gen=outputs/acceptance/gen-render/gable-elevation-2.png size=2400x1600 tolerance=0
+ref-only(red)=32041 gen-only(blue)=35159 both=90183 union=157383 diff-ratio=0.4270
+wrote outputs/acceptance/triptych/gable-elevation-2.png
+ref=outputs/acceptance/src-rerender/gable-elevation-1.png gen=outputs/acceptance/gen-render/gable-elevation-1.png size=2400x1600 tolerance=0
+ref-only(red)=39114 gen-only(blue)=43218 both=97038 union=179370 diff-ratio=0.4590
+wrote outputs/acceptance/triptych/gable-elevation-1.png
+ref=outputs/acceptance/src-rerender/roof-plan.png gen=outputs/acceptance/gen-render/roof-plan.png size=2400x1600 tolerance=0
+ref-only(red)=24046 gen-only(blue)=60819 both=95682 union=180547 diff-ratio=0.4700
+wrote outputs/acceptance/triptych/roof-plan.png
+ref=outputs/acceptance/src-rerender/rear-elevation.png gen=outputs/acceptance/gen-render/rear-elevation.png size=2400x1600 tolerance=0
+ref-only(red)=21228 gen-only(blue)=15973 both=102542 union=139743 diff-ratio=0.2662
+wrote outputs/acceptance/triptych/rear-elevation.png
+ref=outputs/acceptance/src-rerender/front-elevation.png gen=outputs/acceptance/gen-render/front-elevation.png size=2400x1600 tolerance=0
+ref-only(red)=23222 gen-only(blue)=16772 both=115079 union=155073 diff-ratio=0.2579
+wrote outputs/acceptance/triptych/front-elevation.png
+ref=outputs/acceptance/src-rerender/ground-floor-plan.png gen=outputs/acceptance/gen-render/ground-floor-plan.png size=2400x1600 tolerance=0
+ref-only(red)=40666 gen-only(blue)=16353 both=41745 union=98764 diff-ratio=0.5773
+wrote outputs/acceptance/triptych/ground-floor-plan.png
+=== tolerance sweep 1px ===
+ref=outputs/acceptance/src-rerender/gable-elevation-2.png gen=outputs/acceptance/gen-render/gable-elevation-2.png size=2400x1600 tolerance=1
+ref-only(red)=20834 gen-only(blue)=138488 both=101390 union=260712 diff-ratio=0.6111
+wrote outputs/acceptance/triptych/gable-elevation-2-t1.png
+ref=outputs/acceptance/src-rerender/gable-elevation-1.png gen=outputs/acceptance/gen-render/gable-elevation-1.png size=2400x1600 tolerance=1
+ref-only(red)=26032 gen-only(blue)=160954 both=110120 union=297106 diff-ratio=0.6294
+wrote outputs/acceptance/triptych/gable-elevation-1-t1.png
+ref=outputs/acceptance/src-rerender/roof-plan.png gen=outputs/acceptance/gen-render/roof-plan.png size=2400x1600 tolerance=1
+ref-only(red)=16100 gen-only(blue)=225243 both=103628 union=344971 diff-ratio=0.6996
+wrote outputs/acceptance/triptych/roof-plan-t1.png
+ref=outputs/acceptance/src-rerender/rear-elevation.png gen=outputs/acceptance/gen-render/rear-elevation.png size=2400x1600 tolerance=1
+ref-only(red)=7973 gen-only(blue)=131530 both=115797 union=255300 diff-ratio=0.5464
+wrote outputs/acceptance/triptych/rear-elevation-t1.png
+ref=outputs/acceptance/src-rerender/front-elevation.png gen=outputs/acceptance/gen-render/front-elevation.png size=2400x1600 tolerance=1
+ref-only(red)=6944 gen-only(blue)=127667 both=131357 union=265968 diff-ratio=0.5061
+wrote outputs/acceptance/triptych/front-elevation-t1.png
+ref=outputs/acceptance/src-rerender/ground-floor-plan.png gen=outputs/acceptance/gen-render/ground-floor-plan.png size=2400x1600 tolerance=1
+ref-only(red)=26126 gen-only(blue)=64472 both=56285 union=146883 diff-ratio=0.6168
+wrote outputs/acceptance/triptych/ground-floor-plan-t1.png
+=== tolerance sweep 2px ===
+ref=outputs/acceptance/src-rerender/gable-elevation-2.png gen=outputs/acceptance/gen-render/gable-elevation-2.png size=2400x1600 tolerance=2
+ref-only(red)=15319 gen-only(blue)=239865 both=106905 union=362089 diff-ratio=0.7048
+wrote outputs/acceptance/triptych/gable-elevation-2-t2.png
+ref=outputs/acceptance/src-rerender/gable-elevation-1.png gen=outputs/acceptance/gen-render/gable-elevation-1.png size=2400x1600 tolerance=2
+ref-only(red)=19215 gen-only(blue)=277930 both=116937 union=414082 diff-ratio=0.7176
+wrote outputs/acceptance/triptych/gable-elevation-1-t2.png
+ref=outputs/acceptance/src-rerender/roof-plan.png gen=outputs/acceptance/gen-render/roof-plan.png size=2400x1600 tolerance=2
+ref-only(red)=13318 gen-only(blue)=318202 both=106410 union=437930 diff-ratio=0.7570
+wrote outputs/acceptance/triptych/roof-plan-t2.png
+ref=outputs/acceptance/src-rerender/rear-elevation.png gen=outputs/acceptance/gen-render/rear-elevation.png size=2400x1600 tolerance=2
+ref-only(red)=5045 gen-only(blue)=225179 both=118725 union=348949 diff-ratio=0.6598
+wrote outputs/acceptance/triptych/rear-elevation-t2.png
+ref=outputs/acceptance/src-rerender/front-elevation.png gen=outputs/acceptance/gen-render/front-elevation.png size=2400x1600 tolerance=2
+ref-only(red)=4415 gen-only(blue)=213421 both=133886 union=351722 diff-ratio=0.6193
+wrote outputs/acceptance/triptych/front-elevation-t2.png
+ref=outputs/acceptance/src-rerender/ground-floor-plan.png gen=outputs/acceptance/gen-render/ground-floor-plan.png size=2400x1600 tolerance=2
+ref-only(red)=15176 gen-only(blue)=103128 both=67235 union=185539 diff-ratio=0.6376
+wrote outputs/acceptance/triptych/ground-floor-plan-t2.png

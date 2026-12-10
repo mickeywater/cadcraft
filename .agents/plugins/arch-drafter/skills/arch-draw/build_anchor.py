@@ -232,6 +232,17 @@ def main():
             rec("A4-width", "FAIL", f"沟{g['id']} 宽无值（schema默认null且spec未填）")
             continue
         wall = walls.get(g["along"])
+        if g["along"] == "center":
+            if g.get("center_mm") is None:
+                rec("A4-center", "FAIL",
+                    f"沟{g['id']} along=center 但 center_mm 缺失（R7）")
+                continue
+            center, sax = g["center_mm"], "x"
+            anchor_gut.append({"id": g["id"], "along": g["along"],
+                               "from_mm": g["from_mm"], "to_mm": g["to_mm"],
+                               "width_mm": w, "center_mm": center,
+                               "span_axis": sax})
+            continue
         if wall is None:
             rec("A4-wall", "FAIL", f"沟{g['id']} along={g['along']} 无对应外墙")
             continue

@@ -6,7 +6,7 @@
 ## 内容
 
 - `specs/v-*.yaml`：14 个违规 spec（13 拦截例 + v-c1 Tier C 例），由真品 spec 单点注入。
-- `dxf/`：`stray.dxf`（JUNK 杂层）、`review-pass.dxf`（全过）、`review-fail.dxf`（缺轴号）。
+- `dxf/`：`stray.dxf`（JUNK 杂层）、`review-pass.dxf`（全过）、`review-fail.dxf`（缺轴号）、`r5-pass.dxf`/`r5-fail.dxf`（R5 端到端 0mm/1mm）。
 - `mocklib/`：GB50016 fixture（`C1_min_door_width_mm: 900`，TEST ONLY 非国标）。
 - `mocklib2/`：关键词检索文本（TEST ONLY 非规范内容）。
 - `logs/`：4 份完整运行 log（降级 spec、图面、杂层、违规全集）。

@@ -1,6 +1,6 @@
 {
   "schema": "arch-drafter/mapping-schema",
-  "version": "1.0.0",
+  "version": "0.9.0",
   "template": "template.dxf",
   "basis": "source-analysis.md Phase0 929-line report + Phase1 extraction probes (merge-table.json, .tmp/ev crops)",
   "units": {
@@ -29,7 +29,8 @@
       "diameter": 1200,
       "stub_to_bubble_edge": 600,
       "attribute_tag": "A",
-      "attribute_style": "_TCH_AXIS"
+      "attribute_style": "HD2008",
+      "ruling": "new inserts take def attdef style HD2008 h840 on A-ANNO-TEXT (white); source _TCH_AXIS kept for fidelity only (zero refs in template)"
     },
     "ground_line": {
       "layer": "A-SITE",
@@ -218,8 +219,8 @@
           "drawings": [
             "all6"
           ],
-          "mode": "empty-predecessor",
-          "note": "def-only: _AXISO attdef moved here (keeps numbers white)"
+          "mode": "dropped",
+          "note": "空层已删（6 图全空）；_AXISO 属性定义随定义并入本层（保白字）"
         }
       ]
     },
@@ -290,8 +291,8 @@
           "drawings": [
             "rear"
           ],
-          "mode": "empty-predecessor",
-          "note": "color Yellow adopted; A-ENTRY-01 def 1 entity here"
+          "mode": "dropped",
+          "note": "空层已删；A-ENTRY-01 定义内 1 线随定义并入本层；本层新建继承 Yellow"
         },
         {
           "name": "建-梁-剖立面-钢梁",
@@ -299,8 +300,8 @@
           "drawings": [
             "rear"
           ],
-          "mode": "empty-predecessor",
-          "note": "A-ENTRY-01 def 14 entities here"
+          "mode": "dropped",
+          "note": "空层已删；A-ENTRY-01 定义内 14 线随定义并入本层"
         }
       ]
     },
@@ -316,8 +317,8 @@
           "drawings": [
             "ground"
           ],
-          "mode": "empty-predecessor",
-          "note": "color 134 adopted"
+          "mode": "dropped",
+          "note": "空层已删，无内容；本层为新建预留层，继承 134 色"
         }
       ]
     },
@@ -369,8 +370,8 @@
           "drawings": [
             "ground"
           ],
-          "mode": "def-only",
-          "note": "model 19 hatches -> A-HATCH; _FZH solid 1 -> here"
+          "mode": "split",
+          "note": "仅 _FZH 定义内实心 1（其 19 模型填充→A-HATCH）"
         }
       ]
     },
@@ -399,7 +400,7 @@
             "front"
           ],
           "mode": "split",
-          "note": "elevation walls White->Cyan; ground 4 mullion refs -> A-CURT"
+          "note": "elevation walls White->Cyan; ground 4 mullion refs -> A-CURT；另 A-CUR-MULL-02 定义内 4 线→A-CURT"
         },
         {
           "name": "建-平-墙",
@@ -572,16 +573,7 @@
             "ground"
           ],
           "mode": "full",
-          "note": "door leaf lines, C32->Yellow"
-        },
-        {
-          "name": "建-门扇",
-          "entities": 1,
-          "drawings": [
-            "rear"
-          ],
-          "mode": "def-only",
-          "note": "A-ENTRY-01 def contains 1 建-门扇-origin part (in addition to the 3 model entities above)"
+          "note": "门扇线 3（模型）＋ A-ENTRY-01 定义内 1 线，C32→Yellow"
         }
       ]
     },
@@ -638,16 +630,7 @@
             "rear"
           ],
           "mode": "split",
-          "note": "7 Wipeouts 1430x1430 window masks Y1035-2465 (NOT axis masks)"
-        },
-        {
-          "name": "建-轴线",
-          "entities": 1,
-          "drawings": [
-            "rear"
-          ],
-          "mode": "def-only",
-          "note": "A-WIN-03 def wipeout (in addition to the 7 model wipeouts above)"
+          "note": "后立面 7 窗遮罩（模型）＋ A-WIN-03 定义内遮罩 1，1430 方"
         }
       ]
     },
@@ -736,8 +719,8 @@
           "drawings": [
             "rear"
           ],
-          "mode": "empty-predecessor",
-          "note": "A-ENTRY-01 def 2 entities here"
+          "mode": "dropped",
+          "note": "空层已删；A-ENTRY-01 定义内 2 线随定义并入本层"
         },
         {
           "name": "建-设备",
@@ -745,8 +728,8 @@
           "drawings": [
             "roof"
           ],
-          "mode": "empty-predecessor",
-          "note": "def-only: A-DRAIN-01 def 3 entities"
+          "mode": "dropped",
+          "note": "空层已删；A-DRAIN-01 定义内 3 线随定义并入本层"
         }
       ]
     },
@@ -830,8 +813,8 @@
           "drawings": [
             "ground"
           ],
-          "mode": "full",
-          "note": "19 多孔材料 hatches sc75/100, C8->C9"
+          "mode": "split",
+          "note": "19 个模型多孔材料填充（另 _FZH 定义内实心 1→S-COLS）"
         }
       ]
     },
@@ -848,7 +831,7 @@
             "ground"
           ],
           "mode": "full",
-          "note": "$LinePat$岩棉板 3715 refs DISCARDED; redrawn as Hatch pitch 51.4mm from wall origin"
+          "note": "$LinePat$岩棉板 3715 refs DISCARDED; redrawn as Hatch pitch 51.4mm from wall origin（0.9.0：图案占位，Phase 4 定稿）"
         }
       ]
     },
@@ -913,8 +896,8 @@
           "drawings": [
             "rear"
           ],
-          "mode": "empty-predecessor",
-          "note": "A-ENTRY-01 def 1 entity here"
+          "mode": "dropped",
+          "note": "空层已删；A-ENTRY-01 定义内 1 线随定义并入本层"
         }
       ]
     },
@@ -968,8 +951,8 @@
             "front",
             "ground"
           ],
-          "mode": "empty-predecessor",
-          "note": "reserved"
+          "mode": "dropped",
+          "note": "空层已删（3 图全空）；语义由本层覆盖"
         }
       ]
     },
@@ -1003,8 +986,8 @@
           "drawings": [
             "ground"
           ],
-          "mode": "empty-predecessor",
-          "note": "def-only: A-FIXT-02 def 73 entities"
+          "mode": "dropped",
+          "note": "空层已删；A-FIXT-02 定义内 73 线随定义并入本层"
         }
       ]
     },
@@ -1054,7 +1037,7 @@
           "drawings": [
             "all6"
           ],
-          "mode": "full",
+          "mode": "kept",
           "note": "kept despite report S13 discard list (system layer)"
         }
       ]
@@ -1072,8 +1055,8 @@
       "rotation": 0,
       "attributes": {
         "A": {
-          "style": "_TCH_AXIS",
-          "note": "number/letter; attribute layer follows attdef (A-ANNO-TEXT, white)"
+          "style": "HD2008",
+          "note": "axis number; def-driven (h840 @1200), white on A-ANNO-TEXT; source inserts show _TCH_AXIS (fidelity only)"
         }
       },
       "note": "bubble R0.5->D1200; attdef height 0.7 halign fit; def style HD2008 retained (uneditable)"
@@ -1097,16 +1080,13 @@
       ],
       "rotation": 90,
       "attributes": {},
-      "note": "2 refs stretched Y~500 at sanatorium zone; rotation degrees"
+      "note": "2 refs stretched Y~500 at 卫生间区; rotation degrees"
     },
     "A-DOR-01": {
       "legacy": "$DorLib2D$00000001",
       "refs_in_source": 5,
       "insert_layer": "A-DOOR",
-      "scale": [
-        1000,
-        -1000
-      ],
+      "scale": null,
       "rotation": 0,
       "attributes": {
         "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
@@ -1120,16 +1100,14 @@
           ],
           "note": "2 valued + 3 empty in source"
         }
-      }
+      },
+      "scale_rule": "M1024 -> [1000,-1000] (2 refs); unmarked -> [1050,-1050] (3 refs)"
     },
     "A-DOR-02": {
       "legacy": "$DorLib2D$00000002",
       "refs_in_source": 5,
       "insert_layer": "A-DOOR",
-      "scale": [
-        2400,
-        -2400
-      ],
+      "scale": null,
       "rotation": 0,
       "attributes": {
         "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
@@ -1143,7 +1121,8 @@
             "MLC2447"
           ]
         }
-      }
+      },
+      "scale_rule": "scale.x = nominal width: M1524 -> [-1500,1500]; MLC2442/MLC2447 -> [2400,+-2400]"
     },
     "A-FIXT-01": {
       "legacy": "$DorLib2D$00000228",
@@ -1221,7 +1200,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "rainwater inlet; ±y mirror variants"
+      "note": "rainwater inlet D281 @1.5 (r93.75 circle + +-18.75/+-91.86 standpipes); +-y mirror variants"
     },
     "A-VRF-01": {
       "legacy": "一拖一外机1",
@@ -1245,7 +1224,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "73-entity complex fixture; 4-6轴 sanatorium zone"
+      "note": "73-entity complex fixture; 4-6轴 卫生间区"
     },
     "A-FIXT-03": {
       "legacy": "$plan$00002826",
@@ -1263,13 +1242,11 @@
       "legacy": "JC-01-02-1F$0$$lvtry$00000171",
       "refs_in_source": 4,
       "insert_layer": "A-FIXT",
-      "scale": [
-        0.8,
-        0.8
-      ],
+      "scale": null,
       "rotation": 0,
       "attributes": {},
-      "note": "scales 0.8 / [-1,1]"
+      "note": "scales 0.8 / [-1,1]",
+      "scale_rule": "[0.8,0.8] (2 refs) or [-1,1] (2 refs); default [0.8,0.8]"
     },
     "A-FIXT-05": {
       "legacy": "JC-01-02-1F$0$$lvtry$00000173",
@@ -1317,7 +1294,7 @@
       ],
       "rotation": 0,
       "attributes": {},
-      "note": "curtain mullion; row Y=-335 + (51550,2368); contains Wipeout"
+      "note": "curtain mullion; south row Y=-335 x11 mirrored [-1,1], plus (51550,2368) straight [1,1] and (-321,-321) mirrored; contains 65x335 Wipeout"
     },
     "A-CUR-MULL-02": {
       "legacy": "JC-01-02-1F$0$JC-01-02-1F$0$A$C3AC55402",
@@ -1383,7 +1360,7 @@
       "width": 0.7,
       "height": 0.0,
       "current": true,
-      "note": "unified from 4-of-6 majority (ground big_font tssdchn.shx, roof ZYWK-ENG aliases converged); carries 337/340 TEXT"
+      "note": "unified from 4-of-6 majority (ground big_font tssdchn.shx, roof ZYWK-ENG aliases converged); carries 337/340 TEXT (other 3 are door/win tags MQ2/MQ1/MD1824 in _TCH_WINDOW)"
     },
     "ZYWK_T3": {
       "font": "ZYWK-ENG",
@@ -1399,7 +1376,7 @@
       "width": 1.0,
       "height": 0.0,
       "current": false,
-      "note": "axis numbers (all 76 insert attributes)"
+      "note": "fidelity retention: zero refs in template; source inserts use it, new inserts take HD2008 (ruling S6.1)"
     },
     "_TCH_WINDOW": {
       "font": "SIMPLEX",
@@ -1407,7 +1384,7 @@
       "width": 1.0,
       "height": 3.5,
       "current": false,
-      "note": "door/window tags; fixed height 3.5 kept (sole source: ground)"
+      "note": "door/window tag standalone TEXT (source 3: MQ2/MQ1/MD1824); fixed height 3.5 kept (sole source: ground)"
     },
     "HD2008": {
       "font": "XD-HZS",
@@ -1415,7 +1392,7 @@
       "width": 0.7,
       "height": 0.0,
       "current": false,
-      "note": "RETAINED: _AXISO attdef references it (attdef text-style uneditable: properties.describe General-only); never renders (inserts carry _TCH_AXIS)"
+      "note": "LIVE axis-number style (_AXISO def-driven; new inserts render in it, white on A-ANNO-TEXT)"
     },
     "TG_LINETYPE": {
       "font": "@ISOCP",
@@ -1423,7 +1400,7 @@
       "width": 0.75,
       "height": 3.0,
       "current": false,
-      "note": "RETAINED: companion of TG_Y linetype embedded text (only co-occurring drawing)"
+      "note": "RETAINED: purge refused, holder unlocated (elimination matrix in validation-record appendix B; TG_Y-companion hypothesis REFUTED: survives TG_Y purge)"
     }
   },
   "dimstyles": {
@@ -1501,7 +1478,7 @@
         -0.1
       ],
       "used_by": [],
-      "note": "RETAINED: engine reports referenced (purge refused x2); TASK S3 lists DASH among retained"
+      "note": "RETAINED: purge refused, holder unlocated (elimination matrix in validation-record appendix B); TASK S3 also lists DASH retained"
     }
   },
   "discarded": {
@@ -1540,9 +1517,21 @@
     "C1 report S12.4 (0-layer 52 -> S-COLS): WRONG. All 52 are 200x650 equipment pads Y9450-10100 (VRF zone, verified coords + render crop) -> A-EQPM; includes Red/ByBlock duplicates -> draw once.",
     "C2 report S8.2/S12.1 (40 far refs): MISSED sink2 at (17415,-246314) -> 41 far refs; sink2 block discarded.",
     "C3 report S3 (AA-文字 132): composition is 124 TEXT (39 elev + 35 room + 50 body) + 8 circles.",
-    "C4 report S13 discard HD2008/TG_LINETYPE/DASH: engine-unremovable (attdef ref / ltype companion / internal ref); retained + documented.",
+    "C4 报告 §13 丢弃项撤销 3 项：HD2008 为现行轴号样式（_AXISO 定义驱动）；TG_LINETYPE 与 DASH purge 拒绝且引用者未定位（排除矩阵见验证记录附录 B，其中 TG_Y 配字假说已证伪），保留。",
     "C5 report S13 discard Defpoints: AutoCAD system layer, undeletable; kept.",
     "C6 rear 建-轴线 7 wipeouts are 1430x1430 WINDOW masks (Y1035-2465), not axis-bubble masks -> A-WIND.",
     "C7 A-ANNO-ROOM (Color 40) added beyond TASK S3 frame per report S12.8 (independent text layer for room names)."
-  ]
+  ],
+  "maturity_note": "0.9.0 placeholder: A-INSL hatch pattern + .pat files pending Phase 4; all else frozen",
+  "linetype_pseudo_entries": [
+    "ByBlock",
+    "ByLayer"
+  ],
+  "linetype_note": "5 real linetypes; engine list shows 7 incl ByBlock/ByLayer pseudo entries",
+  "mode_legend": {
+    "full": "legacy layer fully merged into this target",
+    "split": "legacy content split across targets; this entry is the share landing here",
+    "kept": "definition retained (system layer)",
+    "dropped": "definition deleted from template; content disposition in note"
+  }
 }

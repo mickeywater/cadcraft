@@ -33,7 +33,7 @@ ref=outputs/acceptance/src-rerender/front-elevation.png gen=outputs/acceptance/g
 ref-only(red)=6944 gen-only(blue)=127667 both=131357 union=265968 diff-ratio=0.5061
 wrote outputs/acceptance/triptych/front-elevation-t1.png
 ref=outputs/acceptance/src-rerender/ground-floor-plan.png gen=outputs/acceptance/gen-render/ground-floor-plan.png size=2400x1600 tolerance=1
-ref-only(red)=26125 gen-only(blue)=64509 both=56286 union=146920 diff-ratio=0.6169
+ref-only(red)=26126 gen-only(blue)=64472 both=56285 union=146883 diff-ratio=0.6168
 wrote outputs/acceptance/triptych/ground-floor-plan-t1.png
 === tolerance sweep 2px ===
 ref=outputs/acceptance/src-rerender/gable-elevation-2.png gen=outputs/acceptance/gen-render/gable-elevation-2.png size=2400x1600 tolerance=2
@@ -52,5 +52,5 @@ ref=outputs/acceptance/src-rerender/front-elevation.png gen=outputs/acceptance/g
 ref-only(red)=4415 gen-only(blue)=213421 both=133886 union=351722 diff-ratio=0.6193
 wrote outputs/acceptance/triptych/front-elevation-t2.png
 ref=outputs/acceptance/src-rerender/ground-floor-plan.png gen=outputs/acceptance/gen-render/ground-floor-plan.png size=2400x1600 tolerance=2
-ref-only(red)=15175 gen-only(blue)=103148 both=67236 union=185559 diff-ratio=0.6377
+ref-only(red)=15176 gen-only(blue)=103128 both=67235 union=185539 diff-ratio=0.6376
 wrote outputs/acceptance/triptych/ground-floor-plan-t2.png

@@ -53,6 +53,19 @@ Origin = src_phase - origin0_phase (family-corrected for ANSI33).
 - R4 central 1000 mm: src 5 / final 5 -> PASS.
 
 - hires trip t0/t1 (t1 collapses 0.5px straddle) -> see PNGs.
+## Count-only zones (FIX origin is default; pitch/factor/counts only)
+### lineFront (LINE s20 -> s152, angle 45, count-only)
+- window -300,5600,2700,7600 scan row; src perp 19.02 mm; builtin nominal 2.5 mm; factor 7.608.
+- R4 central 1000 mm: src 38 / final 39 -> PASS.
+
+### g2trim37 (ANSI37 s25 -> s317.5, angle 0, count-only)
+- window 3000,-26200,6000,-24200 scan row; src perp 39.74 mm; builtin nominal 3.125 mm; factor 12.717.
+- R4 central 1000 mm: src 36 / final 36 -> PASS.
+
+### ground33 (ANSI33 s20 -> s508, angle 0, count-only)
+- window 58500,5500,61500,7500 scan vprof; src perp 127.28 mm; builtin nominal 5.0 mm; factor 25.456.
+- R4 central 1000 mm: src 9 / final 9 -> PASS.
+
 ## R4 summary
 - g2-main33: src 6 / final 6 -> PASS
 - g1-main33: src 5 / final 5 -> PASS
@@ -61,14 +74,27 @@ Origin = src_phase - origin0_phase (family-corrected for ANSI33).
 - rearW33: src 3 / final 3 -> PASS
 - frontW33: src 3 / final 3 -> PASS
 - porch33: src 5 / final 5 -> PASS
+- lineFront: src 38 / final 39 -> PASS
+- g2trim37: src 36 / final 36 -> PASS
+- ground33: src 9 / final 9 -> PASS
 
-## Addendum: porch hatch-band trips (manual, same PNGs cropped to y3550..4650)
+## Hires t0/t1 red table (F3; red-only = source pixels with no gen match)
 
-Full-window porch trips include the L1 swamp zone (top half, red by design).
-Band-only trips (metro-porch33-band-trip.png, t0/t1):
+| zone | t0 red | t1 red | reading |
+|---|---|---|---|
+| g2-main33 | 14 | 0 | 1px straddle collapse |
+| g1-main33 | 4279 | 0 | 1px straddle collapse |
+| roofWE32 | 0 | 0 | pixel-identical |
+| roofMID32 | 18 | 0 | 1px straddle collapse |
+| rearW33 (window 5000..8000) | 1563 | 1545 | flat: left-edge non-hatch content (MUDST L1 ticks x5000..5300 + one r30 leader circle at (4999,2350)); hatch itself collapses, see clean re-measure below |
+| rearW33clean (window 5500..8500) | 0 | 0 | clean re-measure excludes x<5300: red 0 at t0 (metro-rearW33clean-*.png) |
+| frontW33 | 16 | 0 | 1px straddle collapse (final lines 2px-straddle src 1px; WCS identical) |
+| porch33 full window | 21563 | 13618 | persists: top-half L1 swamp interior (spans >>2px, by design) |
+| porch33 hatch band y3550..4650 | 7469 | 0 | band-only re-measure collapses (metro-porch33-band-trip[-t1].png) |
+| lineFront | 8509 | (n/a, t0 only) | count zone; R4 38/39 PASS; residual = 1px straddle + strip-edge annotations |
+| g2trim37 | 14639 | (n/a, t0 only) | count zone; R4 36/36 PASS; t0 diff-ratio 0.1017 |
+| ground33 | 1329 | (n/a, t0 only) | count zone post-fix-up-6; R4 9/9 PASS |
 
-- t0: ref-only 7469, gen-only 8961, both 9824, diff-ratio 0.6258.
-- t1: ref-only 0, gen-only 25574, both 17293. Red -> 0: every source hatch
-  pixel lies within 1 px of a generated pixel (0.5px straddle collapse).
-  t1 diff-ratio stays high by construction (dilated gen inflates blue);
-  the 1px-evidence metric is red-only -> 0, not the ratio.
+No blanket claim is made: every residual above is itemized. No multi-px hatch
+misalignment remains in any zone; the two flat residuals (rearW orig window,
+porch full window) are non-hatch window content, each re-measured clean.

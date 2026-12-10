@@ -63,6 +63,17 @@ FIX_ORIGINS = {
     "porch33": (-173.7, -70.0),
 }
 
+# Count-only zones (FIX origin is default; verify pitch/factor/counts, no origin).
+# scan: ("row", y_mm, band_half_mm) | ("vprof", x_mm, y0_mm, y1_mm)
+COUNT_ZONES = [
+    ("lineFront", "功能车间-正立面图.dxf", "outputs/front-elevation.dxf",
+     (-300, 5600, 2700, 7600), "LINE", 20.0, 152, 45, ("row", 5967.0)),
+    ("g2trim37", "山墙2.dxf", "outputs/gable-elevation-2.dxf",
+     (3000, -26200, 6000, -24200), "ANSI37", 25.0, 317.5, 0, ("row", -25800.0)),
+    ("ground33", "功能车间-地面.dxf", "outputs/ground-floor-plan.dxf",
+     (58500, 5500, 61500, 7500), "ANSI33", 20.0, 508, 0, ("vprof", 60000.0)),
+]
+
 
 def sh(*a):
     r = subprocess.run(a, capture_output=True, text=True)
@@ -182,6 +193,55 @@ def vtops(png, window, xmm, band=None):
             if (y - stt) / ppmy > 20:
                 runs.append(round(y1 - stt / ppmy, 0))
     return runs
+
+
+def row_peaks(png, window, y_mm, frac=(0.1, 0.9)):
+    """Fg runs along one horizontal row (for diagonal/cross patterns)."""
+    from PIL import Image
+    x0, y0, x1, y1 = window
+    im = Image.open(png).convert("L")
+    W, H = im.size
+    ppmx = W / (x1 - x0)
+    ppmy = H / (y1 - y0)
+    px = im.load()
+    py = int(round((y1 - y_mm) * ppmy))
+    py = max(0, min(H - 1, py))
+    xa, xb = int(W * frac[0]), int(W * frac[1])
+    runs = []
+    inside, st = False, 0
+    for x in range(xa, xb):
+        v = px[x, py] > 60
+        if v and not inside:
+            inside, st = True, x
+        elif not v and inside:
+            inside = False
+            runs.append((st + x) / 2)
+    return [round(x0 + c / ppmx, 1) for c in runs]
+
+
+def vprof_crossings(png, window, x_mm, y0_mm, y1_mm):
+    """Fg-run centers along one vertical column (for diagonal lines)."""
+    from PIL import Image
+    x0, y0, x1, y1 = window
+    im = Image.open(png).convert("L")
+    W, H = im.size
+    ppmx = W / (x1 - x0)
+    ppmy = H / (y1 - y0)
+    px = im.load()
+    cx = int(round((x_mm - x0) * ppmx))
+    cx = max(1, min(W - 2, cx))
+    ya, yb = int(round((y1 - y1_mm) * ppmy)), int(round((y1 - y0_mm) * ppmy))
+    runs = []
+    inside, st = False, 0
+    for y in range(ya, yb):
+        v = max(px[cx - 1, y], px[cx, y], px[cx + 1, y]) > 60
+        if v and not inside:
+            inside, st = True, y
+        elif not v and inside:
+            inside = False
+            runs.append(y1 - (st + y) / 2 / ppmy)
+    # top-down scan yields descending y; return ascending for sane spacings
+    return sorted(round(c, 1) for c in runs)
 
 
 def main():
@@ -325,6 +385,53 @@ def main():
         L("  t1 " + " ".join(out1.strip().splitlines()[-2:]))
         md.append(f"- hires trip t0/t1 (t1 collapses 0.5px straddle) -> see PNGs.")
         for name, p in (("src", src_png), ("origin0", o0_png), ("final", fin_png)):
+            (EV / f"metro-{key}-{name}.png").write_bytes(p.read_bytes())
+
+    md.append("## Count-only zones (FIX origin is default; pitch/factor/counts only)")
+    import math
+    for key, dxf, bdxf, win, pat, nom, corr, ang, scan in COUNT_ZONES:
+        L(f"## zone {key}: {pat} nominal s={nom} -> corrected s={corr}, angle {ang} (count-only)")
+        src_png = TMP / f"metro-{key}-src.png"
+        fin_png = TMP / f"metro-{key}-final.png"
+        render(SRC / dxf, win, src_png)
+        render(ROOT / bdxf, win, fin_png)
+        x0, y0, x1, y1 = win
+        if scan[0] == "row":
+            sp = row_peaks(src_png, win, scan[1])
+            fp = row_peaks(fin_png, win, scan[1])
+            mid = (x0 + x1) / 2
+            ns = sum(1 for p in sp if abs(p - mid) <= 500)
+            nf = sum(1 for p in fp if abs(p - mid) <= 500)
+            sdiff = round(st.median([sp[i + 1] - sp[i] for i in range(len(sp) - 1)]), 1)
+        else:
+            sp = vprof_crossings(src_png, win, scan[1], y0, y1)
+            fp = vprof_crossings(fin_png, win, scan[1], y0, y1)
+            mid = (y0 + y1) / 2
+            ns = sum(1 for p in sp if abs(p - mid) <= 500)
+            nf = sum(1 for p in fp if abs(p - mid) <= 500)
+            sdiff = round(st.median([sp[i + 1] - sp[i] for i in range(len(sp) - 1)]), 1)
+        d, _h = blind_pattern_base(bdxf, pat, corr)
+        # src same-family perpendicular pitch: LINE single 45° fam: d*sin45;
+        # 37 two directions interleave on a row: d*2*sin45;
+        # 33 diagonal solid/dash interleave on a column: d*2*sin45.
+        k = 2 if pat in ("ANSI37", "ANSI33") else 1
+        per = round(sdiff * k * math.sin(math.pi / 4), 2)
+        bltin = round(d * nom, 3)  # builtin same-family base x nominal
+        factor = round(per / bltin, 3)
+        L(f"  measured spacing={sdiff} -> perp pitch={per}; builtin base={d} "
+          f"-> nominal={bltin}; FACTOR={factor}")
+        ok = "PASS" if abs(ns - nf) <= 2 else "FAIL"
+        L(f"  R4 central-1000mm: src={ns} final={nf} diff={abs(ns-nf)} {ok}")
+        r4.append((key, ns, nf, ok))
+        md.append(f"### {key} ({pat} s{nom:g} -> s{corr:g}, angle {ang}, count-only)")
+        md.append(f"- window {x0},{y0},{x1},{y1} scan {scan[0]}; src perp {per} mm; "
+                  f"builtin nominal {bltin} mm; factor {factor}.")
+        md.append(f"- R4 central 1000 mm: src {ns} / final {nf} -> {ok}.")
+        md.append("")
+        trip = EV / f"metro-{key}-trip.png"
+        out = sh(sys.executable, str(TRIP), str(src_png), str(fin_png), str(trip))
+        L("  t0 " + " ".join(out.strip().splitlines()[-2:]))
+        for name, p in (("src", src_png), ("final", fin_png)):
             (EV / f"metro-{key}-{name}.png").write_bytes(p.read_bytes())
 
     md.append("## R4 summary")

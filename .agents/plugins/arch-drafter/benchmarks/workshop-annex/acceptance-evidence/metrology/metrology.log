@@ -97,3 +97,15 @@ note: code-78 pattern bodies never read (parser breaks at first 78).
   R4 central-1000mm: src=5 final=5 diff=0 PASS
   t0 ref-only(red)=21563 gen-only(blue)=9474 both=16500 union=47537 diff-ratio=0.6529 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-porch33-trip.png
   t1 ref-only(red)=13618 gen-only(blue)=34348 both=24445 union=72411 diff-ratio=0.6624 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-porch33-trip-t1.png
+## zone lineFront: LINE nominal s=20.0 -> corrected s=152, angle 45 (count-only)
+  measured spacing=26.9 -> perp pitch=19.02; builtin base=0.125 -> nominal=2.5; FACTOR=7.608
+  R4 central-1000mm: src=38 final=39 diff=1 PASS
+  t0 ref-only(red)=8509 gen-only(blue)=8354 both=20286 union=37149 diff-ratio=0.4539 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-lineFront-trip.png
+## zone g2trim37: ANSI37 nominal s=25.0 -> corrected s=317.5, angle 0 (count-only)
+  measured spacing=28.1 -> perp pitch=39.74; builtin base=0.125 -> nominal=3.125; FACTOR=12.717
+  R4 central-1000mm: src=36 final=36 diff=0 PASS
+  t0 ref-only(red)=14639 gen-only(blue)=10480 both=221831 union=246950 diff-ratio=0.1017 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-g2trim37-trip.png
+## zone ground33: ANSI33 nominal s=20.0 -> corrected s=508, angle 0 (count-only)
+  measured spacing=90.0 -> perp pitch=127.28; builtin base=0.25 -> nominal=5.0; FACTOR=25.456
+  R4 central-1000mm: src=9 final=9 diff=0 PASS
+  t0 ref-only(red)=1329 gen-only(blue)=5064 both=6400 union=12793 diff-ratio=0.4997 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-ground33-trip.png

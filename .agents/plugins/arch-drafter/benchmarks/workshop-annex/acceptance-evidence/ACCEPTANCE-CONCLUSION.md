@@ -66,10 +66,10 @@
 
 ### 2.6 Ground-floor-plan (701 entities)
 
-- Axes, 124 wall segments + 51 partitions, insulation/wave BOUNDARY, 38 steel rectangles + 38 caps + 11 _FZH, 10 doors + 8 windows + 14 tags + MQ1/MQ2/MD1824, CW1/CW3 + masks, 24 fixtures + 61 partitions, 19 VRF + 38 pads + 19 pipes + 3 sleeves, 11 rain circles + 3 TG_Y pipes, 19 porous BOUNDARY + 8 SOLID + wall ANSI33 (254) + triangles, 12 aprons + stubs, 10 room names + elevations + notes match spec/SUP tables. Checked by gate1 PASS (18 layers, zero stray), xdiff PASS (22 axes), visual.
+- Axes, 124 wall segments + 51 partitions, insulation/wave BOUNDARY, 38 steel rectangles + 38 caps + 11 _FZH, 10 doors + 8 windows + 14 tags + MQ1/MQ2/MD1824, CW1/CW3 + masks, 24 fixtures + 61 partitions, 19 VRF + 38 pads + 19 pipes + 3 sleeves, 11 rain circles + 3 TG_Y pipes, 19 porous BOUNDARY + 8 SOLID + wall ANSI33 (508) + triangles, 12 aprons + stubs, 10 room names + elevations + notes match spec/SUP tables. Checked by gate1 PASS (18 layers, zero stray), xdiff PASS (22 axes), visual.
 - Red wall areas in triptych are L1 LinePat downgrade by design (19/19 porous rings vertex-identical to SUP-PUB-LOOPS, ground-rings/ground-rings.log PASS; red interior is pattern-only, not missing geometry). No blue structural block.
 - Zero dimensions (source has none). Run records complete.
-- Stats: ref-only 40566, gen-only 16380, both 41845, diff-ratio 0.5764.
+- Stats: ref-only 40666, gen-only 16353, both 41745, diff-ratio 0.5773 (wall strip 33 corrected 254→508 in fix-up-6; strip sub-visible at full sheet, R4 9/9 at high-res).
 - Verdict: PASS.
 
 ## 3 Four gates
@@ -87,20 +87,45 @@
   manifest (outputs-manifest/ls-R.txt + SHA256SUMS, same-value declaration below);
   git status clean after commit. Verified below.
 
-## 4 Triptych SHA256 (6 finals; sweep t1/t2 sums live in triptych/SHA256SUMS + manifest)
+## 4 Triptych SHA256 (6 finals below; sweep t1/t2 sums only in manifest)
 
 - 31a2b1aae845e9fe99cc3f6ca5cebcf8b1cee38aded5dc42f3de5d0cc22acc75  front-elevation.png
 - acb12ae7814f29510d7be9c160dfcc2c44adf58eee002ae5afae756e16804825  gable-elevation-1.png
 - e2af282f43d597ad9907631fad4e7f5dd9e5fce5d483950b755919e21606998b  gable-elevation-2.png
-- 3b09249dc89f00d11c71a9b74c17e55fde401b1d8d1e951cccbb59d5f7f619a7  ground-floor-plan.png
+- 05a946577d6c1e2bce428fefc30551140ad9f930627bdcc380915ae3280a1e6c  ground-floor-plan.png
 - ba870b1f31841915d90b8c410bca971c79a7c20e8ab39d40897efe778f78ecbc  rear-elevation.png
 - c44ace3cd6b04c36625dc87c707d99fe2583885c11669e2e9c9a762d80b26c95  roof-plan.png
+
+Same-value declaration: the 6 finals above are byte-identical in
+outputs/acceptance/triptych/ and acceptance-evidence/triptych/
+(SHA256SUMS in both dirs match for these 6 files).
+Sweep t1/t2 PNGs (12 files) live only in outputs/ (hashes only in
+outputs-manifest/SHA256SUMS): they are diagnostic intermediates, not
+acceptance deliverables, kept out of version control to keep the evidence
+pack lean; re-verify by re-running versioned triptych.py --tolerance 1/2 over
+the manifest-pinned src/gen render pairs (command lines in stats.log).
+Sweep t1 SHAs (conclusion-level record; full t1/t2 sums only in
+outputs-manifest/SHA256SUMS):
+
+- 295bf951ee67ac1adb4ff1822b7862b78fd1738dfff76cccfcf3a588abc7ce8a  front-elevation-t1.png
+- 73cbec069e1834fa698c753473d25e91f117ce2f088edbe1f06b8c8bb5878cd2  gable-elevation-1-t1.png
+- 81f49e9f53004851c07264fea85860ae26a68d56b51cb25f9597d9e285e5557f  gable-elevation-2-t1.png
+- f8ec9db2e12cdbcc8d25c6f0ee0c5c04d44d9ee4f1966a19a33797c1f58ed30c  ground-floor-plan-t1.png
+- f9652a60547fb287be354d8436d703aaff14f3e3ae9ba1ad330d61ae7f3a69a4  rear-elevation-t1.png
+- b2c4e3bbf695e05124d08cafed75ed94bcff970dfaecae453290826e783660c3  roof-plan-t1.png
 
 Stats log: outputs/acceptance/triptych/stats.log (6 finals above + tolerance sweep t1/t2 sections).
 Sweep (ref-only red: t0 -> t1 -> t2): g2 32041 -> 20834 -> 15319 (-35%/-52%);
 g1 39114 -> 26032 -> 19215 (-33%/-51%); roof 24046 -> 16100 -> 13318 (-33%/-45%);
 rear 21228 -> 7973 -> 5045 (-62%/-76%); front 23222 -> 6944 -> 4415 (-70%/-81%);
-ground 40566 -> 26125 -> 15175 (-36%/-63%).
+ground 40666 -> 26126 -> 15176 (-36%/-63%).
+Hires hatch windows (metrology/; red t0 -> t1): g2 14 -> 0, g1 4279 -> 0,
+roofWE 0 -> 0, roofMID 18 -> 0, rearW-clean 0 -> 0 (orig window 1563 -> 1545 flat
+= left-edge MUDST L1 ticks + one waived r30 leader circle at (4999,2350),
+non-hatch window content; clean re-measure red 0), frontW 16 -> 0, porch band
+7469 -> 0 (full window 21563 -> 13618 persists = L1 swamp interior, by design);
+R4 10/10 PASS (7 origin zones + LINE/37/ground count zones). No multi-px hatch
+misalignment remains; every residual is itemized above.
 Note: diff-ratio uses tolerance 0 strict binary; it is informative only. The sweep
 shows most ref-only pixels lie within 1-2px of gen (hatch: hires trips red->0 at t1,
 porch band 7469->0; R4 7/7 PASS in metrology/). Residual at t2 = multi-px font

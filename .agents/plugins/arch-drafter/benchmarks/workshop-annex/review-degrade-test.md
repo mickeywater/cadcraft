@@ -1,17 +1,19 @@
 # 验证记录 2：空 library 优雅降级测试（arch-review Phase 3）
 
-- 日期：2026-12-10；执行：Phase 3 子代理。
+- 日期：2026-12-10；执行：分支 openchamber/phase3-library-review @ 737de11。
+- 工具：cadcraft-cli 0.21.0 (8c0f7658a3cadea9c9b303bd1cc80b5108328bc6)、agy 1.5.28。
 - 前置：`library/index.yaml` 6 槽位 `status` 全 `missing`、`file` 全 `null`（交付态，未投放）。
+- 证据（进版本）：`benchmarks/workshop-annex/review-evidence/logs/`（完整 log）+ `dxf/review-pass.dxf`。
 - 判定口径：SKILL.md §3 表二"空库行为"列 + §5 输出契约：
   Tier C 全 `SKIP-待规范` + 标准提示语，Tier B/D 照常跑完，总 verdict `PASS`（EXIT 0）。
 
 ## 1 画前降级（review_spec.py + 真品 spec + --pending-fixtures 16）
 
-全文输出（`.tmp/log-degrade-spec.log`）：
+全文输出（`review-evidence/logs/log-degrade-spec.log` 进版本，此处上录）：
 
 ```text
 === §P0 validate_spec.py 输出全文 ===
-schema: prompt-schema v0.2.0 | spec: …/building-spec.yaml
+schema: prompt-schema v0.2.0 | spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml
 checked: 1576 fields, 264 lists
 RESULT: PASS (R1-R6 + R5b 全过)
 === §P0 结束 ===
@@ -44,7 +46,7 @@ Tier C 5 项全 SKIP-待规范且提示语与 SKILL §5 原样一致。
 
 ## 2 图面降级（review_drawing.py + review-pass.dxf，不带 --spec）
 
-全文输出（`.tmp/log-pass-nospec.log`）：
+全文输出（`review-evidence/logs/log-pass-nospec.log` 进版本，此处上录）：
 
 ```text
 [D2] PASS — skipped=0, readNotes=[]
@@ -62,4 +64,13 @@ EXIT 0。D1/D2/D4 基础校核跑完，C3 两槽位 SKIP-待规范，D3 无 --sp
 
 - 空库降级两线皆通：基础校核（Tier B/D）完整执行，国标校核（Tier C）逐项 SKIP + 提示补充，
   总 verdict `PASS`，退出码 0，无静默跳过、无编造条文。
-- 降级是真测（非文档）：两次运行均为交付脚本实跑，完整 log 存 `.tmp/`，关键行全文上录。
+- 降级是真测（非文档）：两次运行均为交付脚本实跑，完整 log 进版本（见 §1–§2 路径）。
+
+## 4 复跑命令（仓库根运行，可直接粘贴；预期两条 EXIT 全 0）
+
+```bash
+SPEC=.agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml
+EV=.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-evidence
+python3 .agents/plugins/arch-drafter/skills/arch-review/review_spec.py $SPEC --pending-fixtures 16
+python3 .agents/plugins/arch-drafter/skills/arch-review/review_drawing.py $EV/dxf/review-pass.dxf
+```

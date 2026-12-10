@@ -70,8 +70,8 @@ description: Review building-spec.yaml before drawing (Tier B base checks + Tier
 | R1 | 轮廓完整 | 建筑外轮廓闭合，无缺边 | FAIL，记缺边位置 |
 | R2 | 轴网轴号 | 轴线通长不断线，轴号与 spec 数量一致 | FAIL，记缺号 |
 | R3 | 文字 | 无方框/问号乱码，无文字压线、重叠 | FAIL，截图记位置 |
-| R4 | 填充 | 保温/百叶填充方向、疏密与源一致（无填充构件时记 PASS 并注明） | FAIL，记错层 |
-| R5 | 构件 | 门窗/竖挺/雨水斗/洁具无遗漏错位 | FAIL，记漏项 |
+| R4 | 填充 | ①填充区边界与基准 PNG 重合、无漏填区 ②任取一填充区中心 1000×1000mm 框，相交填充线数与基准同框差异 ≤2 条（源：`inputs/功能辅房/` 6 张原图 + `benchmarks/workshop-annex/reference-renders/` 6 张基准 PNG 同名对照；真图案机查待 Phase 4；无填充构件时记 PASS 并注明） | FAIL，记漏填区/线数差 |
+| R5 | 构件 | 齐全且定位点与 spec `at` 偏差 0mm：任一构件任一维 ≠0 即错位。机查优先（`entities {"layer": "<构件层>"}` 取 `geometry.insert.{x,y}` 与 spec `at` 逐项比对，块类 A-DOOR/A-WIND/A-CURT/A-ROOF-DRAIN/A-EQPM/A-FIXT/S-COLS；线画构件以端点为准），目视只筛有无，争议以机查为准 | FAIL，记漏项/偏差值 |
 | R6 | 图框图签 | 图框、图题、比例注记齐全 | FAIL，记缺项 |
 
 自检表（含 PNG 路径 + 审查人 + 日期）粘入运行记录 `§Render` 节；任一不通过 → `BLOCKED`。
@@ -107,16 +107,18 @@ verdict 符号：`PASS` 通过；`FAIL` 拦截（总 verdict 置 `BLOCKED`）；
 
 | ID | 输入 | 槽位 | 空库行为 | 有文件行为（人工比对清单） |
 |---|---|---|---|---|
-| C1 疏散门 | `doors[]`（mark/width/instances） | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW：逐门核对净宽/数量/间距，引用条款号 |
-| C2 防火组合 | `building_class` + `fire_rating` | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW：核对类别×耐火组合允许性，引用条款号 |
-| C3 制图 | 图面实体 + `drawing_scale`/`label_rule`/`title_rule` | GB/T 50001 + GB/T 50104 | `SKIP-待规范` | NEEDS-REVIEW：抽查字高/线型/标注样式，引用条款号 |
-| C4 保温 | `insulation.material` | GB 51245 | `SKIP-待规范` | NEEDS-REVIEW：核对材料允许性与构造要求，引用条款号 |
-| C5 屋面排水 | `slopes/drains/overflows`（值+数量） | GB 50345（扩展槽） | `SKIP-待规范` | NEEDS-REVIEW：核对坡度/斗/溢流口设置要求，引用条款号 |
+| C1 疏散门 | `doors[]`（mark/width/instances） | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW：逐门抄 mark/width_mm/点位数量，在命中行定位净宽/数量/间距条款，逐门判定并按统一格式记录 |
+| C2 防火组合 | `building_class` + `fire_rating` | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW：抄两字段实测值，在命中行定位类别×耐火组合条款，判定组合允许性并按统一格式记录 |
+| C3 制图 | 图面实体 + `drawing_scale`/`label_rule`/`title_rule` | GB/T 50001 + GB/T 50104 | `SKIP-待规范` | NEEDS-REVIEW：用 entities/texts/dimstyle.list 取字高/线型/标注样式实测值，在命中行定位条款，逐项判定并按统一格式记录 |
+| C4 保温 | `insulation.material` | GB 51245 | `SKIP-待规范` | NEEDS-REVIEW：逐墙段抄 material 实测值，在命中行核对材料允许性与构造要求，逐墙段判定并按统一格式记录 |
+| C5 屋面排水 | `slopes/drains/overflows`（值+数量） | GB 50345（扩展槽） | `SKIP-待规范` | NEEDS-REVIEW：抄坡度值/斗数/溢流口数实测值，在命中行定位设置要求条款，逐项判定并按统一格式记录 |
 | C6 采光 | （需窗高，schema 无此字段） | GB 50033（扩展槽） | `SKIP-待规范` | `SKIP-待扩展`：缺 `windows[]` 高度字段，待 prompt-schema 扩展 |
 
 C1/C2/C4/C5/C6 由 `review_spec.py` 执行状态机；C3 由 `review_drawing.py` 执行。
 `SKIP-待规范` 须附 §5 标准提示语；`NEEDS-REVIEW` 结论为 `PASS(人工)`/`FAIL(人工)`，
 `FAIL(人工)` 同样置总 verdict `BLOCKED`。
+人工比对统一记录格式：`<检查ID> <实测值> vs <CODE> 第 X.X.X 条（<file>:L<n>）→ PASS/FAIL(人工)`；
+PDF 投放时条款定位写 `（<file> p.<页码>）`。
 
 ### 表三 Tier D（review_drawing.py 常跑项）
 

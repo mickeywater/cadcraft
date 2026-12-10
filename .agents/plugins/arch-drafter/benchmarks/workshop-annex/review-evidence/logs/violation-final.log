@@ -1,0 +1,61 @@
+===== v-b1 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B1] FAIL — 数字轴非严格递增：[('3', '4')]
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)
+EXIT=1
+===== v-b3 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B3] FAIL — 重复轴号{'数字': ['3']}
+[B8] FAIL — 未命中轴表：["rooms[0].to_numbered_axis='4'", "rooms[1].from_numbered_axis='4'", "rooms[9].from_numbered_axis='4'", "rooms[11].from_numbered_axis='4'"]
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (2 FAIL)
+EXIT=1
+===== v-b4 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B4] FAIL — 缺标高键：['outdoor_ground']
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)
+EXIT=1
+===== v-b5 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B5] FAIL — 室内-0.2≤室外-0.15
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)
+EXIT=1
+===== v-b6 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B6] FAIL — 超限（疑似mm/m误填）：{'eaves_front': 5300}
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)
+EXIT=1
+===== v-b7 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B7] FAIL — 轴跨超30000mm：[('16', '18', 102500)]
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)
+EXIT=1
+===== v-b8 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B8] FAIL — 未命中轴表：["rooms[0].to_numbered_axis='99'"]
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)
+EXIT=1
+===== v-b9 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B9] FAIL — slopes[0] 5%配horizontal（应为vertical）
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)
+EXIT=1
+===== v-b10 =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B9] WARN — slopes[0] 50%表外值待确认
+[B10] FAIL — 超(0,10]%：[50]
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)
+EXIT=1
+===== v-b11a =====
+RESULT: PASS (R1-R6 + R5b 全过)
+[B11] FAIL — 超(0,3000]mm：['doors.M1024=-1000']
+[B13] WARN — doors.MLC2442[0]法向9150≠墙中线9000; doors.MLC2442[1]法向9150≠墙中线9000; windows.C1313[0]法向9150≠墙中线9000; windows.C1313[1]法向9150≠墙中线9000; windows.C1313[2]法向9150≠墙中线9000; windows.C1313[3]法向9150≠墙中线9000; windows.C1313[4]法向9150≠墙中线9000; windows.XC1313[0]法向9150≠墙中线9000; windows.XC1313[1]法向9150≠墙中线9000; windows.NONE_W1[0]法向8900≠墙中线9000
+RESULT: BLOCKED (1 FAIL)

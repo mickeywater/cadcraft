@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skimmer.local/schema/lod300-0.2.json",
+  "title": "Skimmer LOD300",
+  "description": "Skimmer LOD300 data schema v0.2. Architecture only: walls, openings, slabs, axes, levels. Modeling data only; textual registry lives in lod300-notes.md. Units are millimeters.",
+  "type": "object",
+  "required": ["meta", "defaults", "axes", "levels", "walls", "openings", "slabs"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["schema_version", "project", "units", "origin_note", "datum_note", "extent_2d", "producer"],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {"const": "0.2"},
+        "project": {"type": "string", "minLength": 1},
+        "units": {"const": "mm"},
+        "origin_note": {"type": "string", "minLength": 1},
+        "datum_note": {"type": "string", "minLength": 1},
+        "extent_2d": {
+          "type": "object",
+          "required": ["min", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "min": {"$ref": "#/$defs/point2d"},
+            "max": {"$ref": "#/$defs/point2d"}
+          }
+        },
+        "producer": {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["dxf_extractor", "llm"]},
+            "tool": {"type": "string"},
+            "model": {"type": "string"},
+            "created_at": {"type": "string"}
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "required": ["slab_thickness_ground", "slab_thickness_roof"],
+      "additionalProperties": false,
+      "properties": {
+        "slab_thickness_ground": {"type": "number", "exclusiveMinimum": 0, "default": 150},
+        "slab_thickness_roof": {"type": "number", "exclusiveMinimum": 0, "default": 120}
+      }
+    },
+    "axes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "p0", "p1"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "p0": {"$ref": "#/$defs/point2d"},
+          "p1": {"$ref": "#/$defs/point2d"}
+        }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "elevation"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "elevation": {"type": "number"}
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "centerline", "thickness", "base_z", "top_z"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["exterior", "interior", "parapet"]},
+          "centerline": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/point2d"},
+            "minItems": 2
+          },
+          "thickness": {"type": "number", "exclusiveMinimum": 0},
+          "base_z": {"type": "number"},
+          "top_z": {"type": "number"},
+          "base_level": {"type": "string"},
+          "top_level": {"type": "string"},
+          "assumed": {"type": "boolean", "default": false},
+          "source": {"$ref": "#/$defs/source"}
+        }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "host_wall", "position", "width", "height", "sill_z"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["door", "window", "louver", "reserved_hole"]},
+          "host_wall": {"type": ["string", "null"]},
+          "position": {"$ref": "#/$defs/point2d"},
+          "width": {"type": "number", "exclusiveMinimum": 0},
+          "height": {"type": "number", "exclusiveMinimum": 0},
+          "sill_z": {"type": "number"},
+          "assumed": {"type": "boolean", "default": false},
+          "source": {"$ref": "#/$defs/source"}
+        }
+      }
+    },
+    "slabs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "boundary", "top_z", "thickness"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["ground", "roof"]},
+          "boundary": {"$ref": "#/$defs/ring"},
+          "holes": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/ring"},
+            "default": []
+          },
+          "top_z": {"type": "number"},
+          "thickness": {"type": "number", "exclusiveMinimum": 0},
+          "slope": {
+            "type": "object",
+            "required": ["direction_deg", "gradient_permille"],
+            "additionalProperties": false,
+            "properties": {
+              "direction_deg": {"type": "number"},
+              "gradient_permille": {"type": "number"}
+            }
+          },
+          "assumed": {"type": "boolean", "default": false},
+          "source": {"$ref": "#/$defs/source"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point2d": {
+      "type": "array",
+      "prefixItems": [{"type": "number"}, {"type": "number"}],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "ring": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/point2d"},
+      "minItems": 3
+    },
+    "source": {
+      "type": "object",
+      "required": ["drawing"],
+      "additionalProperties": false,
+      "properties": {
+        "drawing": {"type": "string", "minLength": 1},
+        "handles": {
+          "type": "array",
+          "items": {"type": "string"},
+          "default": []
+        }
+      }
+    }
+  }
+}

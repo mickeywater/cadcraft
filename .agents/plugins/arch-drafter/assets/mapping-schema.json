@@ -831,7 +831,7 @@
             "ground"
           ],
           "mode": "full",
-          "note": "$LinePat$岩棉板 3715 refs DISCARDED; redrawn as Hatch pitch 51.4mm from wall origin（0.9.0：图案占位，Phase 4 定稿）"
+          "note": "$LinePat$岩棉板 3715 refs DISCARDED; redrawn as Hatch pitch 51.4mm from wall origin（0.9.0：图案待用户投放；缺图案只画边界，禁占位 T8）"
         }
       ]
     },

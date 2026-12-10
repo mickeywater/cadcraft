@@ -1,0 +1,99 @@
+# metrology.log (E5/E6) -- pixel metrology, clean sources only
+## 1 source HATCH headers (codes 2/41/52/8, stopped before 78)
+== 山墙2.dxf ==
+  ANSI33 s=120.0 angle=45.0deg layer=建-填充 x1
+  ANSI37 s=25.0 angle=0.0deg layer=建-填充 x3
+== 山墙1.dxf ==
+  ANSI33 s=120.0 angle=45.0deg layer=建-填充 x1
+  ANSI37 s=25.0 angle=0.0deg layer=建-填充 x3
+== 功能车间-屋面.dxf ==
+  ANSI32 s=100.0 angle=225.0deg layer=SE_ROOF_RIDG x5
+  SOLID s=? angle=?deg layer=AA-DIM_SYMB x19
+  纤维材料 s=50.0 angle=0.0deg layer=建-填充 x1
+  能通行的沼泽地 s=97.5 angle=45.0deg layer=建-填充 x1
+== 功能车间-后立面图.dxf ==
+  ANSI32 s=20.0 angle=135.0deg layer=A-百叶 x1
+  ANSI33 s=200.0 angle=45.0deg layer=建-填充 x6
+  ANSI37 s=25.0 angle=0.0deg layer=建-填充 x9
+  ANSI37 s=25.0 angle=0.0deg layer=建-幕墙 x2
+  MUDST s=50.0 angle=0.0deg layer=建-填充 x4
+  SOLID s=? angle=?deg layer=L-细线 x2
+  SOLID s=? angle=?deg layer=N-提建筑 x1
+  碎沙 s=20.0 angle=45.0deg layer=建-填充 x1
+  碎沙 s=20.0 angle=45.0deg layer=建-幕墙 x1
+  纤维材料 s=50.0 angle=0.0deg layer=建-填充 x1
+== 功能车间-正立面图.dxf ==
+  ANSI33 s=120.0 angle=45.0deg layer=建-填充 x1
+  ANSI33 s=200.0 angle=45.0deg layer=建-填充 x3
+  ANSI37 s=25.0 angle=0.0deg layer=建-填充 x10
+  LINE s=20.0 angle=45.0deg layer=建-填充 x4
+  SOLID s=? angle=?deg layer=N-提建筑 x1
+  碎沙 s=20.0 angle=45.0deg layer=建-填充 x4
+  能通行的沼泽地 s=97.5 angle=45.0deg layer=建-填充 x1
+note: code-78 pattern bodies never read (parser breaks at first 78).
+## 2 builtin bases (blind-final DXFs, CADCraft-native, allowed)
+  ANSI33: base delta=0.25 (from outputs/gable-elevation-2.dxf handle 3CE1 at corrected scale)
+  ANSI32: base delta=0.375 (from outputs/roof-plan.dxf handle 3D35 at corrected scale)
+  ANSI33: base delta=0.25 (from outputs/rear-elevation.dxf handle 3DD4 at corrected scale)
+## zone g2-main33: ANSI33 nominal s=120.0 -> corrected s=1524, angle 45
+  src peaks[:6]=[3385.0, 3576.2, 3766.2, 3956.2, 4147.5, 4337.5] median adjacent=190.0 same-family=380.0
+  builtin base=0.25 -> nominal same-family=30.0; FACTOR=380.0/30.0=12.667
+  family: src 3385.0=SOLID, origin0=SOLID; raw ox=-42.5
+  dash tops src=[-22172.0, -22459.0, -22744.0] origin0=[-22192.0, -22479.0, -22764.0] -> oy=20.0
+  DERIVED origin=[-42.5, 20.0] vs FIX table [-43.0, 20.0] (dx mod 380.0=0.5, dy=0.0) -> EQUIV
+  R4 central-1000mm: src=6 final=6 diff=0 PASS
+  t0 ref-only(red)=14 gen-only(blue)=3744 both=32810 union=36568 diff-ratio=0.1028 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-g2-main33-trip.png
+  t1 ref-only(red)=0 gen-only(blue)=48900 both=32824 union=81724 diff-ratio=0.5984 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-g2-main33-trip-t1.png
+## zone g1-main33: ANSI33 nominal s=120.0 -> corrected s=1524, angle 45
+  src peaks[:6]=[3402.5, 3593.8, 3783.8, 3975.0, 4165.0, 4355.0] median adjacent=190.0 same-family=380.0
+  builtin base=0.25 -> nominal same-family=30.0; FACTOR=380.0/30.0=12.667
+  family: src 3402.5=SOLID, origin0=SOLID; raw ox=-25.0
+  dash tops src=[2645.0, 2359.0, 2074.0] origin0=[2668.0, 2382.0, 2096.0] -> oy=-23.0
+  DERIVED origin=[-25.0, -23.0] vs FIX table [-25.5, -23.0] (dx mod 380.0=0.5, dy=0.0) -> EQUIV
+  R4 central-1000mm: src=5 final=5 diff=0 PASS
+  t0 ref-only(red)=4279 gen-only(blue)=3750 both=30995 union=39024 diff-ratio=0.2057 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-g1-main33-trip.png
+  t1 ref-only(red)=0 gen-only(blue)=42669 both=35274 union=77943 diff-ratio=0.5474 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-g1-main33-trip-t1.png
+## zone roofWE32: ANSI32 nominal s=100.0 -> corrected s=1270, angle 45
+  src peaks[:6]=[16401.2, 16718.8, 16877.5, 17195.0, 17353.8, 17671.2] median adjacent=317.4 same-family=476.2
+  builtin base=0.375 -> nominal same-family=37.5; FACTOR=476.2/37.5=12.699
+  solid-pair pattern -> oy=0 (no dash phase)
+  DERIVED origin=[51.2, 0] vs FIX table [50.7, 0.0] (dx mod 476.2=0.5, dy=0.0) -> EQUIV
+  R4 central-1000mm: src=4 final=4 diff=0 PASS
+  t0 ref-only(red)=0 gen-only(blue)=24 both=19176 union=19200 diff-ratio=0.0013 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-roofWE32-trip.png
+  t1 ref-only(red)=0 gen-only(blue)=38424 both=19176 union=57600 diff-ratio=0.6671 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-roofWE32-trip-t1.png
+## zone roofMID32: ANSI32 nominal s=100.0 -> corrected s=1270, angle 45
+  src peaks[:6]=[60426.2, 60743.8, 60902.5, 61220.0, 61378.8, 61696.2] median adjacent=317.4 same-family=476.2
+  builtin base=0.375 -> nominal same-family=37.5; FACTOR=476.2/37.5=12.699
+  solid-pair pattern -> oy=0 (no dash phase)
+  DERIVED origin=[-215.0, 0] vs FIX table [260.7, 0.0] (dx mod 476.2=0.5, dy=0.0) -> EQUIV
+  R4 central-1000mm: src=4 final=4 diff=0 PASS
+  t0 ref-only(red)=18 gen-only(blue)=24 both=19180 union=19222 diff-ratio=0.0022 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-roofMID32-trip.png
+  t1 ref-only(red)=0 gen-only(blue)=38418 both=19198 union=57616 diff-ratio=0.6668 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-roofMID32-trip-t1.png
+## zone rearW33: ANSI33 nominal s=200.0 -> corrected s=2540, angle 45
+  src peaks[:6]=[5351.2, 5668.8, 5986.2, 6303.8, 6621.2, 6938.8] median adjacent=317.6 same-family=635.2
+  builtin base=0.25 -> nominal same-family=50.0; FACTOR=635.2/50.0=12.704
+  family: src 5351.2=DASH, origin0=DASH; raw ox=-45.0
+  dash tops src=[2506.0, 2030.0, 1554.0] origin0=[2540.0, 2064.0, 1588.0] -> oy=-34.0
+  DERIVED origin=[-45.0, -34.0] vs FIX table [-45.0, -34.0] (dx mod 635.2=0.0, dy=0.0) -> EQUIV
+  R4 central-1000mm: src=3 final=3 diff=0 PASS
+  t0 ref-only(red)=1563 gen-only(blue)=16599 both=14000 union=32162 diff-ratio=0.5647 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-rearW33-trip.png
+  t1 ref-only(red)=1545 gen-only(blue)=47433 both=14018 union=62996 diff-ratio=0.7775 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-rearW33-trip-t1.png
+## zone frontW33: ANSI33 nominal s=200.0 -> corrected s=2540, angle 45
+  src peaks[:6]=[15511.2, 15828.8, 16146.2, 16463.8, 16781.2, 17098.8] median adjacent=317.5 same-family=635.0
+  builtin base=0.25 -> nominal same-family=50.0; FACTOR=635.0/50.0=12.7
+  family: src 15511.2=DASH, origin0=DASH; raw ox=-45.0
+  dash tops src=[2565.0, 2089.0, 1612.0] origin0=[2540.0, 2064.0, 1588.0] -> oy=25.0
+  DERIVED origin=[-45.0, 25.0] vs FIX table [-45.0, 25.0] (dx mod 635.0=0.0, dy=0.0) -> EQUIV
+  R4 central-1000mm: src=3 final=3 diff=0 PASS
+  t0 ref-only(red)=16 gen-only(blue)=12368 both=12368 union=24752 diff-ratio=0.5003 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-frontW33-trip.png
+  t1 ref-only(red)=0 gen-only(blue)=37216 both=12384 union=49600 diff-ratio=0.7503 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-frontW33-trip-t1.png
+## zone porch33: ANSI33 nominal s=120.0 -> corrected s=1524, angle 45
+  src peaks[:6]=[60405.0, 60596.2, 60786.2, 60976.2, 61167.5, 61357.5] median adjacent=190.0 same-family=380.0
+  builtin base=0.25 -> nominal same-family=30.0; FACTOR=380.0/30.0=12.667
+  family: src 60405.0=SOLID, origin0=DASH; raw ox=17.5
+  family mismatch -> ox += adjacent -> 207.5
+  dash tops src=[4311.0, 4026.0, 3740.0] origin0=[4382.0, 4096.0, 3811.0] -> oy=-71.0
+  DERIVED origin=[207.5, -71.0] vs FIX table [-173.7, -70.0] (dx mod 380.0=1.2, dy=1.0) -> EQUIV
+  R4 central-1000mm: src=5 final=5 diff=0 PASS
+  t0 ref-only(red)=21563 gen-only(blue)=9474 both=16500 union=47537 diff-ratio=0.6529 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-porch33-trip.png
+  t1 ref-only(red)=13618 gen-only(blue)=34348 both=24445 union=72411 diff-ratio=0.6624 wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase5-acceptance/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/metro-porch33-trip-t1.png

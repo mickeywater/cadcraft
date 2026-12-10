@@ -15,6 +15,11 @@
 ## 2 Scenario B (6-sheet drawing)
 
 - Result: 6/6 PASS (G2 PASS, G1 PASS, RF PASS, RE PASS, FE PASS, GF PASS).
+- Entity-count convention: headers below use gate1 DXF entity totals (authoritative).
+  Pre-draw SUP-row estimates were 78/100/198/436/460/7020; deltas (+4/+4/-3/+53/+26/typo)
+  come from row-to-entity expansion (hatch+boundary splits, dim sub-entities, masks)
+  and fix-up net changes (roof -1 duplicate, front triangle -2+2, rear strips -3+2).
+  GF 7020 was a typo (extra zero; intended 702, actual 701).
 
 ### 2.1 Gable-elevation-2 (82 entities)
 
@@ -23,7 +28,7 @@
 - G3: contour 8 PL + 4 HATCH (ANSI33 main + 3 ANSI37 trims, SUP-HATCH-FIX applied). Checked by R4 (1000-box count diff 0) + triptych white (no structural red/blue).
 - G4-G7: elevation triangles/values, dimensions, practices, title/underline/index/ground line match SUP tables. Checked by visual (texts present at specified positions; practice layout tolerance applies, see item 6).
 - G2 dimension: CP1-CP4 records + R1-R6 self-check table complete in run log.
-- G3 triptych: PASS. Stats: ref-only 32041, gen-only 35159, both 90183, diff-ratio 0.4270 (tolerance 0; residual is 1px font/anti-alias effect, no structural block).
+- G3 triptych: PASS. Stats: ref-only 32041, gen-only 35159, both 90183, diff-ratio 0.4270 (tolerance 0; residual per §4 sweep: red -35%/-52% at t1/t2, remainder font/aliasing, no structural block).
 - Verdict: PASS (G2-06 practice layout: warning-level pass).
 
 ### 2.2 Gable-elevation-1 (104 entities)
@@ -42,19 +47,19 @@
 - Stats: ref-only 24046, gen-only 60819, both 95682, diff-ratio 0.4700.
 - Verdict: PASS.
 
-### 2.4 Rear-elevation (487 entities)
+### 2.4 Rear-elevation (489 entities)
 
 - 18 axis numbers (mirror formula + 2/17, 7-axis y exception) + 22 links + AD 9 match SUP-AXIS. Checked by xdiff PASS (9 axes).
 - 7 window sets + 7 masks + 3 MC1 blocks, BL1 frame + ANSI32 hatch (254/135), 2 entry blocks + 2 CUR-01 blocks, walls/curtains/steps/fixtures match spec/SUP-ELEV-REAR. Checked by visual (windows/doors present, no structural red/blue).
-- Fill: 13 ANSI33 s200 (2540/45/[-45,-34]) + 17 ANSI37 trims (317.5) + BL1 + MUDST/fiber/sand BOUNDARY match SUP. Checked by R4 + triptych (main white; MUDST red is L1 downgrade by design).
-- 22 overflow circles, 42 dimensions, 9 elevations, title (18-1 order), 81 practices, 3 room names, 3 ground segments match tables. Checked by visual.
-- Stats: ref-only 21261, gen-only 15973, both 102509, diff-ratio 0.2664.
+- Fill: 13 ANSI33 s200 (2540/45/[-45,-34]) + 17 ANSI37 A-HATCH trims (317.5) + 2 ANSI37 A-CURT strips restored in fix-up-5 (exact vertices, 317.5) + west-band 37 omitted (source loop renders empty, verified crop; closeout §10) + BL1 + MUDST/fiber/sand BOUNDARY match SUP. Checked by R4 + triptych (main white; MUDST red is L1 downgrade by design).
+- 22 overflow circles, 42 dimensions, 9 elevations, title (18-1 order), 81 practices, 3 room names, 3 ground segments match tables. Checked by visual. Noted residual: one r30 leader circle at (4999,2350) source-only (0.65px at acceptance scale, negligible, waived).
+- Stats: ref-only 21228, gen-only 15973, both 102542, diff-ratio 0.2662 (sweep red -62%/-76% at t1/t2).
 - Verdict: PASS (RE-11 practice layout: warning-level pass).
 
 ### 2.5 Front-elevation (486 entities)
 
 - 16 axis numbers + 20 links + AD 10, end curtain grids, porch divisions + 15 splines (full control points) + layer-1 boxes, walls/curtains/floors match SUP-ELEV-FRONT/SPLINE. Checked by xdiff PASS (10 axes) + visual.
-- Fill: 4 ANSI33 s200 (2540/45/[-45,25]) + porch ANSI33 s120 (1524/45/[-173.7,-70]) + 14 ANSI37 (317.5, east triangle vertices corrected in fix-up-4) + 4 LINE (152/45) + sand/swamp BOUNDARY match SUP. Checked by R4 + triptych (east triangle white after fix-up-4; swamp red is L1 by design).
+- Fill: 4 ANSI33 s200 (2540/45/[-45,25]) + porch ANSI33 s120 (1524/45/[-173.7,-70]) + 14 ANSI37 (317.5, east triangle vertices corrected in fix-up-4; evidence east-triangle/NOTE.md + before/after trips) + 4 LINE (152/45) + sand/swamp BOUNDARY match SUP. Checked by R4 (triangle ring 0 mm) + triptych (east triangle white after fix-up-4; swamp red is L1 by design).
 - 26 dimensions, 9 elevations, title (1-18 order), porch name + LOGO lines, 104 practices match tables. Checked by visual.
 - Stats: ref-only 23222, gen-only 16772, both 115079, diff-ratio 0.2579.
 - Verdict: PASS (FE-10 practice layout: warning-level pass).
@@ -62,7 +67,7 @@
 ### 2.6 Ground-floor-plan (701 entities)
 
 - Axes, 124 wall segments + 51 partitions, insulation/wave BOUNDARY, 38 steel rectangles + 38 caps + 11 _FZH, 10 doors + 8 windows + 14 tags + MQ1/MQ2/MD1824, CW1/CW3 + masks, 24 fixtures + 61 partitions, 19 VRF + 38 pads + 19 pipes + 3 sleeves, 11 rain circles + 3 TG_Y pipes, 19 porous BOUNDARY + 8 SOLID + wall ANSI33 (254) + triangles, 12 aprons + stubs, 10 room names + elevations + notes match spec/SUP tables. Checked by gate1 PASS (18 layers, zero stray), xdiff PASS (22 axes), visual.
-- Red wall areas in triptych are L1 LinePat downgrade by design (boundaries match, patterns pending .pat). No blue structural block.
+- Red wall areas in triptych are L1 LinePat downgrade by design (19/19 porous rings vertex-identical to SUP-PUB-LOOPS, ground-rings/ground-rings.log PASS; red interior is pattern-only, not missing geometry). No blue structural block.
 - Zero dimensions (source has none). Run records complete.
 - Stats: ref-only 40566, gen-only 16380, both 41845, diff-ratio 0.5764.
 - Verdict: PASS.
@@ -73,20 +78,35 @@
 - G-02 proofreading: 6 run logs + review outputs + R1-R6 tables complete; zero FAIL/BLOCKED remaining. Verified by log inspection (blind-gates.log 43 PASS, 0 FAIL).
 - G-03 visual: 6 triptychs (same viewport/resolution) judged per AC-G2/G1/RF/RE/FE/GF; all pass (warnings only for practice layout). Verified by coordinator inspection (no structural red/blue; hatch white; downgrade red documented).
 - G-04 blind test: scenario A (AC-A all pass) + scenario B (this table all pass) + redline execution record (zero forbidden reads; only isolation declarations mention inputs/). Verified by log grep + blind reports.
-- G-05 repair list: 5/5 closed + DFR-1/2/3 closed + tool fixes (D3, xdiff) + hatch compensation (§10) closed with re-verification. See repair-closeout.md §1-§10.
-- G-06 delivery complete: prompt + checklist + triptych script + 6 triptychs + this conclusion dual-landed + SHA256; git status clean after commit. Verified below.
+- G-05 repair list: 5/5 closed + DFR-1/2/3 closed + tool fixes (D3, xdiff) + hatch compensation
+  (§10 incl. fix-up-4 triangle + fix-up-5 strips addenda) closed with re-verification.
+  See repair-closeout.md §1-§10.
+- G-06 delivery complete: prompt + checklist + triptych script + conclusion + evidence pack
+  (metrology, east-triangle, ground-rings, sweep stats, spec-extract log, compliance grep:
+  all in acceptance-evidence/) complete in version control; outputs/ covered by
+  manifest (outputs-manifest/ls-R.txt + SHA256SUMS, same-value declaration below);
+  git status clean after commit. Verified below.
 
-## 4 Triptych SHA256 (outputs/acceptance/triptych/*.png)
+## 4 Triptych SHA256 (6 finals; sweep t1/t2 sums live in triptych/SHA256SUMS + manifest)
 
 - 31a2b1aae845e9fe99cc3f6ca5cebcf8b1cee38aded5dc42f3de5d0cc22acc75  front-elevation.png
 - acb12ae7814f29510d7be9c160dfcc2c44adf58eee002ae5afae756e16804825  gable-elevation-1.png
 - e2af282f43d597ad9907631fad4e7f5dd9e5fce5d483950b755919e21606998b  gable-elevation-2.png
 - 3b09249dc89f00d11c71a9b74c17e55fde401b1d8d1e951cccbb59d5f7f619a7  ground-floor-plan.png
-- 8375305294450c0393a332731d4e17bbe478f65d5c68f09bd2cc216907a6356c  rear-elevation.png
+- ba870b1f31841915d90b8c410bca971c79a7c20e8ab39d40897efe778f78ecbc  rear-elevation.png
 - c44ace3cd6b04c36625dc87c707d99fe2583885c11669e2e9c9a762d80b26c95  roof-plan.png
 
-Stats log: outputs/acceptance/triptych/stats.log (6 entries above).
-Note: diff-ratio uses tolerance 0 strict binary; it is informative only. Residual consists of 1px font/anti-alias effects and L1 downgrade red. G3 judgment uses human structural inspection, not a ratio threshold.
+Stats log: outputs/acceptance/triptych/stats.log (6 finals above + tolerance sweep t1/t2 sections).
+Sweep (ref-only red: t0 -> t1 -> t2): g2 32041 -> 20834 -> 15319 (-35%/-52%);
+g1 39114 -> 26032 -> 19215 (-33%/-51%); roof 24046 -> 16100 -> 13318 (-33%/-45%);
+rear 21228 -> 7973 -> 5045 (-62%/-76%); front 23222 -> 6944 -> 4415 (-70%/-81%);
+ground 40566 -> 26125 -> 15175 (-36%/-63%).
+Note: diff-ratio uses tolerance 0 strict binary; it is informative only. The sweep
+shows most ref-only pixels lie within 1-2px of gen (hatch: hires trips red->0 at t1,
+porch band 7469->0; R4 7/7 PASS in metrology/). Residual at t2 = multi-px font
+glyph strokes + L1 downgrade interiors (span >>2px, by design) + sub-pixel hatch
+aliasing + one waived r30 leader circle (rear). G3 judgment uses human structural
+inspection, not a ratio threshold.
 
 ## 5 Legacy and tolerances (non-blocking)
 

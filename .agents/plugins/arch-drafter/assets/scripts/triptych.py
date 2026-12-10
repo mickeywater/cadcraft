@@ -47,21 +47,31 @@ def fg_mask(im):
 
 
 def main(argv):
-    args = [a for a in argv[1:] if not a.startswith("--")]
+    args = []
     tol = 0
-    for i, a in enumerate(argv[1:]):
+    i = 1
+    n = len(argv)
+    while i < n:
+        a = argv[i]
         if a == "--tolerance":
-            try:
-                tol = int(argv[1:][i + 1])
-            except (IndexError, ValueError):
+            if i + 1 >= n:
                 print("error: --tolerance 需要整数", file=sys.stderr)
                 return 2
+            try:
+                tol = int(argv[i + 1])
+            except ValueError:
+                print("error: --tolerance 需要整数", file=sys.stderr)
+                return 2
+            i += 2  # swallow the option value so it never joins positionals
         elif a in ("-h", "--help"):
             print(HELP)
             return 0
-        elif a.startswith("--") and not a[2:].isdigit():
+        elif a.startswith("--"):
             print(f"error: 未知选项 {a}\n{HELP}", file=sys.stderr)
             return 2
+        else:
+            args.append(a)
+            i += 1
     if len(args) != 3:
         print(HELP, file=sys.stderr)
         return 2

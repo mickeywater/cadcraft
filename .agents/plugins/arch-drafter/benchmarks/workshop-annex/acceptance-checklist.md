@@ -3,6 +3,7 @@
 > 配套：`acceptance-prompt.md`（§B.1 spec＋§B.4 SUP 表为唯一数据源）。判定符号：✅ 通过 / ❌ 拦截返工 / ⚠️ 留痕通过（WARN 级）。
 > 顺序：gable-elevation-2 → gable-elevation-1 → roof-plan → rear-elevation → front-elevation → ground-floor-plan。
 > 每图四维：G1 程序化（gate1＋info＋xdiff）/ G2 边画边校（记录＋R1–R6）/ G3 三联视觉 / G4 盲测红线（执行记录）。
+> 实体数口径：各图标题实体数＝gate1 报告的 DXF 实体总数（权威口径，含 hatch/边界/遮罩/标注子实体；初版按 SUP 行估算者已按实数修正，其中 GF 7020 系多零笔误，应为 701）。
 
 ## AC-A 场景 A 实质一致清单（生成 spec vs 验收 prompt §B.1 spec）
 
@@ -22,7 +23,7 @@
 
 任一 ❌ → 场景 A 不通过，返工 Grill（最多补问 2 轮/字段）后重验。
 
-## AC-G2 gable-elevation-2（78 实体）
+## AC-G2 gable-elevation-2（82 实体）
 
 | # | 项 | 期望（来源） | 判定 |
 |---|---|---|---|
@@ -36,7 +37,7 @@
 | G2-08 | G2：CP1–CP4 记录＋R1–R6 自检表 | run 日志 | ✅/❌ |
 | G2-09 | G3：三联（轮廓/轴号/填充/文字/配色） | 三联图 | ✅/❌ |
 
-## AC-G1 gable-elevation-1（100 实体）
+## AC-G1 gable-elevation-1（104 实体）
 
 | # | 项 | 期望（来源） | 判定 |
 |---|---|---|---|
@@ -49,7 +50,7 @@
 | G1-07 | 图题 5（C~A 序）＋下划线＋索引圈 2＋地坪 | SUP-ANNO/SITE | ✅/❌ |
 | G1-08 | G2 记录＋R1–R6 | run 日志 | ✅/❌ |
 | G1-09 | G3 三联 | 三联图 | ✅/❌ |
-## AC-RF roof-plan（198 实体）
+## AC-RF roof-plan（195 实体）
 
 | # | 项 | 期望（来源） | 判定 |
 |---|---|---|---|
@@ -65,7 +66,7 @@
 | RF-10 | G2 记录＋R1–R6 | run 日志 | ✅/❌ |
 | RF-11 | G3 三联（沟/斗/圈弧/条带/坡度/填充边界） | 三联图 | ✅/❌ |
 
-## AC-RE rear-elevation（436 实体）
+## AC-RE rear-elevation（489 实体）
 
 | # | 项 | 期望（来源） | 判定 |
 |---|---|---|---|
@@ -84,7 +85,7 @@
 | RE-13 | 地坪宽 100 三段 | SUP-SITE-ELEV | ✅/❌ |
 | RE-14 | G2 记录＋R1–R6 | run 日志 | ✅/❌ |
 | RE-15 | G3 三联（窗/百叶/墙/填充/溢流/注记） | 三联图 | ✅/❌ |
-## AC-FE front-elevation（460 实体）
+## AC-FE front-elevation（486 实体）
 
 | # | 项 | 期望（来源） | 判定 |
 |---|---|---|---|
@@ -101,7 +102,7 @@
 | FE-11 | G2 记录＋R1–R6 | run 日志 | ✅/❌ |
 | FE-12 | G3 三联（幕墙/门廊/样条/填充/注记） | 三联图 | ✅/❌ |
 
-## AC-GF ground-floor-plan（7020 实体）
+## AC-GF ground-floor-plan（701 实体）
 
 | # | 项 | 期望（来源） | 判定 |
 |---|---|---|---|
@@ -132,7 +133,7 @@
 | G-03 | 门禁三视觉 | 三联脚本×6（同视口/分辨率）＋逐项核对 | AC-G2/G1/RF/RE/FE/GF 全 ✅（⚠️ 仅做法布局） | ✅/❌ |
 | G-04 | 门禁四盲测 | 场景 A（AC-A 全 ✅）＋场景 B（本表全 ✅）＋红线执行记录 | 双过；禁读零违反 | ✅/❌ |
 | G-05 | 回修清单 | repair-closeout §1 五项＋DFR | 销账记录齐，复验过 | ✅/❌ |
-| G-06 | 交付完整 | prompt＋checklist＋三联脚本＋三联图＋验收结论（双落盘＋SHA256） | 文件齐，git status 干净 | ✅/❌ |
+| G-06 | 交付完整 | prompt＋checklist＋三联脚本＋结论＋证据包（版本内齐）＋outputs 清单（ls-R＋SHA256SUMS 同值声明） | 版本内文件齐，`git status` 干净，outputs 清单可复核 | ✅/❌ |
 
 ## AC-L 遗留与容差（非拦截，见 repair-closeout §6）
 

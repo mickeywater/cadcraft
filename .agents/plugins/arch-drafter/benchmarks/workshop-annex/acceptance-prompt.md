@@ -712,17 +712,24 @@ equipment_annotations:
 ## B.2 出图指令（arch-draw 标准作业＋验收补充）
 
 1. 读约束：`prompt-schema.*`、`mapping-schema.*`、`arch-review/SKILL.md`、`rules/AGENTS.md`、本文件 §B.1＋§B.4。
-2. 按 arch-draw SKILL 五步执行：①三脚本（validate/anchor/review_spec）全 PASS（WARN/SKIP 入记录），
-   `anchor.json` 落盘；② MCP `open template.dxf` 按 S1–S7 分层绘制（坐标源＝anchor 表＋§B.4 SUP 表，
-   不得心算坐标）；③高密度图元 `script` 批量（生成数＝表项数，差一即停）；④ CP1–CP4 联动 arch-review
-   （inspect＋render＋`review_drawing.py --spec <spec> --sheet <英文图名>`，FAIL 即停修图）；⑤ `gate1.py` 自查＋`save outputs/<英文>.dxf`。
-3. 六图按 §0.4 顺序逐图出，每图独立 `open template.dxf` 新起（余图同此）。
-4. SUP 表执行：逐行打勾（生成数＝行数）；SUP 与 anchor/spec 冲突 → 停并挂审（记入记录，按 §0.7 保守继续）。
-5. 特殊口径：①后立面轴号按镜像公式，内容 x verbatim；②各图 Y 偏移按 SUP-OFFSET；
+2. 提 spec（先于一切脚本）：`sed -n '147,707p' acceptance-prompt.md > outputs/blind-tmp/spec-from-prompt.yaml`
+   （§B.1 fence 行 146/708 之内 561 行）；校验 `sha256sum` 须为
+   `094885c4a978a6fb5991cbbfa71e5ed5353be8cba9bf1f7ae0aaaca59e91e277`（不符即停）；
+   嗣后三脚本与 `--spec` 一律读此文件（禁读 benchmarks 内 yaml；协调方 byte-diff 日志见
+   `acceptance-evidence/spec-extract-diff.log`）。
+3. 按 arch-draw SKILL 五步执行：①三脚本（validate/anchor/review_spec）全 PASS（WARN/SKIP 入记录），
+   `anchor.json` 落盘（以上读步骤 2 文件）；② MCP `open template.dxf` 按 S1–S7 分层绘制（坐标源＝anchor 表＋§B.4 SUP 表，
+   不得心算坐标；S4 填充按各 SUP 表 nominal 图案/比例/角度初画）；③高密度图元 `script` 批量（生成数＝表项数，差一即停）；④ CP1–CP4 联动 arch-review
+   （inspect＋render＋`review_drawing.py --spec <步骤2文件> --sheet <英文图名>`，FAIL 即停修图）；⑤ `gate1.py` 自查＋`save outputs/<英文>.dxf`；
+   ⑥ 填充补偿（SUP-HATCH-FIX）：save 后按表定位→`hatchedit`→复跑 gate1＋info＋xdiff（仍 PASS）→按 render-windows 重渲染。
+   全图顺序：初画→save→定位→hatchedit→复验→重渲染（FIX 在 save 后、与 S4 初画分离）。
+4. 六图按 §0.4 顺序逐图出，每图独立 `open template.dxf` 新起（余图同此）。
+5. SUP 表执行：逐行打勾（生成数＝行数）；SUP 与 anchor/spec 冲突 → 停并挂审（记入记录，按 §0.7 保守继续）。
+6. 特殊口径：①后立面轴号按镜像公式，内容 x verbatim；②各图 Y 偏移按 SUP-OFFSET；
    ③ 5%%% 字 rotation 90°、0.5%%% rotation 0°；④ BL1 线框按 SUP-ELEV-REAR，hatch 按 spec paint_spec 打在框内；
    ⑤ MC1 块按 spec，7 窗线套按 SUP-ELEV-REAR（含 MC1 三处）；⑥ spec partitions/exterior 为语义中线，
    真分段按 SUP-WALLS；⑦ FACADE/无 mark 不编号；⑧ R5 图面复核时 S-COLS 矩形/隔墙分段以 SUP 表为准（非 spec 行）。
-6. 边画边校记录、WARN 聚合、`run-<图>.log` 落盘要求见 arch-draw/review SKILL。
+7. 边画边校记录、WARN 聚合、`run-<图>.log` 落盘要求见 arch-draw/review SKILL。
 
 ## B.3 场景 B 通过标准
 
@@ -733,7 +740,7 @@ equipment_annotations:
 
 ## B.4 实例补充表 SUP（与 anchor 表同等效力；逐行打勾；单位 mm，字高详见各表）
 
-> 来源：源实测（方法见 `acceptance-evidence/repair-closeout.md` §7）。图层均为标准英文层。
+> 来源：源实测（方法见 `acceptance-evidence/repair-closeout.md` §9 可复跑机查；命令→SUP 对照：屋面 Line/Polyline/Circle→SUP-ROOF/ROOF-RAIN/ROOF-STRIP/SUP-AXIS，地面 Insert→SUP-WALLS/COLS/COLS-CAP/TAG/FIXT-LINES/CW/VRF/SLEEVE/SITE-G/G-MISC，地面 Text→SUP-ROOM/TAG/ANNO-GROUND，后立面 Text/Circle→SUP-ELEV-REAR/ANNO-REAR/DIMS，前立面 Spline→SUP-SPLINE/ELEV-FRONT，三脚本→§B.1 spec）。图层均为标准英文层。
 > SUP-AXIS / SUP-OFFSET / SUP-ROOM 先行（全图共用），余下按图分组。
 
 ### SUP-OFFSET 各图 Y 偏移（高程→图面 Y：图面Y ＝ 高程mm ＋ 偏移）
@@ -2140,6 +2147,9 @@ equipment_annotations:
 | 图形 | — | A-WIND | `A-WINDOW PL1 bbox=(86635.2,1035.0,88065.2,2465.0) n=4 [(88065.2, 1035.0), (86635.2, 1035.0), (86635.2, 2465.0), (88065.2, 2465.0)]` |
 | 图形 | — | A-WIND | `A-WINDOW PL0 bbox=(86750.2,1150.0,87950.2,2350.0) n=3 [(86750.2, 1150.0), (87350.2, 2350.0), (87950.2, 1150.0)]` |
 | `86750.2,3199.9,87950.2,3499.9` | ANSI32 s20.0 | A-HATCH | REAL | `A-百叶`
+| `(400.0,-0.0,1235.1,91.2)` 闭合环 `[(1235.1,-0.0),(400.0,-0.0),(400.0,91.2),(1235.1,91.2)]` | ANSI37 s25.0 nominal（引擎有效值见 SUP-HATCH-FIX） | A-CURT | REAL | `建-幕墙` |
+| `(3765.1,-0.0,4600.2,53.7)` 闭合环 `[(3765.1,-0.0),(4600.2,-0.0),(4600.2,53.7),(3765.1,53.7)]` | ANSI37 s25.0 nominal（引擎有效值见 SUP-HATCH-FIX） | A-CURT | REAL | `建-幕墙` |
+| 西带包络 `(-300,5000,31285,5935)` | ANSI37 s25.0 | — | 不画（源 loop 引擎渲染为空，已验证 crop，见 closeout §10） | `建-幕墙` |
 | 图形 | — | A-WIND | `AA-WINDOW PL1 bbox=(93150.1,1150.0,94350.1,2350.0) n=4 [(94350.1, 1150.0), (93150.1, 1150.0), (93150.1, 2350.0), (94350.1, 2350.0)]` |
 | 图形 | — | A-WIND | `AA-WINDOW PL1 bbox=(93100.1,1100.0,94400.1,2400.0) n=4 [(94400.1, 1100.0), (93100.1, 1100.0), (93100.1, 2400.0), (94400.1, 2400.0)]` |
 | 图形 | — | A-WIND | `AA-WINDOW PL1 bbox=(78150.1,1150.0,79350.1,2350.0) n=4 [(79350.1, 1150.0), (78150.1, 1150.0), (78150.1, 2350.0), (79350.1, 2350.0)]` |
@@ -2492,31 +2502,35 @@ SP15（49 点）：`[(58624.5, 2584.7), (58598.3, 2611.6), (58566.2, 2633.2), (5
 | Y5 | 西南角 tick：(-300,-254)→(-300,-300) | A-CURT（源 JC 幕墙层） |
 | Y6 | VRF 区短线：(82800.4,9510.5)→(83620.4,9510.5) | A-FRAM（源 CDCC 层） |
 
-### SUP-HATCH-FIX 填充引擎补偿修正（S4/S5；hatchedit 批量，按表执行后重验门禁一＋重渲染）
+### SUP-HATCH-FIX 填充引擎补偿修正（S4/S5；save 后定位→hatchedit→复验→重渲染，见 B.2 顺序）
 
-> 背景：源 HATCH 头字段（图案/比例/角度）见各 SUP 表 nominal 值；引擎内置图案基线单位与源嵌入定义差 12.7 倍（ANSI 系）/7.6 倍（LINE），且 prompt 初版漏注角度，致盲测填充方向/密度失配（三联差异主因）。
-> 修正值由源重渲染像素计量＋头字段（code 2/41/52/8，未动 code 78 私有图案数据）推导：比例＝nominal×系数，角度＝源头值，origin＝各区首线/首段对齐量（容差 ±20mm，整图三联亚像素）。
-> 执行：对 outputs/6 图按柄逐项 `hatchedit`（不删不重画，仅改参数；删 4 冗余柄见表末），复跑 gate1＋info＋xdiff（应仍 PASS）＋重渲染 6 图。
+> 背景：源 HATCH 头字段（图案/比例/角度）见各 SUP 表 nominal 值；引擎内置图案基线单位与源嵌入定义差 12.7 倍（ANSI 系）/7.6 倍（LINE），且初版 SUP 漏注角度，致填充方向/密度失配（三联差异主因）。
+> 修正值由源重渲染像素计量＋头字段（code 2/41/52/8，未动 code 78 私有图案数据）推导：比例＝nominal×系数，角度＝源头值，origin＝各区首线/首段对齐量（容差 ±20mm，整图三联亚像素）。推导证据：`acceptance-evidence/metrology/`（METROLOGY.md＋metrology.log＋PNG）。
+> 定位（重画句柄必变，禁止按柄写死）：每图 `entities {"type":"Hatch"}` 列全量，按（图案，nominal 比例，图层，首环包络≈下表包络 ±1mm）过滤得柄，再 `hatchedit`。查询形：
+> `cadcraft-cli run outputs/<英文>.dxf --cmd 'entities {"type":"Hatch","limit":200}'` → 取 geometry.pattern/scale/layer/loops[0].vertices 算包络 → 对表执行。
 
-| 图 | 柄（pattern s nominal） | hatchedit 参数（scale/angle/origin） | 说明 |
+| 图 | 定位（图案 s nominal＋图层＋包络/行引用） | hatchedit 参数（scale/angle/origin） | 说明 |
 |---|---|---|---|
-| gable-elevation-2 | `3CE1`（ANSI33 s120） | scale 1524，angle 45，origin [-43, 20] | 主区；37×3 仅改 scale 317.5（angle 0 不变，origin 缺省） |
-| gable-elevation-2 | `3CE7/3CE5/3CE3`（ANSI37 s25） | scale 317.5 | 65mm 压条，origin 缺省（亚像素） |
-| gable-elevation-1 | `3CE0`（ANSI33 s120） | scale 1524，angle 45，origin [-25.5, -23] | 主区 |
-| gable-elevation-1 | `3CE6/3CE4/3CE2`（ANSI37 s25） | scale 317.5 | 压条 |
-| roof-plan | `3D31/3D33`（ANSI32 s100） | scale 1270，angle 45，origin [50.7, 0] | 西/东大区（同网格） |
-| roof-plan | `3D2D/3D2F/3D35`（ANSI32 s100） | scale 1270，angle 45，origin [260.7, 0] | 中南/中北/小块（同网格）；`3D5B` 与 `3D35` 重复，删 `3D5B` |
-| rear-elevation | 13×ANSI33 s200（`3DD4/3DD2/3DC6/3DC4/3DC2/3DA8/3DA6/3DA4/3DA2/3DA0/3D9E/3D9C/3D9A`） | scale 2540，angle 45，origin [-45, -34] | 西/中/东＋小块全局网格 |
-| rear-elevation | 20×ANSI37 s25（A-HATCH 17＋`3D4A/3D48/3D46` 另处置） | scale 317.5 | A-HATCH 压条 origin 缺省；`3D4A/3D48/3D46`（A-CURT 系误画，SUP 无此项）删除 |
-| rear-elevation | `3D76`（ANSI32 s20，BL1） | scale 254，angle 135 | 百叶框内，origin 缺省 |
-| front-elevation | 4×ANSI33 s200（`3D7B/3DA3/3D9D/3D79`） | scale 2540，angle 45，origin [-45, 25] | 西/东/窄条全局网格 |
-| front-elevation | `3D85`（ANSI33 s120，门廊） | scale 1524，angle 45，origin [-173.7, -70] | 门廊独立网格 |
-| front-elevation | 14×ANSI37 s25（含东三角 `842A`，顶点见 SUP-ELEV-FRONT 三角行） | scale 317.5 | 压条＋东三角，origin 缺省 |
-| front-elevation | 4×LINE s20（`3DA1/3D9F/3D89/3D87`） | scale 152，angle 45 | 65mm 条带，origin 缺省 |
-| ground-floor-plan | `3F4D`（ANSI33 s20） | scale 254（angle 0 不变） | 200 宽墙带，origin 缺省 |
+| gable-elevation-2 | ANSI33 s120，A-HATCH，`(-235,-25760.4,9300,-19825.4)`（SUP-GABLE2 主区） | scale 1524，angle 45，origin [-43, 20] | 主区 |
+| gable-elevation-2 | ANSI37 s25，A-HATCH，SUP-GABLE2 3 压条包络 | scale 317.5（angle 0 不变，origin 缺省） | 65mm 压条（亚像素） |
+| gable-elevation-1 | ANSI33 s120，A-HATCH，`(-300,200,9235,6135)`（SUP-GABLE1 主区） | scale 1524，angle 45，origin [-25.5, -23] | 主区 |
+| gable-elevation-1 | ANSI37 s25，A-HATCH，SUP-GABLE1 3 压条包络 | scale 317.5 | 压条 |
+| roof-plan | ANSI32 s100，A-ROOF，`(0,0,51250,8500)`＋`(75100,0,105000,8500)` | scale 1270，angle 45，origin [50.7, 0] | 西/东大区（同网格） |
+| roof-plan | ANSI32 s100，A-ROOF，`(51650,900,74700,4250)`＋`(51750,4750,74700,9000)`＋`(73650,0,74700,900)` | scale 1270，angle 45，origin [260.7, 0] | 中南/中北/小块（同网格） |
+| roof-plan | 规则：同包络重复 hatch 删至留一 | — | 本次示例：小块一对柄删其一 |
+| rear-elevation | ANSI33 s200，A-HATCH，SUP-ELEV-REAR 全部 ANSI33 s200 REAL 行（13 区，包络见该表） | scale 2540，angle 45，origin [-45, -34] | 西/中/东＋小块全局网格 |
+| rear-elevation | ANSI37 s25，A-HATCH，SUP-ELEV-REAR 全部 ANSI37 s25 REAL 行（17 区） | scale 317.5（origin 缺省） | 压条 |
+| rear-elevation | ANSI32 s20，A-HATCH，`(86750.2,3199.9,87950.2,3499.9)`（BL1 框） | scale 254，angle 135（origin 缺省） | 百叶框内 |
+| rear-elevation | ANSI37 s25，A-CURT，`(400,0,1235,91.2)`＋`(3765,0,4600,53.7)`（SUP-ELEV-REAR A-CURT 37 行） | scale 317.5（origin 缺省） | 2 小条带；另西带包络 `(-300,5000,31285,5935)` 不画 37（源 loop 引擎渲染为空，已验证 crop，见 closeout §10） |
+| front-elevation | ANSI33 s200，A-HATCH，`(7265,0,51485.5,5935)`＋`(73715,0,82435.3,5935)`＋`(90000.3,0,105235.5,5935)`＋`(-299.8,0,-226.6,5935)` | scale 2540，angle 45，origin [-45, 25] | 西/东/窄条全局网格 |
+| front-elevation | ANSI33 s120，A-HATCH，`(51550.4,65,63085.3,4700)`（门廊） | scale 1524，angle 45，origin [-173.7, -70] | 门廊独立网格 |
+| front-elevation | ANSI37 s25，A-HATCH，SUP-ELEV-FRONT 全部 ANSI37 s25 REAL 行（13 压条＋东三角顶点行） | scale 317.5（origin 缺省） | 东三角顶点 `(90000.1,5935.0)→(90000.1,0.0)→(105300.3,0.0)`，非矩形 |
+| front-elevation | LINE s20，A-HATCH，SUP-ELEV-FRONT 4 条 LINE s20 行包络 | scale 152，angle 45（origin 缺省） | 65mm 条带 |
+| ground-floor-plan | ANSI33 s20，A-WALL，`(59900,4300,60100,9000)` | scale 254（angle 0 不变，origin 缺省） | 200 宽墙带 |
 
-删柄（4）：roof `3D5B`（与 `3D35` 同框重复）；rear `3D4A/3D48/3D46`（A-CURT 误画）。
-复验：gate1×6＋info×6＋xdiff（期望全 PASS，XDIFF: PASS）；6 图按 render-windows 重渲染；R4（1000 框线数差 ≤2）抽主区复核。
+复验：gate1×6＋info×6＋xdiff（期望全 PASS，XDIFF: PASS）；6 图按 render-windows 重渲染；R4（1000 框线数差 ≤2）抽主区复核（方法见 metrology.py R4 节）。
+
+> 本次运行句柄示例（一次性，跨运行失效，仅供交叉核对，不作执行依据）：g2 主区 3CE1；g1 主区 3CE0；roof 西/东 3D31/3D33、中 3D2D/3D2F/3D35（删重复 3D5B）；rear 33×13（3DD4/3DD2/3DC6/3DC4/3DC2/3DA8/3DA6/3DA4/3DA2/3DA0/3D9E/3D9C/3D9A）、37×17（A-HATCH）、BL1 3D76、A-CURT 条带 PL 7424/7425＋hatch 8579/7426（删西带 3D4A）；front 200×4（3D7B/3DA3/3D9D/3D79）、门廊 3D85、37×14（含三角 PL 8429＋hatch 842A）、LINE×4；ground 3F4D。
 
 ---
 （全文完。配套清单见 acceptance-checklist.md。）

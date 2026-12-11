@@ -1,7 +1,7 @@
-# P6 5 规范来源穷尽记录（2026-12-11）
+# P6 5 规范来源穷尽记录（2026-12-11，B 渠道到货已关账）
 
 - 缺口：5 槽位——GB/T 50001（房屋建筑制图统一标准）、GB/T 50104（建筑制图标准）、GB 51245（工业建筑节能设计统一标准）、GB 50345（屋面工程技术规范）、GB 50033（建筑采光设计标准）。
-- 结论速览：合法免费来源穷尽，无一可用（§1）；裁决待总管（§2，候选 A 转用户投放，沿 GB 50016 先例）；索引关键词与 C1 豁免已先行落地（§3）。
+- 结论速览：合法免费来源穷尽，无一可用（§1）；挂卡经总管转哥，B 渠道到货已关账（§4，即 §2 候选项 A 转用户投放落地）；索引关键词与 C1 豁免已先行落地（§3）。
 
 ## 1 穷尽记录（找过哪、为什么不行）
 
@@ -13,13 +13,21 @@
 | 4 | 本机/仓库既有 | `find` 仓库 + `~`：仅 `library/GB50016/GB50016-2014.md`（用户已投放），无其余 5 份 | 零文件 |
 | 5 | 用户投放（购买正版 PDF 转 MD/TXT） | 需经总管转哥索取（沿 GB 50016 先例：用户购买/提供后投放归一目录并点亮索引） | 待索取（候选项 A） |
 
-## 2 挂卡（阻塞 + 已尝试渠道 + 候选项）
+## 2 挂卡（阻塞 + 已尝试渠道 + 候选项，已关闭见 §4）
 
 - 挂卡：5 规范合法免费来源穷尽无果，已尝试渠道见 §1（openstd 目录+条款、Web license、本地 find）；未经授权未下载/未入库一字节（红线：禁编造条文）。
 - 候选项：A 转用户投放（推荐，沿 GB 50016：用户提供正版文件→投放 `library/<归一>/`→改 `index.yaml present`→跑 `review_spec` 验 NEEDS-REVIEW）/ B 留后票（不如 A 干净，不取）。
-- 裁决：待总管（needs-decision）。裁决前 `index.yaml` 5 槽保持 `missing`，Tier C 对应项保持 `SKIP-待规范`（优雅降级，不拦截）。
+- 裁决：总管转哥，B 渠道到货落地（即候选项 A），关账见 §4；挂卡关闭。
 
 ## 3 已先行落地（不依赖投放）
 
 - `index.yaml` v1.1.0：GB 50016 增 `表3.1.1`/`表3.3.1`/`助燃气体` 高频定位词（检索命中见 `logs/keyword-search.log`，3+3+15 行）。
 - `review_spec.py` C1：`openings.r6_waiver` 非空时转 `SKIP-豁免`（见 `logs/review-waiver.log`），提示关联楼层复核；有门窗时仍 `NEEDS-REVIEW`（见 `logs/review-normal.log`，34 行）。
+
+## 4 B 渠道到货关账（2026-12-11，即 §2 候选项 A 落地）
+
+- 到货：总管转哥 5 份 MD 在主仓 `library/`（untracked，主仓不动，合入后哥自行清理）：`GBT 50001-2017`（230838B）、`GBT 50104-2010`（33488B）、`GB 51245-2017`（214945B）、`GB 50345-2012`（285367B）、`GB 50033-2013`（122354B），各附 `Zone.Identifier`（未进分支）。
+- 投放（沿 GB 50016 先例，归一目录 + 年号文件名）：`GBT50001/GBT50001-2017.md`、`GBT50104/GBT50104-2010.md`、`GB51245/GB51245-2017.md`、`GB50345/GB50345-2012.md`、`GB50033/GB50033-2013.md`；无 `X-TEST-FIXTURE` 标记（机查 0）。
+- 索引：`index.yaml` v1.1.0 → v1.2.0，5 槽 `missing` → `present` + `file` 点亮（diff 见本分支 commit）；关键词 34 命中 31（见 `logs/keyword-hits-after.log`），3 零命中为同义词差异（疏散宽度→净宽度、轴号→轴线、水落口），槽位仍 NEEDS-REVIEW。
+- 验证：`review_spec` 正常 spec C4 16 行/C5 13 行 NEEDS-REVIEW（原双 SKIP），豁免 spec C1 SKIP-豁免 + C4/C5 NEEDS-REVIEW（见 `logs/review-normal-after.log`/`review-waiver-after.log`）；`review_drawing` C3 双 NEEDS-REVIEW 21/19 行（见 `logs/review-drawing-C3-after.log`）；C6 仍 SKIP-待扩展（缺窗高字段，schema 待扩展，非投放问题）。
+- 合规：主仓原文件未动一字节（只读取用）；分支内仅 5 正文 MD（无 Zone.Identifier）；条文内容以投放文件为准，索引不收录阈值原文。

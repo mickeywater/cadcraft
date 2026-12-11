@@ -1,10 +1,18 @@
-# P6 规范库验证记录（2026-12-11）
+# P6 规范库验证记录（2026-12-11，投放关账）
 
 - 目标：5 规范投放 + index 高频表关键词 + C1 豁免转 SKIP。
-- 交付：`library/index.yaml` v1.1.0（GB 50016 增 3 定位词）+ `review_spec.py`（C1 豁免 SKIP）+ `arch-review SKILL`（表二 C1）+ 本证据目录；5 规范投放挂卡（见 `source-survey.md`）。
-- 关键词（`logs/keyword-search.log`）：`表3.1.1` 3 行（L311/L313/L318）、`表3.3.1` 3 行（L411/L413/L418）、`助燃气体` 15 行（L29/L179/L321…），检索命中 100%。
-- 联动（`logs/review-normal.log`）：有门窗 spec，C1/C2 `NEEDS-REVIEW 命中34行`（7 旧词 + 3 新词，`max_hits_per_keyword=3`），人工比对口径不变。
-- 豁免（`specs/p6-waiver.yaml` 0 门窗 + `r6_waiver`，`logs/review-waiver.log`）：validate WARN 放行 R6 + `C1 SKIP-豁免（…请关联楼层复核疏散）`，C2 仍 NEEDS-REVIEW；无冗长疏散门证据，符合 P6。
-- 投放：5 规范合法免费来源穷尽无果（openstd 工程建设未纳入 + 禁再分发条款 + Web license 不明 + 本地零文件），挂卡待总管裁决转用户投放（沿 GB 50016 先例），详见 `source-survey.md`；裁决前 5 槽保持 `missing`，Tier C 保持 `SKIP-待规范`（不编造）。
-- 复跑：`review_spec.py specs/p6-waiver.yaml`（C1 SKIP-豁免）与 `../p2-schema-evidence/specs/v050-demo.yaml`（C1 NEEDS-REVIEW 34 行）；关键词 `grep` 见上。
-- 结论：P6 部分通过（索引+豁免全过，投放挂卡待裁决，不编造）。
+- 交付：`library/` 6/6 全投放（5 新归一目录 + `index.yaml` v1.2.0 5 槽 present）+ `review_spec.py`（C1 豁免 SKIP）+ `arch-review SKILL`（表二 C1）+ 本证据目录。
+- 投放清单（哥 B 渠道 2026-12-11 到货，主仓 untracked 取用，`Zone.Identifier` 未进分支，主仓原文件未动）：
+  - `GBT50001/GBT50001-2017.md`（226KB，5119 行，房屋建筑制图统一标准 2017）
+  - `GBT50104/GBT50104-2010.md`（33KB，1065 行，建筑制图标准 2010）
+  - `GB51245/GB51245-2017.md`（210KB，3647 行，工业建筑节能设计统一标准 2017）
+  - `GB50345/GB50345-2012.md`（279KB，6120 行，屋面工程技术规范 2012）
+  - `GB50033/GB50033-2013.md`（120KB，2821 行，建筑采光设计标准 2013）
+  - 既有 `GB50016/GB50016-2014.md`（2018 修订版正文）不动。
+- 关键词（`logs/keyword-hits-after.log`）：34 词命中 31（GB 50016 9/10 + 50001 6/6 + 50104 5/6 + 51245 4/4 + 50345 4/5 + 50033 3/3）；零命中 3 词为文件同义词差异（疏散宽度→净宽度 37 行、轴号→轴线 8 行、雨水斗→水落口 43 行），槽位仍 NEEDS-REVIEW（他词命中），人工比对注意同义词。
+- 联动（`logs/review-normal-after.log`）：有门窗 spec，C1/C2 NEEDS-REVIEW 34 行，C4 NEEDS-REVIEW 16 行（原 SKIP），C5 NEEDS-REVIEW 13 行（原 SKIP），C6 SKIP-待扩展（缺窗高字段，schema 待扩展，非投放问题）；`RESULT: PASS`。
+- 豁免（`specs/p6-waiver.yaml`，`logs/review-waiver-after.log`）：C1 SKIP-豁免（0 门窗）+ C2/C4/C5 NEEDS-REVIEW + C6 SKIP-待扩展；C1 复核通过（有门窗 NEEDS-REVIEW，无门窗 SKIP-豁免，双向正确）。
+- 制图（`logs/review-drawing-C3-after.log`）：C3 GB/T 50001 NEEDS-REVIEW 21 行 + GB/T 50104 NEEDS-REVIEW 19 行（原双 SKIP），`RESULT: PASS`。
+- 挂卡历史：免费来源穷尽挂卡见 `source-survey.md` §1–§2（已关闭），B 渠道到货关账见 §4。
+- 复跑：`review_spec.py` 跑正常 spec（C4/C5 NEEDS-REVIEW）与 `specs/p6-waiver.yaml`（C1 SKIP-豁免）；`review_drawing.py` 跑任意 DXF（C3 双 NEEDS-REVIEW）。
+- 结论：P6 通过（5 规范全投放可检索 + C1 豁免转 SKIP，6/6 present）。

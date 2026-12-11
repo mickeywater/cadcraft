@@ -269,7 +269,13 @@ def main():
         return "NEEDS-REVIEW", "fixture 不支持该项，转人工"
 
     tierc = ["C1", "C2", "C4", "C5", "C6"]
+    waiver = ((spec.get("openings", {}) or {}).get("r6_waiver") or "").strip()
     for cid in tierc:
+        # P6：0 门窗豁免时 C1 转 SKIP-豁免（不输冗长疏散门证据），提示关联楼层复核
+        if cid == "C1" and waiver:
+            rec(cid, "SKIP-豁免",
+                f"0 门窗豁免（{waiver}），C1 跳过疏散门校核；请关联楼层复核疏散（见运行记录，P6）。")
+            continue
         slot = by_check.get(cid)
         if slot is None:
             rec(cid, "SKIP-待规范", "index 无此槽位")

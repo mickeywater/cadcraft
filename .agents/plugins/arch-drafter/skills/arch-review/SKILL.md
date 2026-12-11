@@ -131,7 +131,7 @@ verdict 符号：`PASS` 通过；`FAIL` 拦截（总 verdict 置 `BLOCKED`）；
 
 | ID | 输入 | 槽位 | 空库行为 | 有文件行为（人工比对清单） |
 |---|---|---|---|---|
-| C1 疏散门 | `doors[]`（mark/width/instances） | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW：逐门抄 mark/width_mm/点位数量，在命中行定位净宽/数量/间距条款，逐门判定并按统一格式记录 |
+| C1 疏散门 | `doors[]`（mark/width/instances）+ `r6_waiver` | GB 50016 | `SKIP-待规范` | `r6_waiver` 非空 → `SKIP-豁免`（P6：0 门窗跳过，提示关联楼层复核）；否则 NEEDS-REVIEW：逐门抄 mark/width_mm/点位数量，在命中行定位净宽/数量/间距条款，逐门判定并按统一格式记录 |
 | C2 防火组合 | `building_class` + `fire_rating` | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW 五步：①抄两字段实测值 ②在命中行定位类别×耐火组合条款 ③列实测组合落矩阵哪行 ④允许→PASS(人工)/禁止→FAIL(人工)/无对应条款→记"无条款，转人工裁决"不擅判 ⑤按统一格式记录 |
 | C3 制图 | 图面实体 + `drawing_scale`/`label_rule`/`title_rule` | GB/T 50001 + GB/T 50104 | `SKIP-待规范` | NEEDS-REVIEW：用 entities/texts/dimstyle.list 取字高/线型/标注样式实测值，在命中行定位条款，逐项判定并按统一格式记录 |
 | C4 保温 | `insulation` + `finish_notes` | GB 51245 | `SKIP-待规范` | NEEDS-REVIEW：①逐墙段抄 id/along/material/hatch_spacing_mm ②抄 applies_to 归属该墙的 finish_notes 原文 ③核对材料允许性与构造要求 ④逐墙段按统一格式记录；厚度/层数 spec 无字段，记细项 SKIP-待扩展（缺字段名写明） |

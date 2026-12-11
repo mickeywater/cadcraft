@@ -1,0 +1,18 @@
+=== §P0 validate_spec.py 输出全文 ===
+schema: prompt-schema v0.5.0 | spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p2-schema-evidence/specs/v050-demo.yaml
+checked: 1677 fields, 291 lists
+RESULT: PASS (R1-R6 + R5b + R9/R10 全过)
+=== §P0 结束 ===
+[PASS] A1-numbered_axes: 16条轴归并
+[PASS] A1-lettered_axes: 3条轴归并
+[PASS] A2-prec: 8项标高归并为mm
+[PASS] A2-yline: 缺省立面Y线 front=[-150, 0, 5300] rear=[0, 5300]
+[PASS] A3: L528 F2×1 3项0mm复算通过
+[PASS] A3: L532 F2×1 3项0mm复算通过
+[PASS] A3: L536 F2×1 3项0mm复算通过
+[PASS] A4-gutter: 3条沟中心线归并
+[PASS] A4-drain: 6处斗沿墙向皆有沟承接
+[PASS] A5-name: 6张图名合法
+[PASS] A5-single: 单锚点表覆盖：16数字轴/3字母轴/8标高/6图共享，无漂移源
+anchor.json 已落盘：.tmp/anchor-v050.json
+ANCHOR: PASS

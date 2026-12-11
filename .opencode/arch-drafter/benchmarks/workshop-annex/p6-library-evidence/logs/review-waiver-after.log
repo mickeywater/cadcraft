@@ -1,0 +1,29 @@
+=== §P0 validate_spec.py 输出全文 ===
+schema: prompt-schema v0.5.0 | spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p6-library-evidence/specs/p6-waiver.yaml
+checked: 1468 fields, 259 lists
+  ! WARNING: openings: doors+windows 全空，已按用户豁免走 0 门窗设计（R6：纯屋顶图无门窗，用户2026-12-11确认）
+warnings: 1（R5c/R9/R10/R1-compat，不判 FAIL）
+RESULT: PASS (R1-R6 + R5b + R9/R10 全过)
+=== §P0 结束 ===
+spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p6-library-evidence/specs/p6-waiver.yaml | library: /home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/arch-review/../../library
+[B1] PASS — 数字轴16条严格递增
+[B2] PASS — 字母轴3条严格递增
+[B3] PASS — 轴号无重复
+[B4] PASS — 室内外地坪齐全
+[B5] PASS — 室内0.0>室外-0.15
+[B6] PASS — 8项标高全在[-10,50]m
+[B7] PASS — 最大轴跨10800mm
+[B8] PASS — 房间/分区包络轴引用全命中
+[B9] PASS — 坡度三角配对全合
+[B10] PASS — 坡度全在(0,10]%
+[B11] PASS — 门窗宽全在(0,3000]mm
+[B12] PASS — 洞口沿墙向全落界（含端点）
+[B13] PASS — 洞口法向全居墙中线
+[B14] PASS — 洁具缩放无零值
+[B15] PASS — 立面轴线全命中标高表（缺项不报错）
+[C1] SKIP-豁免 — 0 门窗豁免（纯屋顶图无门窗，用户2026-12-11确认），C1 跳过疏散门校核；请关联楼层复核疏散（见运行记录，P6）。
+[C2] NEEDS-REVIEW — GB 50016 命中34行，人工比对后引用条款号。证据：疏散门@L1163:5步行街两侧建筑内的疏散楼梯应靠外墙设置并宜直通室外，确有困难时，可在首层直接通至步行街；首层商铺的疏散门可直接通至步行 | 疏散门@L1207:2设置在一、二级耐火等级的建筑内时，观众厅宜布置在首层、二层或三层;确需布置在四层及以上楼层时，一个厅、室的疏散门不应少 | 疏散门@L1217:1一个厅、室的疏散门不应少于2个，且建筑面积不宜大于$4 0 0 \mathrm { m } ^ { 2 }$ | …疏散门还有46行 | 安全出口@L255:2. 1. 14 安全出口 safety exit | 安全出口@L469:办公室、休息室等不应设置在甲、乙类厂房内，确需贴邻本厂房时，其耐火等级不应低于二级，并应采用耐火极限不低于3.00h的防
+[C4] NEEDS-REVIEW — GB 51245 命中16行，人工比对后引用条款号。证据：保温@L284:通过围护结构保温和供暖系统节能设计，降低 | 保温@L355:理采用围护结构保温隔热与遮阳、天然采光、自然通风等措施，降 | 保温@L620:1 根据建筑功能和使用条件，应选择保温材料品种和设置相 | …保温还有31行 | 围护结构@L143:| 4. 3  围护结构热工设计………………………………………(      |                      | 围护结构@L144:| 4. 4  工业建筑围护结构热工性能的权衡判断…………………(     |                     
+[C5] NEEDS-REVIEW — GB 50345 命中13行，人工比对后引用条款号。证据：屋面坡度@L527:6 屋面坡度较大时，保温层应采取防滑措施; | 屋面坡度@L598:7 种植申热层的屋面坡度大于 20%时，其排水层、种植土 | 屋面坡度@L605:2 ，当采用混凝土板架空隔热层时，屋面坡度不宜大于 5%%; | …屋面坡度还有23行 | 排水@L34:- [[#3 屋面排水设计]] | 排水@L147:4.2 排水设计 8
+[C6] SKIP-待扩展 — 缺 windows[] 高度字段，待 prompt-schema 扩展
+RESULT: PASS

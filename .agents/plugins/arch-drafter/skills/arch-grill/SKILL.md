@@ -16,6 +16,7 @@ Phase 4），不引规范条文（library/ Phase 3 才建）。
 - `assets/prompt-schema.yaml`（机器约束，v0.4.0）
 - `assets/prompt-schema.md`（§2 字段定义、§3 默认建议、§4 分轮话术、§5 校验规则、§7 展开公式）
 - `assets/mapping-schema.md`（块名/图层/画法引用：Grill 只报块名四选一/七选一，不展开画法）
+- 实战经验 Memory：`../memory/drafting-experience.md`（读图尺寸闭环、0 门窗 `r6_waiver`、空保温键口径等）
 
 ## 流程（三轮固定顺序，不可跳轮）
 
@@ -38,7 +39,7 @@ Phase 4），不引规范条文（library/ Phase 3 才建）。
 告知图案待投放不影响字段）→ 隔墙 → 幕墙（块名四选一，报点位/镜像）→
 做法原文（归纳 5~8 条，逐条抄录）→ 门表 → 窗表（含百叶：`kind: louver` + `block: NONE` +
 `paint_spec`，见 prompt-schema.md §2.5，不许扔注记）→
-告知编号规则固定值（D11，间距默认 390，非问）→ 门窗全无则确认豁免（R6，记录理由）。
+告知编号规则固定值（D11，间距默认 390，非问）→ 门窗全无则确认豁免（R6，写入 `openings.r6_waiver` 走 0 门窗设计并记录理由）。
 
 本轮收敛标志：`rooms` ≥1、`exterior_walls` ≥1、`label_rule` 固定值写入，
 R6 通过（门窗至少一项非空或有豁免记录）。

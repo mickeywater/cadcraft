@@ -198,8 +198,12 @@ def main():
     try:
         doors = spec["openings"].get("doors", []) or []
         windows = spec["openings"].get("windows", []) or []
+        waiver = (spec["openings"].get("r6_waiver") or "").strip()
         if not doors and not windows:
-            err("openings", "doors+windows 全空且无豁免记录（R6）")
+            if waiver:
+                warn("openings", f"doors+windows 全空，已按用户豁免走 0 门窗设计（R6：{waiver}）")
+            else:
+                err("openings", "doors+windows 全空且无豁免记录（R6）")
     except (KeyError, TypeError):
         pass
 

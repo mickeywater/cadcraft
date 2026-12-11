@@ -671,7 +671,11 @@ domains:
             unit: mm
             default: 390
             description: "编号距洞口偏移（mm；D11：源 3 处实测 390.1/388.5/388.5 众数 390，编号基线至洞口上沿）。"
-      # 校验：doors + windows 至少一项非空（纯墙体建筑须经用户确认，Grill 记录豁免理由）。
+      r6_waiver:
+        type: string
+        required: false
+        description: "R6 门窗豁免理由（仅当用户明确提出豁免门窗、走 0 门窗设计时填写；非空字符串放行 R6）。"
+      # 校验：doors + windows 至少一项非空，或填写用户确认的 r6_waiver 豁免理由（纯墙体/屋面等 0 门窗设计）。
 
   # ===========================================================================
   # 域 6：屋面与排水（roof_drainage）
@@ -1034,8 +1038,8 @@ domains:
 #    三者任一不合即错。
 # R5c 防火注记（E8，warning 不判 FAIL）：fire_note 非空且非 REF 时告警，
 #    须在运行记录说明用户亲口指定的例外原文。
-# R6 门窗非空：openings.doors + openings.windows 至少一项非空，否则须在
-#    grill-simulation.md 记录用户确认的豁免理由（纯墙体建筑）。
+# R6 门窗非空：openings.doors + openings.windows 至少一项非空，否则须填写用户确认的 openings.r6_waiver
+#    并在运行记录留存豁免理由（纯墙体建筑或纯屋顶图等 0 门窗设计）。
 # R7 内天沟条件必填（v0.4.0，build_anchor.py A4 强制执行）：gutters[].along == center
 #    时 center_mm 必填（缺失 A4-center FAIL）；本版仅支持 X 向内天沟（span_axis=x）。
 # R8 插入旋转（v0.4.0）：doors/plumbing/curtain/hvac/windows 实例 rotation 为整数

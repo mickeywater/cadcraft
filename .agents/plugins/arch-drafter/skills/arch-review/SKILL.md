@@ -17,6 +17,7 @@ description: Review building-spec.yaml before drawing (Tier B base checks + Tier
 - `assets/mapping-schema.json`（标准英文图层全集：D1 杂层判定依据）+ `mapping-schema.md`（画法引用）
 - `library/index.yaml` + `library/README.md`（Tier C 槽位、检索规则 L1–L4、投放约定）
 - `skills/arch-grill/validate_spec.py`（P0 前置结构校验器，复用不复制）
+- 实战经验 Memory：`../memory/drafting-experience.md`（GB 50016 交叉核查表 3.1.1/3.3.1、双背景渲染目检）
 
 ## 1 流程 A：画前参数校对（review_spec.py）
 

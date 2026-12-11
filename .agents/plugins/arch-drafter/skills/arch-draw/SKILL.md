@@ -15,6 +15,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 - `assets/mapping-schema.json`（图层/块/样式机读全集）+ `mapping-schema.md`（§6 各构件 MCP 画法）
 - `skills/arch-review/SKILL.md`（联动协议：审查触发点、BLOCKED 处理、运行记录模板）
 - `rules/AGENTS.md`（绘图铁律）
+- 实战经验 Memory：`../memory/drafting-experience.md`（`execute`/`script` 选型、密集轴号避让、`leader` 箭头覆写与复位、`LINE` Hatch 比例、精准句柄修改）
 - 验收任务另有：`benchmarks/workshop-annex/acceptance-prompt.md` §B.4 SUP 表（实例实测坐标，与 anchor 表同等效力）
 
 ## 流程（5 步顺序执行，不可跳步）

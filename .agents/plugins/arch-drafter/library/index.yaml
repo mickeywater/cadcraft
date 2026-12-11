@@ -31,12 +31,12 @@ codes:
   - code: "GB 50016"
     title: 建筑设计防火规范
     slot: required
-    status: missing
-    file: null
+    status: present
+    file: GB50016/GB50016-2014.md
     scenes: [疏散, 防火分区, 耐火等级, 火灾危险性分类]
     keywords: [疏散门, 安全出口, 疏散宽度, 疏散距离, 防火分区, 耐火等级, 火灾危险性]
     checks: [C1, C2]
-    note: 公开标准名录名称；条文内容以投放文件为准，本索引不收录任何条文号与阈值。
+    note: 公开标准名录名称；条文内容以投放文件为准，本索引不收录任何条文号与阈值。投放文件为2018年修订版正文。
 
   - code: "GB/T 50001"
     title: 房屋建筑制图统一标准

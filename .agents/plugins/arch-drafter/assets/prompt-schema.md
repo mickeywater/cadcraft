@@ -32,7 +32,7 @@
 | `fire_rating` | ☆ | enum | 二级 ※ | 一/二/三/四级四选一（E10，错别字 R3 拦截） |
 | `floors_above_ground` | ★ | integer | — | 地上层数（多层时宜等于 `floors[]` 长度，R9 WARN） |
 | `floors` | ☆ | list | `[]` | 多层骨架 `[{floor, name, elevation_m}]`（P2 skeleton；绘图暂按单层执行，多层几何后票） |
-| `drawing_scale` | ★ | enum | 1:150 ※ | 1:50/1:100/1:150/1:200（须配 `_TCH_ARCH&&150` 样式族，P3 起多比例族） |
+| `drawing_scale` | ★ | enum | 1:150 ※ | 1:50/1:100/1:150/1:200（须配 `_TCH_ARCH&&50/100/150/200` 样式族，按 scale 取项，P3） |
 | `sheet_set` | ★ | list | — | 出图清单，元素 `{drawing, title}`，顺序即验收顺序 |
 | `length_unit` | ★ | enum | mm | 固定 mm，不可更改 |
 | `elevation_unit` | ★ | enum | m | 固定 m，不可更改 |
@@ -172,7 +172,7 @@ R6：`doors` + `windows` 至少一项非空；纯墙体/纯屋顶 0 门窗须用
 
 1. 项目名称、单体名称、地上层数？（→ `project` 三必填，无默认，必须问；多层追问各层层名与楼面标高 → `floors[]`，R9）
 2. 火灾危险性类别、耐火等级？（→ D1/D2；用户说"常规"则填戊类/二级并声明来源）
-3. 出图比例？（→ D3；默认 1:150，声明须配 `_TCH_ARCH&&150` 样式族）
+3. 出图比例？（→ D3；默认 1:150，声明须配族内对应项 `_TCH_ARCH&&50/100/150/200` 按 scale 取项，P3）
 4. 出哪几张图？（→ `sheet_set`；默认 6 张全套，顺序即验收顺序）
 5. 数字轴几条、轴号、间距？（→ `numbered_axes`；提醒"缺号请直说，如无 2/17 轴"）
 6. 字母轴几条、轴号、进深？（→ `lettered_axes`）

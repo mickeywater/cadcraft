@@ -25,16 +25,17 @@ opencode Agent 落点。转换原则：**全量复制，文件拆分原样，业
 保持与源完全一致；agent 定义文件独占 `.opencode/agents/arch-drafter.md`
 （ID `arch-drafter`）。简报授权落点由 worker 定，此处交代完毕。
 
-## agent 定义格式说明
+## agent 定义（索引＋接线＋铁律提纲）
 
-- frontmatter：`description`（源自 `plugin.json` description）+ `mode: all`
-  （primary 与 subagent 均可，项目里直接叫得动），字段格式与
-  Agentia `.opencode/agents/editor.md` / `grader.md` 同源，opencode v2.5.1 实测加载通过。
-- 未 pin `model`：随会话/父会话模型，跨环境可移植（源插件本身模型无关）。
-- 未设 `permissions`：沿用默认（同 build），绘图需要 read/edit/shell/skill 全开；
-  红线（`inputs/` 只读、不 merge/push 等）由 agent prompt + `rules/AGENTS.md` 承载，
-  与源插件一致。
-- 正文 prompt 只做索引与接线声明，不复述业务内容（防两处漂移）；业务口径以镜像文件为准。
+- 索引：定义文件 `.opencode/agents/arch-drafter.md`（ID `arch-drafter`）；
+  frontmatter：`description`（意译自 `plugin.json` description 英文原文，agent 内为中文）+
+  `mode: all`；`model` / `permissions` 未声明（随会话默认）。
+  正文为索引式 prompt：资源根 `<root>` → 三技能 SKILL.md → 各任务约束文件清单。
+- 接线：唯一源仓库根 `opencode.json`（`cadcraft-cli mcp`），不自创第二套；
+  复用存量 skill `cadcraft`（见下节）。
+- 铁律提纲：三技能顺序不可跳步；全流程经 MCP 在 `template.dxf` 上执行；
+  `inputs/` 只读；不编点位/条文/`.pat`；一次性脚本只放 `.tmp/`；
+  同一错误连续 3 次即停。全文见镜像 `rules/AGENTS.md`。
 
 ## 存量复用
 

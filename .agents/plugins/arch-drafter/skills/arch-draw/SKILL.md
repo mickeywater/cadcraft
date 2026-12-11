@@ -50,13 +50,16 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 `along: center` 内天沟中心线取 anchor 表 `center_mm`（R7，本版仅 X 向）。
 斗不在沟段沿墙向范围内 → 停并挂审（A4-orphan 类问题，见拦截表）。
 
-### Step 3 高密度规律图元 MCP `script` 批量
+### Step 3 高密度规律图元批量编译（`batch_draw.py`，P1）
 
-以下图元必须拼成 `script` 一次批量执行，禁止逐条手敲坐标：
+以下图元必须经 `batch_draw.py` 编译为单次 `run` 批量执行，禁止逐条手敲坐标：
 轴网通长线、幕墙竖挺排、F2 均布洞口/洁具/VRF/留洞/溢流口、坡度三角组、冷媒管组。
+用法：`batch_draw.py <spec> --anchor anchor.json --out out.cmds.jsonl [--sheet <图名>] --template template.dxf --save out.dxf --run`
+（单次 `cadcraft-cli run` 含 N 条 `--cmd` 计 1 次调用；同场景 232 实体实测 1 次，≤10 通过）。
 批量文本由 anchor 表坐标机械生成；执行后核对生成数 == 锚点项数（inspect 计数），
-差一即停查（多为 script 截断或坐标串行）。script 以最后一个输入值结尾，
-末尾不加多余空行（空行 = 回车，会重复上一个命令导致悬挂提示）。
+差一即停查（多为截断或坐标串行）。`--format scr` 另产无挂起 `.scr`（每 LINE 以空行退出，
+末尾无多余空行；`circle` 等单步命令不加空行，见 Memory §3.1）。`pline` 一律显式 `width`
+（隔墙 `0`，地坪宽线 `100`）。
 
 ### Step 4 联动 arch-review 边画边校（4 个检查点）
 
@@ -114,6 +117,9 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 - `build_anchor.py <spec> [--out anchor.json]`：P0 结构校验 + A1–A5 锚点归并/F2 复算/落沟检查；
   输出 `ANCHOR: PASS/FAIL`，退出码 0/1/2。详见 `--help`。
+- `batch_draw.py <spec> --anchor anchor.json --out out.cmds.jsonl [--sheet <图名>] [--template template.dxf] [--save out.dxf] [--run]`：
+  P1 批量编译器，spec+anchor → 单次 run 的 `--cmd` JSON 行（或无挂起 `.scr`），覆盖轴网/_AXISO/_FZH/双线墙/标注文字（pline 显式 width）；
+  输出 `BATCH: PASS/FAIL`（`--run` 时附 `RUN: PASS 1 次调用`），退出码 0/1/2。详见 `--help`。
 - `gate1.py <drawing.dxf>`：G1 零杂层 + G2 零跳过 + G3 标注样式 + G4 图层属性；
   输出 `GATE1: PASS/FAIL`，退出码 0/1/2。详见 `--help`。
 - `.tmp/` 只留运行痕迹（anchor.json 副本、log、png），不放脚本。

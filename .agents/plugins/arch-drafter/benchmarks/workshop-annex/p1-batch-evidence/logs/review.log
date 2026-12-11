@@ -1,0 +1,8 @@
+drawing: .tmp/batch-out.dxf | entities-layers: 15
+[D2] PASS — skipped=0, readNotes=[]
+[D1] PASS — 278实体全在标准图层（15层）
+[D4] PASS — 含 _TCH_ARCH&&150
+[D3] PASS — 轴号覆盖（19个期望全命中，图面19个，sheet=roof-plan）
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50001（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50104（见 library/README.md §1 投放），本项跳过，基础校核继续。
+RESULT: PASS

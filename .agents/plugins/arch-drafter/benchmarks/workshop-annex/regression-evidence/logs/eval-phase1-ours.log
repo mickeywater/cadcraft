@@ -1,0 +1,24 @@
+[cadcraft-phase1 eval] target: /home/shuipeijun/projects/cadcraft-p1-p7
+
+C1 template-info: PASS — template.dxf 存在，info 零跳过零警告（skipped 0、readNotes []、stderr 空）
+C2 template-layers: PASS — 图层全英文无$残留（标准图层24个），模型空间已清空（entityCount 0）
+C3 mapping-schema: PASS — json 合法且 legacy_layers 非空（递归 82 条，26 处），md 含 MCP/溯源说明，框架图层 json23/md23/交集23
+C4 verify-card: PASS — 核验记录 .agents/plugins/arch-drafter/assets/mapping-schema.md 含 render+通过结论，渲染 .agents/plugins/arch-drafter/benchmarks/workshop-annex/validation-card.png 为有效 PNG（≥10KiB）
+C5 git-clean: FAIL — git status 脏（首行：?? .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/）
+C6 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
+C7 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
+C8 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失
+C9 no-old-plugin: PASS — 旧 .agents/plugins/cadcraft/ 不存在
+
+--- 待人工复核（视觉：验证卡 render 中文字体/颜色/线型/标注斜线/轴号/图块；逐项打开确认） ---
+  模板：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/assets/template.dxf
+    （用 cadcraft-cli/MCP 打开确认图层/线型/样式/图块，或 render 抽查）
+  /home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/validation-crop-warm.png
+  /home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/validation-crop-C4.png
+  /home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/validation-crop-C2.png
+  /home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/validation-crop-C1.png
+  /home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/validation-crop-C3.png
+  /home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/validation-card.png
+  确认项：中文字体无乱码、图层颜色/线型生效、标注斜线/轴号/图块正确。
+
+RESULT: FAIL（通过 7/9）

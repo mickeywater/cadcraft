@@ -1,0 +1,38 @@
+[cadcraft-phase2 eval] target: /home/shuipeijun/projects/cadcraft-p1-p7
+
+C1 prompt-yaml: PASS — DOMAINS 7/7（递归键183个）：D1项目与图幅←project（含project）；D2轴网与结构←axes_structure（含axes）；D3竖向标高←elevation_m（含elevation）；D4功能分区与围护←facade_axis_lines（含facade）；D5门窗洞口表←openings（含opening）；D6屋面与排水←roof_drainage（含roof）；D7设备洁具与注记←fire_rating（含fire）
+C2 prompt-md: PASS — prompt-schema.md 含字段定义/必填项/默认建议/Grill 话术（21982B）
+C3 grill-skill: PASS — SKILL.md 含分轮流程（三轮+三阶段）/默认建议规则/building-spec 输出契约（6092B）
+C4 grill-run: PASS — 运行记录 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-prompt.md 含三轮追问+模拟运行，.agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml 通过结构校验（SPEC OK: 映射体，7/7 域，递归键889个，叶值1073个零未文档化空，文档化空豁免6处（允许集4个字段））
+C5 git-clean: FAIL — git status 脏（首行：?? .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/）
+C6 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有杂散脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
+C7 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
+C8 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失
+
+--- 待人工/品味复核（话术质量、默认建议合理性；逐项打开确认，不计入退出码） ---
+  规格模板：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/assets/prompt-schema.yaml
+    关注：7 域字段是否完备无遗漏；嵌套结构是否合理；数字口径（轴网/标高）前后统一。
+  规格说明：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/assets/prompt-schema.md
+    关注：字段定义是否清晰；必填项是否合理；默认建议值是否合标、是否注明来源。
+  访谈技能：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/arch-grill/SKILL.md
+    关注：三轮追问话术质量（是否真能从口头需求收敛）；默认建议规则是否合理；输出契约是否完备。
+  产出规格：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml
+    关注：Grill 是否真走完三轮追问补全；spec 值是否合理、有无空填乱填。
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.tmp/p1-p7-plan.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-prompt.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/grill-simulation.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/fixtures-f2-survey.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/p2-schema-evidence/README.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-violation-test.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/ACCEPTANCE-CONCLUSION.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-checklist.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/arch-draw/SKILL.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/arch-review/SKILL.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/README.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/memory/improvement-tasks.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/memory/drafting-experience.md
+  运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/rules/AGENTS.md
+  国标提示：未发现 GB 编号字样；仍请确认默认建议已注明来源（常规工业建筑默认值标'建议待规范确认'）。
+
+RESULT: FAIL（通过 6/8）

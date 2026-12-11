@@ -6,7 +6,7 @@ C3 review-skill: PASS — SKILL.md 含画前校对+画中画后校对+通过标�
 C4 skill-script: PASS — 自带脚本 review_spec.py 被 SKILL 点名（无注明命令，兜底 --help exit 0）
 C5 intercept-record: PASS — 拦截记录 .agents/plugins/arch-drafter/benchmarks/workshop-annex/review-violation-test.md 含违规参数+拦截结论+结论句（Q4：可与降级记录同文件）
 C6 degrade-record: PASS — 降级记录 .agents/plugins/arch-drafter/benchmarks/workshop-annex/review-degrade-test.md 含基础校核+transcript 代码块+通过结论+补充提示
-C7 git-clean: FAIL — git status 脏（首行：?? .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/）
+C7 git-clean: FAIL — git status 脏（首行： M .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/logs/eval-phase0-ours.log）
 C8 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有杂散脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
 C9 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
 C10 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失

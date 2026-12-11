@@ -5,7 +5,7 @@ C2 draw-skill: PASS — SKILL.md 含五步流程+联动校核点（坐标标高�
 C3 skill-script: PASS — 自带脚本 gate1.py 被 SKILL 点名（无注明命令，兜底 --help exit 0）
 C4 plugin-validate: PASS — agy plugin validate .agents/plugins/arch-drafter --strict 零错误零警告
 C5 gap-closure: PASS — B 轨（挂卡）：.agents/plugins/arch-drafter/benchmarks/workshop-annex/pat-source-survey.md 含挂卡+未找到+已尝试渠道+投放接口说明（真实性待人工复核）
-C6 git-clean: FAIL — git status 脏（首行：?? .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/）
+C6 git-clean: FAIL — git status 脏（首行： M .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/logs/eval-phase0-ours.log）
 C7 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有杂散脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
 C8 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
 C9 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失

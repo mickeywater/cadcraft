@@ -3,7 +3,7 @@
 C1 plugin-validate: PASS — agy plugin validate .agents/plugins/arch-drafter --strict 通过，旧 cadcraft/ 已删
 C2 reference-renders: PASS — 6 张 PNG 俱在且为有效 PNG（均≥10KiB，英文名与 TASK §2 一致）
 C3 source-analysis: PASS — 七要素+地面块引用解剖+MCP写入验证+附录+6图覆盖齐全（55841B）
-C4 git-clean: FAIL — git status 脏（首行：?? .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/）
+C4 git-clean: FAIL — git status 脏（首行： M .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/logs/eval-phase0-ours.log）
 C5 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
 C6 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
 

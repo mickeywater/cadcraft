@@ -8,7 +8,7 @@ C5 rework-record: PASS — 回修记录含缺陷→回修对象→复验结论�
 C6 outputs-acceptance: FAIL — 缺 outputs/acceptance/（只验文件系统存在，不要求进版本，Q3）
 C7 versioned-conclusion: FAIL — C6 未定出 6 张三联图，无法核对版本内 SHA 清单（见 C6）
 C8 five-item-closure: FAIL — 5 项销账不全（第1项沟路径 缺处置结论（无 确认/闭环/复验/裁决/销账/不复刻类表述）;）
-C9 git-clean: FAIL — git status 脏（首行：?? .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/）
+C9 git-clean: FAIL — git status 脏（首行： M .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/logs/eval-phase0-ours.log）
 C10 root-clean: FAIL — 根目录多余条目[README.md]；
 C11 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
 C12 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失（只读使用也零改动）

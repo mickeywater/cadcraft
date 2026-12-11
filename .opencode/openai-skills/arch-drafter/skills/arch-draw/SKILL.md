@@ -170,25 +170,41 @@ ZYWK + 446.25/标注族 `_TCH_ARCH&&50/100/150/200`（按 scale 取项，P3）/�
 
 ## OpenAI/Codex 版接线说明（封装层，非业务内容）
 
-- 资源根 `<root>` = `.opencode/openai-skills/arch-drafter/`（与源插件
-  `.agents/plugins/arch-drafter/` 1:1 镜像，见 `<root>/FILEMAP.md`）。
-  本文相对路径（`assets/...`、`skills/...`、`rules/...`、`library/...`、
-  `benchmarks/...`、`../memory/...`）均相对 `<root>` 解析；本技能自带脚本
-  位于本 SKILL.md 同目录，以同目录路径执行（如
-  `python3 <本目录>/validate_spec.py`），不写回源插件路径。
-- MCP 唯一源：仓库根 `opencode.json`（`cadcraft-cli mcp`，stdio）。
-  `<root>/mcp_config.json`、`plugin.json` 仅作存档出处，不生效；
-  本版不自创第二套 MCP 接线。
+- 资源根 `<root>` = `.opencode/openai-skills/arch-drafter/`（权威副本，canonical：
+  本交付的唯一权威落点，与源插件 `.agents/plugins/arch-drafter/` 1:1 镜像，
+  见 `<root>/FILEMAP.md`）。本文相对路径两类基准分开解析，分清来源：
+  ① `<root>` 相对：正文中 `assets/...`、`rules/...`、`benchmarks/...`、
+  `skills/arch-grill/...`、`skills/arch-review/...`（自 `<root>` 起算）；
+  ② SKILL.md 同目录相对：`../memory/drafting-experience.md` 即
+  `<root>/skills/memory/drafting-experience.md`（自本文件所在目录起算）。
+  本技能自带脚本三件（均与本 SKILL.md 同目录，**没有** `validate_spec.py`）：
+  `build_anchor.py` / `batch_draw.py` / `gate1.py`，以同目录路径执行（如
+  `python3 <本目录>/build_anchor.py <spec> --out anchor.json`）。
+- 正文路径指针修正（仅指针，不动正文）：正文「通过标准」`xdiff.py` 命令写的是
+  源路径 `.agents/plugins/arch-drafter/benchmarks/.../xdiff.py`，与上条
+  「不写回源插件路径」不一致属正文历史路径；执行时改指镜像内同路径
+  `<root>/benchmarks/workshop-annex/draw-evidence/scripts/xdiff.py`。
+- MCP 接线边界：唯一源定义为仓库根 `opencode.json`（`cadcraft-cli mcp`，
+  stdio；server 名 `cadcraft`）。Codex 不读 `opencode.json`：Codex 侧注册
+  步骤见 `<root>/README.md`「Codex 侧 MCP 注册（未实测）」一节，与同一
+  `cadcraft-cli mcp` 命令同源，不另立第二套接线文件；该注册在真实 Codex
+  会话中未实测（见 `<root>/RUNLOG.md` §8）。`<root>/mcp_config.json`、
+  `plugin.json` 仅作存档出处，在任何环境都不生效。
 - 存量复用：经 MCP 调用 `cadcraft_*` 工具时，复用存量 skill
-  `.opencode/skills/cadcraft/SKILL.md` 的工具约定（只读引用，不复制第二份）。
-- 发现/安装：Codex 发现根为仓库 `.codex/skills/<name>/`、`.agents/skills/<name>/`
-  或 `$CODEX_HOME/skills/<name>/`；把本技能目录 symlink 进任一发现根即可
-  加载，命令见 `<root>/README.md`。
+  `.opencode/skills/cadcraft/SKILL.md` 的工具约定（只读引用，不复制第二份；
+  Codex 环境下该存量 skill 经仓库 `.opencode/skills/` 或用户级 skills 目录加载）。
+- 发现已实测、加载未测：Codex 发现根为仓库 `.codex/skills/<name>/`、
+  `.agents/skills/<name>/`、`$CODEX_HOME/skills/<name>/`；symlink 进发现根
+  后 `codex debug prompt-input` 已实测列出本技能（证据见 `<root>/RUNLOG.md`）。
+  在真实 Codex 会话中触发 `$<name>` 自动加载本技能未实测，不作断言。
+  安装命令见 `<root>/README.md`。
 
 - 本技能在 `<root>` 内的资源：`<root>/assets/template.dxf`、
-  `<root>/assets/mapping-schema.json`、`mapping-schema.md`、
-  `<root>/assets/prompt-schema.yaml`、`prompt-schema.md`、
-  `<root>/rules/AGENTS.md`、`<root>/skills/memory/drafting-experience.md`、
+  `<root>/assets/mapping-schema.json`、`mapping-schema.md`（即
+  `<root>/assets/mapping-schema.md`）、`<root>/assets/prompt-schema.yaml`、
+  `<root>/assets/prompt-schema.md`、`<root>/rules/AGENTS.md`、
+  `<root>/skills/memory/drafting-experience.md`、
   `<root>/benchmarks/workshop-annex/`；自带脚本 `build_anchor.py` /
-  `batch_draw.py` / `gate1.py` 与本文同目录。联动审查技能为
-  `<root>/skills/arch-review/`（独立 skill，各自发现、各自加载）。
+  `batch_draw.py` / `gate1.py` 与本文同目录（无 `validate_spec.py`，勿误引）。
+  联动审查为独立技能 `arch-review`、访谈为独立技能 `arch-grill`（各自发现、
+  各自加载，已实测发现、会话加载未测，见上）。

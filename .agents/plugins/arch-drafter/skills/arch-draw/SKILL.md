@@ -24,7 +24,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 1. 跑 `skills/arch-grill/validate_spec.py <spec>`；`RESULT: FAIL` 即停，不画图。
 2. 跑 `skills/arch-draw/build_anchor.py <spec> --out anchor.json`；`ANCHOR: FAIL` 即停。
-   锚点表是 Step 2 唯一的坐标来源：轴网、标高、洞口、沟中心线、F2 展开点全部取自该表，
+   锚点表是 Step 2 唯一的坐标来源：轴网、标高、洞口、沟中心线、F2 展开点、避让气泡（A6）全部取自该表，
    绘图 agent 不得另行心算坐标（防 6 图漂移）。
 3. 跑 `skills/arch-review/review_spec.py <spec>`（画前参数校对）；`BLOCKED` 即停。
 4. 通过标准：三脚本全 PASS（WARN/SKIP 须入运行记录）；`anchor.json` 已落盘。
@@ -35,7 +35,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 | 段 | 内容 | 主图层 | 画法 |
 |---|---|---|---|
-| S1 | 轴网（通长线 + 气泡连线 + 轴号） | A-AXIS / A-AXIS-NUM | mapping §6.1；缺号按原样不补；气泡中心/连线跨度按 SUP-AXIS；后立面轴号按镜像公式 |
+| S1 | 轴网（通长线 + 气泡连线 + 轴号） | A-AXIS / A-AXIS-NUM | mapping §6.1；缺号按原样不补；气泡中心/连线取 anchor `axes.bubbles`（P4 密集<1440 自动错位+走廊折线，零碰撞）；验收 SUP-AXIS quirks（9/10/12/13 无线等）仍按 SUP 表 verbatim；后立面轴号按镜像公式 |
 | S2 | 柱墙幕墙（钢柱矩形 + _FZH + 墙分段 + 竖挺/入口） | S-COLS / A-WALL / A-CURT | mapping §6.2–6.3/§6.5；钢柱矩形/墙分段/封口按 SUP-COLS/SUP-WALLS/SUP-COLS-CAP；插入 rotation 按 spec(R8) |
 | S3 | 门窗洞口（插块 + 编号 + 遮罩） | A-DOOR / A-WIND / A-ANNO-SYMB | mapping §6.3；编号 `_TCH_WINDOW` 446.25，洞口上方居中，间距取 `label_rule.offset_mm`；FACADE/无 mark 不编号；MQ/MD 按 SUP-TAG；门洞无叉线；立面线套按 SUP-ELEV |
 | S4 | 填充保温（通用填充 + 岩棉/波浪 Hatch） | A-HATCH / A-INSL / A-WALL | mapping §6.2/§5.4；真图案缺失时只画精确边界、不套用任何近似图案（错图案≈编造）+ 运行记录声明待投放（见本 skill §.pat） |
@@ -115,7 +115,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 ## 自带脚本（随 skill 进版本）
 
-- `build_anchor.py <spec> [--out anchor.json]`：P0 结构校验 + A1–A5 锚点归并/F2 复算/落沟检查；
+- `build_anchor.py <spec> [--out anchor.json]`：P0 结构校验 + A1–A6 锚点归并/F2 复算/落沟检查/自动避让（P4：密集轴错位+注释 bbox）；
   输出 `ANCHOR: PASS/FAIL`，退出码 0/1/2。详见 `--help`。
 - `batch_draw.py <spec> --anchor anchor.json --out out.cmds.jsonl [--sheet <图名>] [--template template.dxf] [--save out.dxf] [--run]`：
   P1 批量编译器，spec+anchor → 单次 run 的 `--cmd` JSON 行（或无挂起 `.scr`），覆盖轴网/_AXISO/_FZH/双线墙/标注文字（pline 显式 width）；

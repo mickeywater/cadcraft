@@ -1,0 +1,26 @@
+dense cluster 10a/10b/10c/10d/11 (gaps 580/510/600/1010):
+  10a at=[60000.0, -4089.5] level=0 pts=2
+  10b at=[60580.0, -5489.5] level=1 pts=4
+  10c at=[61090.0, -6889.5] level=2 pts=4
+  10d at=[61690.0, -4089.5] level=0 pts=2
+  11 at=[62700.0, -5489.5] level=1 pts=4
+pairwise center distances (must all >=1400):
+  10a-10b dx=580 dist=1515.4 PASS
+  10a-10c dx=1090 dist=3004.7 PASS
+  10a-10d dx=1690 dist=1690.0 PASS
+  10a-11 dx=2700 dist=3041.4 PASS
+  10b-10c dx=510 dist=1490.0 PASS
+  10b-10d dx=1110 dist=1786.6 PASS
+  10b-11 dx=2120 dist=2120.0 PASS
+  10c-10d dx=600 dist=2863.6 PASS
+  10c-11 dx=1610 dist=2133.6 PASS
+  10d-11 dx=1010 dist=1726.3 PASS
+ZERO-COLLISION: PASS
+
+annotation_avoidance:
+  annots=46 conflicts=5
+  车间a vs M1024 -> M1024北移646mm 或东移2695mm
+  男卫 vs 女卫 -> 女卫北移725mm 或东移1250mm
+  男卫 vs 盥洗室 -> 盥洗室北移725mm 或东移1512mm
+  女卫 vs 盥洗室 -> 盥洗室北移725mm 或东移1512mm
+  C1313 vs 10% -> 10%北移725mm 或东移2231mm

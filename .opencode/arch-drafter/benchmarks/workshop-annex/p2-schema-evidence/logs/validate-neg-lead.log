@@ -1,0 +1,5 @@
+schema: prompt-schema v0.5.0 | spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p2-schema-evidence/specs/v050-neg-lead.yaml
+checked: 1678 fields, 291 lists
+  ! WARNING: roof_drainage.slopes[19]: style=leader 带 triangle_orientation 将被忽略（R10）
+warnings: 1（R5c/R9/R10/R1-compat，不判 FAIL）
+RESULT: PASS (R1-R6 + R5b + R9/R10 全过)

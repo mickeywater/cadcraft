@@ -1,0 +1,38 @@
+[cadcraft-phase4 eval] target: /home/shuipeijun/projects/cadcraft
+
+C1 rules-agents: PASS — rules/AGENTS.md 含四要素（毫米+MCP+边画边校核+渲染自检，2684B，远低于 24KB）
+C2 draw-skill: PASS — SKILL.md 含五步流程+联动校核点（坐标标高表/open 分层/script 批量/联动 review/save 输出，11783B）
+C3 skill-script: PASS — 自带脚本 gate1.py 被 SKILL 点名（无注明命令，兜底 --help exit 0）
+C4 plugin-validate: PASS — agy plugin validate .agents/plugins/arch-drafter --strict 零错误零警告
+C5 gap-closure: PASS — B 轨（挂卡）：.agents/plugins/arch-drafter/benchmarks/workshop-annex/pat-source-survey.md 含挂卡+未找到+已尝试渠道+投放接口说明（真实性待人工复核）
+C6 git-clean: PASS — git status --porcelain 为空
+C7 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有杂散脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
+C8 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
+C9 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失
+
+--- 待人工/品味复核（规则信噪比、流程可执行性、缺口证据真实性；逐项打开确认，不计入退出码） ---
+  绘图铁律：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/rules/AGENTS.md
+    关注：是否精简高信噪比（无手册复述、无空话）；四要素是否可执行；体量是否远低于 24KB。
+  绘图技能：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/skills/arch-draw/SKILL.md
+    关注：五步流程是否真可执行（坐标标高表算法、分层顺序、批量触发点、联动时机、输出命名是否一次写清）；联动校核点是否明确可操作。
+  自带脚本：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/skills/arch-draw/gate1.py
+  自带脚本：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/skills/arch-draw/build_anchor.py
+    关注：脚本逻辑是否与 SKILL 流程一致；阈值有无依据（禁编国标数值）；F1：若涉洁具点位，是否标待实点、有无编点位凑数。
+  画法手册：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/assets/mapping-schema.md
+    关注：版本号是否已升 1.0（Q2：eval 不硬判，人眼确认）；A-INSL 真图案画法是否完整可执行；排水沟画法是否完整可执行。
+  图案文件：（未找到 .pat，A 轨不成立，见 C5）
+  来源说明候选：（未找到，见 C5）
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.tmp/grill-run.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.dev/docs/skimmer-workflow-spec.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-prompt.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/pat-source-survey.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-evidence/README.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/fixtures-f2-survey.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-violation-test.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/ACCEPTANCE-CONCLUSION.md
+  挂卡记录候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-checklist.md
+    关注：挂卡是否真实（已尝试渠道是否可查）；投放接口是否明确；是否仅因找不到来源而挂卡（Q1：真实性由总管判）。
+  国标提示：铁律/技能内未发现 GB 编号字样。
+
+RESULT: FAIL（通过 8/9）

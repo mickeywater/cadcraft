@@ -1,0 +1,561 @@
+# =============================================================================
+# building-spec.yaml — workshop-annex 实例（Grill 模拟产出）
+# ---------------------------------------------------------------------------
+# 口头需求（一句白话，用户原话）：
+#   "建一栋105米长、9米进深的单层功能车间，1:150出全套6张图，常规做法就行。"
+# 收敛过程：benchmarks/workshop-annex/grill-simulation.md（三轮追问实录，v0.2.0 复验；
+#   Phase 4 回填见该记录 §8：洁具 F2 9 台 + D10/D11 默认落地；
+#   Phase 5 源实测重模见该记录 §9：gutters/rooms/doors/curtain/OF/VRF/pipes/fixtures/columns 全量源复刻）。
+# 注释标记：# user=用户亲口确认，# Dn=默认建议（§3编号），# calc Fn=§7 公式展开（可重算），
+#   # surveyed=源图实测复刻（Phase 4 16 台中无均布结构 7 台专用 + Phase 5 非均布全量改实测，见 fixtures-f2-survey.md §4 与 acceptance-evidence/repair-closeout.md）。
+# 通过 skills/arch-grill/validate_spec.py R1-R6+R5b/R5c+R7/R8 校验（输出全文见运行记录）。
+# =============================================================================
+
+schema: prompt-schema
+spec_version: "0.4.0"
+
+project:
+  project_name: 功能辅房  # user
+  building_name: 功能车间  # user
+  building_class: 戊类  # D1
+  fire_rating: 二级  # D2
+  floors_above_ground: 1  # user
+  drawing_scale: "1:150"  # user（亲口指定，未触发 D3 默认，E3）
+  sheet_set:  # user（6 张全套，顺序即验收顺序）
+    - drawing: gable-elevation-2
+      title: A~C 轴立面图
+    - drawing: gable-elevation-1
+      title: C~A 轴立面图
+    - drawing: roof-plan
+      title: 屋面平面图
+    - drawing: rear-elevation
+      title: 后立面图
+    - drawing: front-elevation
+      title: 1~18 轴立面图
+    - drawing: ground-floor-plan
+      title: 一层平面图
+  length_unit: mm
+  elevation_unit: m
+
+axes_structure:
+  origin:
+    at_numbered_axis: "1"
+    at_lettered_axis: "A"
+  numbered_axes:  # user（轴网表逐条报，无 2/17 轴，用户强调"就缺这两号"）
+    - id: "1"
+      position_mm: 0
+    - id: "3"
+      position_mm: 7500
+    - id: "4"
+      position_mm: 15000
+    - id: "5"
+      position_mm: 22500
+    - id: "6"
+      position_mm: 30000
+    - id: "7"
+      position_mm: 37500
+    - id: "8"
+      position_mm: 45000
+    - id: "9"
+      position_mm: 50550
+    - id: "10"
+      position_mm: 52250
+    - id: "11"
+      position_mm: 62700
+    - id: "12"
+      position_mm: 73500
+    - id: "13"
+      position_mm: 75600
+    - id: "14"
+      position_mm: 82500
+    - id: "15"
+      position_mm: 90000
+    - id: "16"
+      position_mm: 97500
+    - id: "18"
+      position_mm: 105000
+  lettered_axes:  # user
+    - id: "A"
+      position_mm: 0
+    - id: "B"
+      position_mm: 2400
+    - id: "C"
+      position_mm: 9000
+  unnumbered_axes:  # surveyed（4 缝轴见于屋面/地面/正立面（正形）与后立面（镜像），3 轴仅地面）
+    - direction: X
+      position_mm: 51150
+      applies_to: [roof-plan, ground-floor-plan, front-elevation, rear-elevation]
+    - direction: X
+      position_mm: 51650
+      applies_to: [roof-plan, ground-floor-plan, front-elevation, rear-elevation]
+    - direction: X
+      position_mm: 74100
+      applies_to: [roof-plan, ground-floor-plan, front-elevation, rear-elevation]
+    - direction: X
+      position_mm: 75000
+      applies_to: [roof-plan, ground-floor-plan, front-elevation, rear-elevation]
+    - direction: X
+      position_mm: 18500
+      applies_to: [ground-floor-plan]
+    - direction: X
+      position_mm: 60000
+      applies_to: [ground-floor-plan]
+    - direction: Y
+      position_mm: 4500
+      applies_to: [ground-floor-plan]
+  columns:  # surveyed（Phase 5：源 _FZH 11 台卫生区构造柱实测；原 32 网格钢柱系角色扮演虚构，
+    #   真实钢柱 38 矩见验收 prompt SUP-COLS 补充表；_FZH 插入统一 rotation 90，见 mapping §6.5；
+    #   FZ3/FZ9 两台 Y 向拉伸 500 见 SUP-COLS 例外行）
+    - id: FZ1
+      at: [15000, 3650]
+      column_type: concrete
+      symbol_scale: 200
+    - id: FZ2
+      at: [15000, 6100]
+      column_type: concrete
+      symbol_scale: 200
+    - id: FZ3
+      at: [15150, 8500]
+      column_type: steel
+      symbol_scale: 200
+    - id: FZ4
+      at: [15300, 8900]
+      column_type: steel
+      symbol_scale: 200
+    - id: FZ5
+      at: [18500, 3650]
+      column_type: steel
+      symbol_scale: 200
+    - id: FZ6
+      at: [18500, 5700]
+      column_type: steel
+      symbol_scale: 200
+    - id: FZ7
+      at: [18500, 8900]
+      column_type: steel
+      symbol_scale: 200
+    - id: FZ8
+      at: [22200, 8900]
+      column_type: steel
+      symbol_scale: 200
+    - id: FZ9
+      at: [22350, 8500]
+      column_type: steel
+      symbol_scale: 200
+    - id: FZ10
+      at: [22500, 3650]
+      column_type: concrete
+      symbol_scale: 200
+    - id: FZ11
+      at: [22500, 5700]
+      column_type: steel
+      symbol_scale: 200
+  beams: []  # user（无）
+  bracings: []  # user（无）
+
+elevations:
+  levels:  # user（逐条报；后立面缺 -0.150 用户确认"按图绘制不补"）
+    - key: outdoor_ground
+      value_m: -0.150
+      label: 室外地坪
+    - key: indoor_floor
+      value_m: 0.000
+      label: 室内地坪
+    - key: sanitary_low1
+      value_m: -0.020
+      label: 卫生间降板一
+    - key: sanitary_low2
+      value_m: -0.008
+      label: 卫生间降板二
+    - key: rail_4700
+      value_m: 4.700
+      label: 连廊栏杆
+    - key: eaves_front
+      value_m: 5.300
+      label: 檐口（正/后立面）
+    - key: eaves_gable
+      value_m: 5.400
+      label: 檐口（山墙）
+    - key: parapet_top
+      value_m: 6.000
+      label: 女儿墙顶
+  facade_axis_lines: {}  # user（自动生成）
+
+zones_envelope:
+  rooms:  # surveyed（Phase 5 源房名标签实测重模：6 车间 + 门廊 + 3 卫生 = 10 间；
+    #   名称/位置按地面图房名原文复刻；连廊地面无标签故删；房名精确坐标见验收 prompt SUP-ROOM）
+    - name: 车间1  # surveyed 地面房名 (6448.7, 6119.5)+1 (7498.7, 6119.5)
+      bounds: {from_numbered_axis: "1", to_numbered_axis: "4", from_lettered_axis: A, to_lettered_axis: C}
+      floor_level_key: indoor_floor
+      fire_note: REF
+      label_height: 750
+    - name: 车间a  # surveyed 地面房名 (23101.0, 6090.6)+a (24151.0, 6090.6)
+      bounds: {from_numbered_axis: "4", to_numbered_axis: "6", from_lettered_axis: B, to_lettered_axis: C}
+      floor_level_key: indoor_floor
+      fire_note: ""
+      label_height: 750
+    - name: 车间b  # surveyed 地面房名 (26127.2, 6090.6)+b (27177.2, 6090.6)
+      bounds: {from_numbered_axis: "5", to_numbered_axis: "6", from_lettered_axis: B, to_lettered_axis: C}
+      floor_level_key: indoor_floor
+      fire_note: REF
+      label_height: 750
+    - name: 车间c  # surveyed 地面房名 (29912.5, 6090.6)+c (30962.5, 6090.6)
+      bounds: {from_numbered_axis: "5", to_numbered_axis: "7", from_lettered_axis: B, to_lettered_axis: C}
+      floor_level_key: indoor_floor
+      fire_note: ""
+      label_height: 750
+    - name: 车间1  # surveyed 地面房名 (40680.6, 6119.5)+1 (41730.6, 6119.5)；与首间重名系源复刻（疑源笔误，不擅改）
+      bounds: {from_numbered_axis: "6", to_numbered_axis: "9", from_lettered_axis: A, to_lettered_axis: C}
+      floor_level_key: indoor_floor
+      fire_note: REF
+      label_height: 750
+    - name: 车间2  # surveyed 地面房名 (92241.7, 5439.2)+2 (93291.7, 5439.2)
+      bounds: {from_numbered_axis: "14", to_numbered_axis: "18", from_lettered_axis: A, to_lettered_axis: C}
+      floor_level_key: indoor_floor
+      fire_note: REF
+      label_height: 750
+    - name: 门廊  # surveyed 地面房名 (68647.2, 4787.5)
+      bounds: {from_numbered_axis: "11", to_numbered_axis: "12", from_lettered_axis: B, to_lettered_axis: C}
+      floor_level_key: indoor_floor
+      fire_note: ""
+      label_height: 750
+    - name: 男卫  # surveyed 地面房名 (17043.1, 7594.0)
+      bounds: {from_numbered_axis: "4", to_numbered_axis: "5", from_lettered_axis: B, to_lettered_axis: C}
+      floor_level_key: sanitary_low1
+      fire_note: ""
+      label_height: 525
+    - name: 女卫  # surveyed 地面房名 (20776.8, 7657.2)（标签在 4–5 轴内，原 5–6 错）
+      bounds: {from_numbered_axis: "4", to_numbered_axis: "5", from_lettered_axis: B, to_lettered_axis: C}
+      floor_level_key: sanitary_low1
+      fire_note: ""
+      label_height: 525
+    - name: 盥洗室  # surveyed 地面房名 (19203.1, 4761.4)（标签/洁具在 B–C，原 A–B 错）
+      bounds: {from_numbered_axis: "4", to_numbered_axis: "5", from_lettered_axis: B, to_lettered_axis: C}
+      floor_level_key: sanitary_low2
+      fire_note: ""
+      label_height: 525
+  exterior_walls:  # user（4 段通长 + 保温岩棉 D7）
+    - id: W-S1
+      along: south
+      from_mm: 0
+      to_mm: 105600
+      base_line_mm: 0
+      insulation: {material: 岩棉板, hatch_spacing_mm: 51.4}
+    - id: W-N1
+      along: north
+      from_mm: 0
+      to_mm: 105600
+      base_line_mm: 9000
+      insulation: {material: 岩棉板, hatch_spacing_mm: 51.4}
+    - id: W-W1
+      along: west
+      from_mm: 0
+      to_mm: 9000
+      base_line_mm: 0
+      insulation: {material: 岩棉板, hatch_spacing_mm: 51.4}
+    - id: W-E1
+      along: east
+      from_mm: 0
+      to_mm: 9000
+      base_line_mm: 105000
+      insulation: {material: 岩棉板, hatch_spacing_mm: 51.4}
+  partition_walls:  # surveyed（Phase 5：PW1/PW3/PW4 三条实测；PW2（Y5700 x60–75k 横墙）源中无此墙
+    #   （仅 MLC2447 两门框竖桩），原 PW2 系虚构删除；隔墙真分段见 SUP-WALLS，spec 存语义中线）
+    - id: PW1
+      from: [15000, 3600]
+      to: [30000, 3600]
+    - id: PW3
+      from: [18500, 2400]
+      to: [18500, 9000]
+    - id: PW4
+      from: [22500, 2400]
+      to: [22500, 9000]
+  curtain_walls:  # surveyed（Phase 5：南侧竖挺系东西两端簇 5+6 @Y-335 + 2 游离，
+    #   原 F2(5000,9500,11) 均布虚构删除；南排 rotation 180；135 系源图外残留复刻；
+    #   MULL-02 缝柱 7 台补入 CW3；MQ1/MQ2 系东西簇幕墙编号见 SUP-TAG）
+    - id: CW1
+      kind: mullion_row
+      block: A-CUR-MULL-01
+      instances:
+        - {at: [1500, -335], scale: [-1, 1], rotation: 180}
+        - {at: [3000, -335], scale: [-1, 1], rotation: 180}
+        - {at: [4500, -335], scale: [-1, 1], rotation: 180}
+        - {at: [6000, -335], scale: [-1, 1], rotation: 180}
+        - {at: [7467.5, -335], scale: [-1, 1], rotation: 180}
+        - {at: [82532.5, -335], scale: [-1, 1], rotation: 180}
+        - {at: [84000, -335], scale: [-1, 1], rotation: 180}
+        - {at: [85500, -335], scale: [-1, 1], rotation: 180}
+        - {at: [87000, -335], scale: [-1, 1], rotation: 180}
+        - {at: [88500, -335], scale: [-1, 1], rotation: 180}
+        - {at: [89967.5, -335], scale: [-1, 1], rotation: 180}
+        - {at: [51550, 2367.5], scale: [1, 1], rotation: 270}
+        - {at: [-321.2, -321.2], scale: [-1, 1], rotation: 135}
+    - id: CW2
+      kind: entry
+      block: A-ENTRY-01
+      instances:
+        - {at: [7150, 0], scale: [1, 1]}
+        - {at: [107150, 0], scale: [1, 1]}
+    - id: CW3
+      kind: mullion_row
+      block: A-CUR-MULL-02
+      instances:  # surveyed 伸缩缝缝柱 7 台（rot0）
+        - {at: [51517.5, 9300], scale: [1, 1]}
+        - {at: [51682.5, 2400], scale: [1, 1]}
+        - {at: [51682.5, 9300], scale: [1, 1]}
+        - {at: [74667.5, 0], scale: [1, 1]}
+        - {at: [74667.5, 9300], scale: [1, 1]}
+        - {at: [74832.5, 0], scale: [1, 1]}
+        - {at: [74832.5, 9300], scale: [1, 1]}
+  finish_notes:  # user（6 条原文，Grill 按墙面归纳拼合经确认）
+    - text: 0.6mm厚750型闪银色压型钢板+预辊涂氟碳漆金属粉
+      applies_to: all
+    - text: 65mm宽厚闪银色彩钢板收边
+      applies_to: all
+    - text: 2.5mm厚深灰彩钢板收边RAL7024
+      applies_to: all
+    - text: 厚深灰色铝板边框，厚深灰色铝板合金扣盖（金属盖板、上下框）
+      applies_to: CW1
+    - text: 灰蓝色中空钢化LOW-E玻璃
+      applies_to: CW1
+    - text: 3mm厚深灰色铝单板
+      applies_to: all
+
+openings:
+  doors:  # surveyed（Phase 5：10 樘插入 (rot,scale) 源实测重算精确网，见 repair-closeout G8；
+    #   DFR-1 闭环：MQ1/MQ2 系东西端幕墙编号（归属 CW1-west/east），MD1824 系盥洗室隔墙 U 口编号，
+    #   3 编号按 SUP-TAG 画独立 TEXT（线洞口 schema 表达仍缺，后票扩展，Phase 5 不阻塞））
+    - mark: M1024
+      width_mm: 1000
+      block: A-DOR-01
+      instances:
+        - {at: [18500, 4350], mirror_x: false, mirror_y: true, rotation: 270, wall_ref: INTERIOR}
+        - {at: [21798.8, 5700], mirror_x: false, mirror_y: false, rotation: 0, wall_ref: INTERIOR}
+    - mark: NONE_1
+      width_mm: 1050
+      block: A-DOR-01
+      instances:
+        - {at: [25825, 3600], mirror_x: true, mirror_y: false, rotation: 0, wall_ref: INTERIOR}
+        - {at: [23225, 3600], mirror_x: true, mirror_y: false, rotation: 0, wall_ref: INTERIOR}
+        - {at: [29425, 3600], mirror_x: true, mirror_y: false, rotation: 0, wall_ref: INTERIOR}
+    - mark: M1524
+      width_mm: 1500
+      block: A-DOR-02
+      instances:
+        - {at: [15000, 2050], mirror_x: true, mirror_y: false, rotation: 90, wall_ref: INTERIOR}
+    - mark: MLC2442
+      width_mm: 2400
+      block: A-DOR-02
+      instances:
+        - {at: [2500, 9150], mirror_x: true, mirror_y: false, rotation: 0, wall_ref: W-N1}
+        - {at: [102500, 9150], mirror_x: true, mirror_y: false, rotation: 0, wall_ref: W-N1}
+    - mark: MLC2447
+      width_mm: 2400
+      block: A-DOR-02
+      instances:
+        - {at: [63000, 5700], mirror_x: false, mirror_y: true, rotation: 90, wall_ref: INTERIOR}
+        - {at: [73800, 5700], mirror_x: false, mirror_y: false, rotation: 90, wall_ref: INTERIOR}
+  windows:  # user（5 组 12 樘；BL1 百叶 E5 结构化：louver/NONE/paint_spec，R5b）
+    - mark: C1313
+      width_mm: 1300
+      kind: casement
+      block: A-WIN-01
+      instances:
+        - {at: [11250, 9150], rotation: 0, wall_ref: W-N1}
+        - {at: [17650, 9150], rotation: 0, wall_ref: W-N1}
+        - {at: [33750, 9150], rotation: 0, wall_ref: W-N1}
+        - {at: [41250, 9150], rotation: 0, wall_ref: W-N1}
+        - {at: [54750, 9150], rotation: 0, wall_ref: W-N1}
+    - mark: XC1313
+      width_mm: 1300
+      kind: casement
+      block: A-WIN-01
+      instances:
+        - {at: [26250, 9150], rotation: 0, wall_ref: W-N1}
+        - {at: [48000, 9150], rotation: 0, wall_ref: W-N1}
+    - mark: NONE_W1
+      width_mm: 1300
+      kind: casement
+      block: A-WIN-02
+      instances:
+        - {at: [17650, 8900], rotation: 180, wall_ref: W-N1}
+    - mark: MC1
+      width_mm: 1300
+      kind: curtain_window
+      block: A-WIN-03
+      instances:  # surveyed 后立面 3 樘实测（原 F2(20000,30000,3) 均布虚构删除）
+        - {at: [49700.2, 1100], rotation: 0, wall_ref: FACADE}
+        - {at: [56450.1, 1100], rotation: 0, wall_ref: FACADE}
+        - {at: [63200.1, 1100], rotation: 0, wall_ref: FACADE}
+    - mark: BL1  # surveyed 后立面百叶实测洞口中心（外框 86700–88000 × 3149.9–3549.9；原 10~11 轴换算虚构删除）
+      width_mm: 1300
+      kind: louver
+      block: NONE
+      paint_spec: {pattern: ANSI32, scale: 20}  # surveyed（源 A-百叶 ANSI32 s20 实测值）
+      instances:
+        - {at: [87350, 3349.9], rotation: 0, wall_ref: FACADE}
+  label_rule:
+    style: _TCH_WINDOW
+    height: 446.25
+    placement: above_opening_centered
+    offset_mm: 390  # D11（源 3 处众数 390，编号基线至洞口上沿）
+
+roof_drainage:
+  roof_type: inaccessible  # user（不上人屋面）
+  slopes:  # user（19 对逐条报：5% 竖三角 ×9 + 0.5% 横三角 ×10）
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [78687, 3081]}
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [10700, 3081]}
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [26103, 3081]}
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [41130, 3081]}
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [92975, 3081]}
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [59055, 1447]}
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [70032, 1447]}
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [59055, 7036]}
+    - {value_percent: 5, triangle_orientation: vertical, label_at: [70032, 7036]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [10629, 8915]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [2682, 8915]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [41529, 8938]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [33582, 8938]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [55393, 4664]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [70282, 4664]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [86529, 8938]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [78582, 8938]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [101889, 8938]}
+    - {value_percent: 0.5, triangle_orientation: horizontal, label_at: [93942, 8938]}
+  drains:  # user（6 处逐条报；镜像 F4 奇偶交错经确认）
+    - {id: RD1, at: [7150, 8750], mirror_y: false}
+    - {id: RD2, at: [37200, 8750], mirror_y: true}
+    - {id: RD3, at: [82850, 8750], mirror_y: false}
+    - {id: RD4, at: [97850, 8750], mirror_y: true}
+    - {id: RD5, at: [52100, 4500], mirror_y: false}
+    - {id: RD6, at: [74375, 4500], mirror_y: true}
+  downspouts:  # user（3 根，随前 3 处雨水斗）
+    - {id: DP1, at: [7150, 8750]}
+    - {id: DP2, at: [37200, 8750]}
+    - {id: DP3, at: [82850, 8750]}
+  overflows:  # surveyed（Phase 5：后立面基部 22 圆 r75 实测，19 处 y299.9 + 3 处 y74.8（贴地）；
+    #   原 F2(2500,4750,22)@y4900 檐口均布虚构删除；洞径 150 保持 D8）
+    - {id: OF1, at: [6750.3, 74.8], diameter_mm: 150}
+    - {id: OF2, at: [8300.1, 299.9], diameter_mm: 150}
+    - {id: OF3, at: [9600.1, 299.9], diameter_mm: 150}
+    - {id: OF4, at: [15800.1, 299.9], diameter_mm: 150}
+    - {id: OF5, at: [17100.1, 299.9], diameter_mm: 150}
+    - {id: OF6, at: [20400.1, 299.9], diameter_mm: 150}
+    - {id: OF7, at: [21700.1, 299.9], diameter_mm: 150}
+    - {id: OF8, at: [46540.2, 299.9], diameter_mm: 150}
+    - {id: OF9, at: [54490.2, 299.9], diameter_mm: 150}
+    - {id: OF10, at: [59700.3, 74.8], diameter_mm: 150}
+    - {id: OF11, at: [60529.9, 299.9], diameter_mm: 150}
+    - {id: OF12, at: [61779.9, 299.9], diameter_mm: 150}
+    - {id: OF13, at: [65710.0, 299.9], diameter_mm: 150}
+    - {id: OF14, at: [66960.0, 299.9], diameter_mm: 150}
+    - {id: OF15, at: [75400.1, 299.9], diameter_mm: 150}
+    - {id: OF16, at: [76850.1, 299.9], diameter_mm: 150}
+    - {id: OF17, at: [80400.1, 299.9], diameter_mm: 150}
+    - {id: OF18, at: [93580.1, 299.9], diameter_mm: 150}
+    - {id: OF19, at: [94830.1, 299.9], diameter_mm: 150}
+    - {id: OF20, at: [96030.1, 299.9], diameter_mm: 150}
+    - {id: OF21, at: [97280.1, 299.9], diameter_mm: 150}
+    - {id: OF22, at: [98250.3, 74.8], diameter_mm: 150}
+  gutters:  # surveyed（Phase 5 屋面沟真相：南沟源中无（删 G1）；北沟仅东西两段（缝处断开）；
+    #   中区内天沟（y4250/4750，斗 y4500 居中）补 M1；D10 沟宽 500 保持）
+    - {id: G2W, along: north, from_mm: 0, to_mm: 51250, width_mm: 500}
+    - {id: G2E, along: north, from_mm: 75100, to_mm: 105000, width_mm: 500}
+    - {id: M1, along: center, center_mm: 4500, from_mm: 51750, to_mm: 74700, width_mm: 500}
+
+equipment_annotations:
+  hvac_outdoor_units:  # surveyed（Phase 5：19 台成对非均布实测，原双排 F2 均布虚构删除；
+    #   北排 6 台 rotation 180；mirror_x 按源逐台；垫座规则见 mapping §6.5）
+    - {at: [7570.2, 9668.4], mirror_x: false}
+    - {at: [8890.1, 9668.4], mirror_x: false}
+    - {at: [10229.9, 9668.4], mirror_x: true}
+    - {at: [11549.8, 9668.4], mirror_x: true}
+    - {at: [24497.2, 9668.4], mirror_x: false}
+    - {at: [28057.2, 9668.4], mirror_x: false}
+    - {at: [29377.2, 9668.4], mirror_x: false}
+    - {at: [38119.8, 9668.4], mirror_x: true}
+    - {at: [39439.8, 9668.4], mirror_x: true}
+    - {at: [43068.0, 9668.4], mirror_x: false}
+    - {at: [44390.4, 9668.4], mirror_x: false}
+    - {at: [50430.2, 9668.4], mirror_x: false}
+    - {at: [58380.2, 9668.4], mirror_x: false}
+    - {at: [83198.2, 9881.4], mirror_x: true, rotation: 180}
+    - {at: [84520.4, 9881.4], mirror_x: true, rotation: 180}
+    - {at: [87979.9, 9881.4], mirror_x: false, rotation: 180}
+    - {at: [89302.2, 9881.4], mirror_x: false, rotation: 180}
+    - {at: [95479.9, 9881.4], mirror_x: false, rotation: 180}
+    - {at: [96802.2, 9881.4], mirror_x: false, rotation: 180}
+  hvac_pipes:  # surveyed（Phase 5：19 条墙 stub 实测（起止 verbatim），原 F3 随外机虚构删除；
+    #   管位与外机不同 x（±60~220 偏）且顶端不接机；24600/28150/29600 三管穿墙配套管 X 矩见 SUP-SLEEVE）
+    - {from: [7720, 8979.9], to: [7720, 9588.4]}
+    - {from: [8970, 8979.9], to: [8970, 9573.4]}
+    - {from: [10170, 8979.9], to: [10170, 9573.4]}
+    - {from: [11420, 8979.9], to: [11420, 9588.4]}
+    - {from: [24600, 9573.4], to: [24600, 8840.1]}
+    - {from: [28150, 9573.4], to: [28150, 8840.1]}
+    - {from: [29600, 9588.4], to: [29600, 8840.1]}
+    - {from: [38040.1, 8979.9], to: [38040.1, 9573.4]}
+    - {from: [39290.1, 8979.9], to: [39290.1, 9588.4]}
+    - {from: [43220.2, 8979.9], to: [43220.2, 9588.4]}
+    - {from: [44470.2, 8979.9], to: [44470.2, 9588.4]}
+    - {from: [50509.9, 8929.9], to: [50509.9, 9588.4]}
+    - {from: [58459.9, 8929.9], to: [58459.9, 9588.4]}
+    - {from: [83300, 9591.4], to: [83300, 8982.9]}
+    - {from: [84600, 9591.4], to: [84600, 8997.9]}
+    - {from: [87900, 9591.4], to: [87900, 8997.9]}
+    - {from: [89200, 9591.4], to: [89200, 8982.9]}
+    - {from: [95400, 9591.4], to: [95400, 8997.9]}
+    - {from: [96700, 9591.4], to: [96700, 8982.9]}
+  plumbing_fixtures:  # surveyed（Phase 5：24 台插入 (rot,scale) 源实测重算；FIXT-01 列内统一（x16600 全 rot270 [-600,-600]，
+    #   x20100 全 rot90 [600,-600]），原 F4 交错虚构删除；F02/F07/G3 中点 +25 披露保持；PENDING 0）
+    - {block: A-FIXT-01, at: [16600, 8150], scale: [-600, -600], rotation: 270}
+    - {block: A-FIXT-01, at: [16600, 6950], scale: [-600, -600], rotation: 270}
+    - {block: A-FIXT-01, at: [16600, 5750], scale: [-600, -600], rotation: 270}
+    - {block: A-FIXT-01, at: [16600, 4550], scale: [-600, -600], rotation: 270}
+    - {block: A-FIXT-01, at: [20100, 8300], scale: [600, -600], rotation: 90}
+    - {block: A-FIXT-01, at: [20100, 7400], scale: [600, -600], rotation: 90}
+    - {block: A-FIXT-01, at: [20100, 6400], scale: [600, -600], rotation: 90}
+    - {block: A-FIXT-06, at: [18600, 8500], scale: [-1, 1], rotation: 90}
+    # calc F2(4349.4,1200,3) G1 西列蹲位 x=15350（首末实测 .35 取 1 位，舍入 0.05；源 rot90）
+    - {block: A-FIXT-02, at: [15350, 4349.4], scale: [1, 1], rotation: 90}
+    - {block: A-FIXT-02, at: [15350, 5549.4], scale: [1, 1], rotation: 90}
+    - {block: A-FIXT-02, at: [15350, 6749.4], scale: [1, 1], rotation: 90}
+    # calc F2(19148.4,700,3) G2 盥洗小便排 y=5580（首末实测 .37 取 1 位，舍入 0.03）
+    - {block: A-FIXT-05, at: [19148.4, 5580], scale: [1, 1]}
+    - {block: A-FIXT-05, at: [19848.4, 5580], scale: [1, 1]}
+    - {block: A-FIXT-05, at: [20548.4, 5580], scale: [1, 1]}
+    # calc F2(6250,925,3) G3 中列蹲位 x=18400（首末实测；中点 calc 7175 与源 7150 差 +25，见 survey §3；源 rot270）
+    - {block: A-FIXT-07, at: [18400, 6250], scale: [1, 1], rotation: 270}
+    - {block: A-FIXT-07, at: [18400, 7175], scale: [1, 1], rotation: 270}
+    - {block: A-FIXT-07, at: [18400, 8100], scale: [1, 1], rotation: 270}
+    # surveyed 实测单点 7 台（无均布结构，与上 9 台 calc 均布位区分；来源见 fixtures-f2-survey.md §2/§4）
+    - {block: A-FIXT-02, at: [18850, 6299.4], scale: [1, 1], rotation: 90}  # surveyed 地面.dxf/建-洁具/$plan$00002878（东单台，量取 6299.35 取 1 位；源 rot90）
+    - {block: A-FIXT-03, at: [15100, 7900], scale: [-1, -1]}  # surveyed 地面.dxf/建-洁具/$plan$00002826（西列顶格；源 rot0）
+    - {block: A-FIXT-03, at: [18600, 7300], scale: [-1, -1]}  # surveyed 地面.dxf/建-洁具/$plan$00002826（东区；源 rot180 [1,1]，等价网 rot0 [-1,-1]）
+    - {block: A-FIXT-04, at: [32500, 4873.7], scale: [0.8, 0.8], rotation: 270}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（车间二管井孤台，量取 4873.67 取 1 位；源 rot270）
+    - {block: A-FIXT-04, at: [20300, 8650], scale: [-1, 1]}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（东顶；源 rot180）
+    - {block: A-FIXT-04, at: [19850, 5075], scale: [0.8, 0.8], rotation: 270}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（盥洗区；源 rot270）
+    - {block: A-FIXT-04, at: [18300, 8500], scale: [-1, 1]}  # surveyed 地面.dxf/建-洁具/JC$lvtry$00000171（中顶；源 rot180）
+  fire_equipment: []  # user（无）
+  reserved_holes:  # surveyed（Phase 5：源 C 墙无 6 均布留洞，原 F2(10000,17000,6) 虚构删除；
+    #   真实洞口仅 3 穿墙套管 X 矩（24600/28150/29600，150×400）见 SUP-SLEEVE 补充表；
+    #   DFR-2 闭环方式变更：非"等用户定尺寸"，系"源无此物"删表（见 repair-closeout G4））
+    []
+  site:
+    apron_width_mm: 800  # surveyed（Phase 5：散水四边均宽 800 实测：南 -300→-1100、北 9300→10100、东 105300→106100、西 -300→-1100；DFR-3 闭环）
+    ground_line: true  # D9
+    steps:  # user（后立面台阶 1 条；地面图无表达，后立面按 SUP-STAIR 画 100100.4–104900.5 @y0）
+      - {at: [102500, 0]}
+  title_rule:
+    main_height: 1050
+    scale_height: 750
+    axis_range_note: 1~18  # user
+  general_notes:  # user（4 条原文抄录；E5：百叶已回 windows 结构化，不再放注记）
+    - text: 与道路顺坡连接
+      sheet: ground-floor-plan
+    - text: 水泥找平层平整度正负差相加小于20mm
+      sheet: ground-floor-plan
+    - text: LOGO及背后骨架由总包单位二次深化
+      sheet: front-elevation
+    - text: 具体位置由业主确定后再施工
+      sheet: front-elevation

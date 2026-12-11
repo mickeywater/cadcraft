@@ -1,0 +1,9 @@
+drawing: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p4-avoid-evidence/dxf/p4-out.dxf | entities-layers: 16
+[D2] PASS — skipped=0, readNotes=[]
+[D1] PASS — 310实体全在标准图层（16层）
+[D4] PASS — 含 _TCH_ARCH&&150（scale=1:150）
+[D3] PASS — 轴号覆盖（23个期望全命中，图面23个，sheet=roof-plan）
+[D5] WARN — 文本碰撞56处（render 前清零，句柄见下）：['text-text 3D61:M1024 × 3DE2:车间a', 'text-text 3D67:C1313 × 3DFE:10%%%', 'text-text 3DE8:男卫 × 3DE9:女卫', 'text-text 3DE8:男卫 × 3DEA:盥洗室', 'text-text 3DE9:女卫 × 3DEA:盥洗室', 'text-text 3E1A:功能辅房 × 3E1A:屋面平面图', 'text-axis 3D61:M1024 × A-AXIS:3CE8', 'text-axis 3D62:M1524 × A-AXIS:3CE7'] …还有48处
+[C3] NEEDS-REVIEW — GB/T 50001 命中21行；人工比对清单：字高/线型/标注样式，引用条款号。证据：L5022:| 序号 图纸名称 | 图号  | 版本号  | 出图日期 | 图幅 备注 | | L28:- [[#4 图线]] | L92:| 格与图纸编排顺序;         | 4. 图线;       | 5. 字体; 6. 比例;    | 7. 符号;   | | L134:图线................................…….........…................... | …图线还有21行 | L29:- [[#5 字体]]
+[C3] NEEDS-REVIEW — GB/T 50104 命中19行；人工比对清单：字高/线型/标注样式，引用条款号。证据：L149:4 1 平面图 (25) | L214:图2.1.1-1 平面图图线宽度选用示例 | L269:2.平面图中的起重机(吊车)轮廓线 | …平面图还有32行 | L242:2. 建筑立面图或室内立面图的外轮 | L408:双面开|                     3. 立面图中,开启线实线为外开，
+RESULT: PASS

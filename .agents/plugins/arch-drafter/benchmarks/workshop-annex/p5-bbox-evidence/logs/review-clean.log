@@ -1,0 +1,9 @@
+drawing: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p5-bbox-evidence/dxf/p5-clean.dxf | entities-layers: 2
+[D2] PASS — skipped=0, readNotes=[]
+[D1] PASS — 3实体全在标准图层（2层）
+[D4] PASS — 含 _TCH_ARCH&&150（scale=1:150）
+[D3] SKIP-待输入 — 缺 --spec，不判分
+[D5] PASS — 2文本零碰撞（轴线1段，图元框0个）
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50001（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50104（见 library/README.md §1 投放），本项跳过，基础校核继续。
+RESULT: PASS

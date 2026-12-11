@@ -24,7 +24,7 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 1. 跑 `skills/arch-grill/validate_spec.py <spec>`；`RESULT: FAIL` 即停，不画图。
 2. 跑 `skills/arch-draw/build_anchor.py <spec> --out anchor.json`；`ANCHOR: FAIL` 即停。
-   锚点表是 Step 2 唯一的坐标来源：轴网、标高、洞口、沟中心线、F2 展开点全部取自该表，
+   锚点表是 Step 2 唯一的坐标来源：轴网、标高、洞口、沟中心线、F2 展开点、避让气泡（A6）全部取自该表，
    绘图 agent 不得另行心算坐标（防 6 图漂移）。
 3. 跑 `skills/arch-review/review_spec.py <spec>`（画前参数校对）；`BLOCKED` 即停。
 4. 通过标准：三脚本全 PASS（WARN/SKIP 须入运行记录）；`anchor.json` 已落盘。
@@ -35,13 +35,13 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 | 段 | 内容 | 主图层 | 画法 |
 |---|---|---|---|
-| S1 | 轴网（通长线 + 气泡连线 + 轴号） | A-AXIS / A-AXIS-NUM | mapping §6.1；缺号按原样不补；气泡中心/连线跨度按 SUP-AXIS；后立面轴号按镜像公式 |
+| S1 | 轴网（通长线 + 气泡连线 + 轴号） | A-AXIS / A-AXIS-NUM | mapping §6.1；缺号按原样不补；气泡中心/连线取 anchor `axes.bubbles`（P4 密集<1440 自动错位+走廊折线，零碰撞）；验收 SUP-AXIS quirks（9/10/12/13 无线等）仍按 SUP 表 verbatim；后立面轴号按镜像公式 |
 | S2 | 柱墙幕墙（钢柱矩形 + _FZH + 墙分段 + 竖挺/入口） | S-COLS / A-WALL / A-CURT | mapping §6.2–6.3/§6.5；钢柱矩形/墙分段/封口按 SUP-COLS/SUP-WALLS/SUP-COLS-CAP；插入 rotation 按 spec(R8) |
 | S3 | 门窗洞口（插块 + 编号 + 遮罩） | A-DOOR / A-WIND / A-ANNO-SYMB | mapping §6.3；编号 `_TCH_WINDOW` 446.25，洞口上方居中，间距取 `label_rule.offset_mm`；FACADE/无 mark 不编号；MQ/MD 按 SUP-TAG；门洞无叉线；立面线套按 SUP-ELEV |
 | S4 | 填充保温（通用填充 + 岩棉/波浪 Hatch） | A-HATCH / A-INSL / A-WALL | mapping §6.2/§5.4；真图案缺失时只画精确边界、不套用任何近似图案（错图案≈编造）+ 运行记录声明待投放（见本 skill §.pat） |
 | S5 | 屋面排水/设备洁具（屋脊 + 沟斗管口 + VRF + 洁具） | A-ROOF / A-ROOF-DRAIN / A-EQPM / A-FIXT | mapping §6.4/§6.5；沟画法见下；条带按 SUP-ROOF-STRIP；垫座 local 规则；隔断线按 SUP-FIXT-LINES |
-| S6 | 尺寸/标高/轴号/文字（标注 + 标高 + 房名 + 说明） | A-ANNO-* | mapping §6.6；样式 `_TCH_ARCH&&150`，字高三档；坐标按 SUP-DIMS/SUP-ANNO/SUP-ROOM |
-| S7 | 图框图签 + 室外地坪/散水/看线/台阶 | A-FRAM / A-SITE | mapping §6.6；散水/坡道/台阶按 SUP-SITE；Y 偏移按 SUP-OFFSET |
+| S6 | 尺寸/标高/轴号/文字（标注 + 标高 + 房名 + 说明） | A-ANNO-* | mapping §6.6；样式按 `drawing_scale` 取族内对应项（P3，画前 `dimstyle.current` 切换），字高三档；坐标按 SUP-DIMS/SUP-ANNO/SUP-ROOM |
+| S7 | 图框图签 + 室外地坪/散水/看线/台阶 | A-FRAM / A-SITE | mapping §6.6；图框 `insert A-FRAM-STD {PROJECT,TITLE,SCALE}`（P3）；散水/坡道/台阶按 SUP-SITE；Y 偏移按 SUP-OFFSET |
 
 排水沟画法（L1 闭环，源双处实测）：沟 = 500mm 宽带（中心线 = 雨水斗连线），
 檐沟以内侧新建线 + 外侧借墙线为界，内天沟以双侧新建线为界；雨水斗居中心线；
@@ -50,22 +50,25 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 `along: center` 内天沟中心线取 anchor 表 `center_mm`（R7，本版仅 X 向）。
 斗不在沟段沿墙向范围内 → 停并挂审（A4-orphan 类问题，见拦截表）。
 
-### Step 3 高密度规律图元 MCP `script` 批量
+### Step 3 高密度规律图元批量编译（`batch_draw.py`，P1）
 
-以下图元必须拼成 `script` 一次批量执行，禁止逐条手敲坐标：
+以下图元必须经 `batch_draw.py` 编译为单次 `run` 批量执行，禁止逐条手敲坐标：
 轴网通长线、幕墙竖挺排、F2 均布洞口/洁具/VRF/留洞/溢流口、坡度三角组、冷媒管组。
+用法：`batch_draw.py <spec> --anchor anchor.json --out out.cmds.jsonl [--sheet <图名>] --template template.dxf --save out.dxf --run`
+（单次 `cadcraft-cli run` 含 N 条 `--cmd` 计 1 次调用；同场景 232 实体实测 1 次，≤10 通过）。
 批量文本由 anchor 表坐标机械生成；执行后核对生成数 == 锚点项数（inspect 计数），
-差一即停查（多为 script 截断或坐标串行）。script 以最后一个输入值结尾，
-末尾不加多余空行（空行 = 回车，会重复上一个命令导致悬挂提示）。
+差一即停查（多为截断或坐标串行）。`--format scr` 另产无挂起 `.scr`（每 LINE 以空行退出，
+末尾无多余空行；`circle` 等单步命令不加空行，见 Memory §3.1）。`pline` 一律显式 `width`
+（隔墙 `0`，地坪宽线 `100`）。
 
 ### Step 4 联动 arch-review 边画边校（4 个检查点）
 
 | 检查点 | 覆盖段 | 联动动作 |
 |---|---|---|
-| CP1 | S1+S2 | `inspect_drawing` + `render` 目检 + `review_drawing.py`（带 `--spec --sheet <英文图名>`） |
-| CP2 | +S3+S4 | 同上 |
-| CP3 | +S5 | 同上 |
-| CP4 | +S6+S7（终图） | 同上 + Render 自检表 R1–R6（arch-review SKILL §2） |
+| CP1 | S1+S2 | `review_drawing.py`（D5 预检先行，WARN 清零） + `inspect_drawing` + `render` 目检（带 `--spec --sheet <英文图名>`） |
+| CP2 | +S3+S4 | 同上（D5 先行） |
+| CP3 | +S5 | 同上（D5 先行） |
+| CP4 | +S6+S7（终图） | 同上（D5 先行） + Render 自检表 R1–R6（arch-review SKILL §2） |
 
 任一检查点 `FAIL`/`BLOCKED`（或 Render 任一项不通过）→ 停手修图，复验通过后才画下一段；
 修图只改问题实体，不得重画已过段（防回归）。
@@ -112,8 +115,11 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 ## 自带脚本（随 skill 进版本）
 
-- `build_anchor.py <spec> [--out anchor.json]`：P0 结构校验 + A1–A5 锚点归并/F2 复算/落沟检查；
+- `build_anchor.py <spec> [--out anchor.json]`：P0 结构校验 + A1–A6 锚点归并/F2 复算/落沟检查/自动避让（P4：密集轴错位+注释 bbox）；
   输出 `ANCHOR: PASS/FAIL`，退出码 0/1/2。详见 `--help`。
+- `batch_draw.py <spec> --anchor anchor.json --out out.cmds.jsonl [--sheet <图名>] [--template template.dxf] [--save out.dxf] [--run]`：
+  P1 批量编译器，spec+anchor → 单次 run 的 `--cmd` JSON 行（或无挂起 `.scr`），覆盖轴网/_AXISO/_FZH/双线墙/标注文字（pline 显式 width）；
+  输出 `BATCH: PASS/FAIL`（`--run` 时附 `RUN: PASS 1 次调用`），退出码 0/1/2。详见 `--help`。
 - `gate1.py <drawing.dxf>`：G1 零杂层 + G2 零跳过 + G3 标注样式 + G4 图层属性；
   输出 `GATE1: PASS/FAIL`，退出码 0/1/2。详见 `--help`。
 - `.tmp/` 只留运行痕迹（anchor.json 副本、log、png），不放脚本。
@@ -137,11 +143,12 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 ## 覆盖面（画什么 / 不画什么 + 判定方法）
 
-画（prompt-schema v0.4.0 七域内 + mapping 有画法）：
+画（prompt-schema v0.5.0 七域内 + mapping 有画法）：
 单栋单层工业建筑——轴网/标高/房间/外墙+保温/隔墙/幕墙（§4 四块）/
-门窗（有块洞口 + 百叶 `paint_spec`）/屋面坡度 + 斗/管/口/直线沟（含 center 内天沟）/
-VRF + 冷媒管/洁具（七块）/留洞/散水地坪/图题注记；图元限 24 层/21 块/
-ZYWK + 446.25/`_TCH_ARCH&&150`/引擎内置填充；插入 rotation 按 spec（R8）。
+门窗（有块洞口 + 百叶 `paint_spec`）/屋面坡度（triangle 三角 + leader 箭线，P2）+ 斗/管/口/直线沟（含 center 内天沟）/
+VRF + 冷媒管/洁具（七块）/留洞/散水地坪/图题注记；图元限 24 层/22 块（P3 加 A-FRAM-STD）/
+ZYWK + 446.25/标注族 `_TCH_ARCH&&50/100/150/200`（按 scale 取项，P3）/引擎内置填充；插入 rotation 按 spec（R8）。
+多层 `floors[]` 与分区 `roof_zones[]` 为 P2 骨架：收敛建模，绘图暂按单层+默认区执行（多层几何后票），不记"未覆盖项"。
 
 不画（超覆盖面 → 运行记录"未覆盖项"，逐条记理由，不硬画）：
 多层/曲面/斜轴网/异形沟（只画直线沟）/线画洞口编号（DFR-1 类无块洞口，
@@ -151,7 +158,7 @@ ZYWK + 446.25/`_TCH_ARCH&&150`/引擎内置填充；插入 rotation 按 spec（R
 
 判定方法（脚本优先，检查表兜底）：
 1. `validate_spec.py` 报 R4"未定义字段" → 超面（机判）。
-2. 块名未命中 template 21 块 → R5 拦截 → 超面（机判）。
+2. 块名未命中 template 22 块 → R5 拦截 → 超面（机判）。
 3. 上两条皆过但 mapping §6 无画法 → 人工三问（prompt 有字段？mapping 有块？
    §6 有画法？任一无 → 未覆盖项，记哪一问挂住）。
 

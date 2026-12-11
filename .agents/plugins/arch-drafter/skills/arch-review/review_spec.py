@@ -103,7 +103,7 @@ def main():
     big = [(nums[k]["id"], nums[k + 1]["id"], s) for k, s in enumerate(spans) if s > 30000]
     rec("B7", "FAIL" if big else "PASS",
         f"轴跨超30000mm：{big}" if big else f"最大轴跨{max(spans)}mm")
-    # B8 房间包络轴引用
+    # B8 房间包络轴引用 + P2 roof_zones bounds（R9）
     nids = {a["id"] for a in nums}
     lids = {a["id"] for a in lets}
     bad8 = []
@@ -115,13 +115,30 @@ def main():
         for k in ("from_lettered_axis", "to_lettered_axis"):
             if b[k] not in lids:
                 bad8.append(f"rooms[{j}].{k}={b[k]!r}")
+    for j, z in enumerate(spec["roof_drainage"].get("roof_zones", []) or []):
+        b = z.get("bounds") or None
+        if not b:
+            continue
+        for k in ("from_numbered_axis", "to_numbered_axis"):
+            if b.get(k) not in nids:
+                bad8.append(f"roof_zones[{j}].{k}={b.get(k)!r}")
+        for k in ("from_lettered_axis", "to_lettered_axis"):
+            if b.get(k) not in lids:
+                bad8.append(f"roof_zones[{j}].{k}={b.get(k)!r}")
     rec("B8", "FAIL" if bad8 else "PASS",
-        f"未命中轴表：{bad8}" if bad8 else "房间包络轴引用全命中")
-    # B9/B10 坡度
+        f"未命中轴表：{bad8}" if bad8 else "房间/分区包络轴引用全命中")
+    # B9/B10 坡度（P2 R10：triangle 配对，leader 只判范围）
     pair = {5: "vertical", 0.5: "horizontal"}
     bad9, warn9 = [], []
     for j, sl in enumerate(spec["roof_drainage"].get("slopes", []) or []):
-        v, o = sl["value_percent"], sl["triangle_orientation"]
+        v = sl["value_percent"]
+        st = sl.get("style", "triangle")
+        if st == "leader":
+            continue  # leader 箭线坡度不判三角配对（10/2/1 常规值），只判 B10 范围
+        o = sl.get("triangle_orientation")
+        if not o:
+            bad9.append(f"slopes[{j}] style=triangle 但缺 triangle_orientation（R10）")
+            continue
         if v in pair and o != pair[v]:
             bad9.append(f"slopes[{j}] {v}%配{o}（应为{pair[v]}）")
         elif v not in pair:
@@ -252,7 +269,13 @@ def main():
         return "NEEDS-REVIEW", "fixture 不支持该项，转人工"
 
     tierc = ["C1", "C2", "C4", "C5", "C6"]
+    waiver = ((spec.get("openings", {}) or {}).get("r6_waiver") or "").strip()
     for cid in tierc:
+        # P6：0 门窗豁免时 C1 转 SKIP-豁免（不输冗长疏散门证据），提示关联楼层复核
+        if cid == "C1" and waiver:
+            rec(cid, "SKIP-豁免",
+                f"0 门窗豁免（{waiver}），C1 跳过疏散门校核；请关联楼层复核疏散（见运行记录，P6）。")
+            continue
         slot = by_check.get(cid)
         if slot is None:
             rec(cid, "SKIP-待规范", "index 无此槽位")

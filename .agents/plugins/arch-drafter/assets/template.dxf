@@ -93,7 +93,7 @@ Standard
   9
 $CLAYER
   8
-0
+A-FRAM
   9
 $CELTYPE
   6
@@ -499,7 +499,7 @@ $DIMJOGANG
   9
 $HANDSEED
   5
-4E12
+4E26
   0
 ENDSEC
   0
@@ -2085,7 +2085,7 @@ TABLE
   2
 VPORT
   5
-4D23
+4D2E
 330
 0
 100
@@ -2095,9 +2095,9 @@ AcDbSymbolTable
   0
 VPORT
   5
-4D24
+4D2F
 330
-4D23
+4D2E
 100
 AcDbSymbolTableRecord
 100
@@ -2189,7 +2189,7 @@ TABLE
   2
 LTYPE
   5
-4D25
+4D30
 330
 0
 100
@@ -2199,9 +2199,9 @@ AcDbSymbolTable
   0
 LTYPE
   5
-4D26
+4D31
 330
-4D25
+4D30
 100
 AcDbSymbolTableRecord
 100
@@ -2221,9 +2221,9 @@ ByBlock
   0
 LTYPE
   5
-4D27
+4D32
 330
-4D25
+4D30
 100
 AcDbSymbolTableRecord
 100
@@ -2243,9 +2243,9 @@ ByLayer
   0
 LTYPE
   5
-4D28
+4D33
 330
-4D25
+4D30
 100
 AcDbSymbolTableRecord
 100
@@ -2265,9 +2265,9 @@ Solid line
   0
 LTYPE
   5
-4D29
+4D34
 330
-4D25
+4D30
 100
 AcDbSymbolTableRecord
 100
@@ -2295,9 +2295,9 @@ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __
   0
 LTYPE
   5
-4D2A
+4D35
 330
-4D25
+4D30
 100
 AcDbSymbolTableRecord
 100
@@ -2333,9 +2333,9 @@ ____ . ____ . ____ . ____ . ____ . ____ . ____
   0
 LTYPE
   5
-4D2B
+4D36
 330
-4D25
+4D30
 100
 AcDbSymbolTableRecord
 100
@@ -2363,7 +2363,7 @@ TG_Y
  75
 0
 340
-4D4B
+4D56
  46
 0.1
  50
@@ -2381,9 +2381,9 @@ Y
   0
 LTYPE
   5
-4D2C
+4D37
 330
-4D25
+4D30
 100
 AcDbSymbolTableRecord
 100
@@ -2423,11 +2423,11 @@ TABLE
   2
 LAYER
   5
-4D2D
+4D38
 102
 {ACAD_XDICTIONARY
 360
-4D8C
+4DA0
 102
 }
 330
@@ -2439,15 +2439,15 @@ AcDbSymbolTable
   0
 LAYER
   5
-4D2E
+4D39
 102
 {ACAD_XDICTIONARY
 360
-4D8D
+4DA1
 102
 }
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2463,9 +2463,9 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
 347
-4D9E
+4DB2
 1001
 _LayerManage
 1070
@@ -2477,9 +2477,9 @@ _LayerManage
   0
 LAYER
   5
-4D2F
+4D3A
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2497,9 +2497,9 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
 347
-4D9E
+4DB2
 1001
 _LayerManage
 1070
@@ -2511,9 +2511,9 @@ _LayerManage
   0
 LAYER
   5
-4D30
+4D3B
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2529,13 +2529,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D31
+4D3C
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2551,13 +2551,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D32
+4D3D
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2573,13 +2573,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D33
+4D3E
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2595,13 +2595,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D34
+4D3F
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2617,13 +2617,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D35
+4D40
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2639,13 +2639,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D36
+4D41
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2661,13 +2661,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D37
+4D42
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2683,13 +2683,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D38
+4D43
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2705,13 +2705,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D39
+4D44
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2727,13 +2727,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D3A
+4D45
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2749,13 +2749,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D3B
+4D46
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2771,13 +2771,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D3C
+4D47
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2793,13 +2793,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D3D
+4D48
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2815,13 +2815,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D3E
+4D49
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2837,13 +2837,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D3F
+4D4A
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2859,13 +2859,13 @@ CENTER
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D40
+4D4B
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2881,13 +2881,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D41
+4D4C
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2903,13 +2903,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D42
+4D4D
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2925,13 +2925,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D43
+4D4E
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2947,13 +2947,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D44
+4D4F
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2969,13 +2969,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D45
+4D50
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -2991,13 +2991,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D46
+4D51
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -3013,13 +3013,13 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 LAYER
   5
-4D47
+4D52
 330
-4D2D
+4D38
 100
 AcDbSymbolTableRecord
 100
@@ -3035,7 +3035,7 @@ Continuous
 370
 -3
 390
-4D20
+4D2B
   0
 ENDTAB
   0
@@ -3043,7 +3043,7 @@ TABLE
   2
 STYLE
   5
-4D48
+4D53
 330
 0
 100
@@ -3053,9 +3053,9 @@ AcDbSymbolTable
   0
 STYLE
   5
-4D49
+4D54
 330
-4D48
+4D53
 100
 AcDbSymbolTableRecord
 100
@@ -3081,9 +3081,9 @@ gbcbig.shx
   0
 STYLE
   5
-4D4A
+4D55
 330
-4D48
+4D53
 100
 AcDbSymbolTableRecord
 100
@@ -3117,9 +3117,9 @@ _TCH
   0
 STYLE
   5
-4D4B
+4D56
 330
-4D48
+4D53
 100
 AcDbSymbolTableRecord
 100
@@ -3145,9 +3145,9 @@ TG_LINETYPE
   0
 STYLE
   5
-4D4C
+4D57
 330
-4D48
+4D53
 100
 AcDbSymbolTableRecord
 100
@@ -3181,9 +3181,9 @@ _TCH
   0
 STYLE
   5
-4D4D
+4D58
 330
-4D48
+4D53
 100
 AcDbSymbolTableRecord
 100
@@ -3217,9 +3217,9 @@ _TCH
   0
 STYLE
   5
-4D4E
+4D59
 330
-4D48
+4D53
 100
 AcDbSymbolTableRecord
 100
@@ -3253,9 +3253,9 @@ _TCH
   0
 STYLE
   5
-4D4F
+4D5A
 330
-4D48
+4D53
 100
 AcDbSymbolTableRecord
 100
@@ -3285,7 +3285,7 @@ TABLE
   2
 VIEW
   5
-4D50
+4D5B
 330
 0
 100
@@ -3299,7 +3299,7 @@ TABLE
   2
 UCS
   5
-4D51
+4D5C
 330
 0
 100
@@ -3313,7 +3313,7 @@ TABLE
   2
 APPID
   5
-4D52
+4D5D
 330
 0
 100
@@ -3323,9 +3323,9 @@ AcDbSymbolTable
   0
 APPID
   5
-4D53
+4D5E
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3337,9 +3337,9 @@ ACAD
   0
 APPID
   5
-4D54
+4D5F
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3351,9 +3351,9 @@ CADCRAFT
   0
 APPID
   5
-4D55
+4D60
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3365,9 +3365,9 @@ AcadAnnotative
   0
 APPID
   5
-4D56
+4D61
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3379,9 +3379,9 @@ AcCmTransparency
   0
 APPID
   5
-4D57
+4D62
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3393,9 +3393,9 @@ AcAecLayerStandard
   0
 APPID
   5
-4DF6
+4E0A
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3407,9 +3407,9 @@ AcadCodePageInfo
   0
 APPID
   5
-4DF7
+4E0B
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3421,9 +3421,9 @@ ACAD_DSTYLE_DIMJAG
   0
 APPID
   5
-4DF8
+4E0C
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3435,9 +3435,9 @@ ACAD_DSTYLE_DIMTALN
   0
 APPID
   5
-4DF9
+4E0D
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3449,9 +3449,9 @@ ACAD_MLEADERVER
   0
 APPID
   5
-4DFA
+4E0E
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3463,9 +3463,9 @@ ACAD_NAV_VCDISPLAY
   0
 APPID
   5
-4DFB
+4E0F
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3477,9 +3477,9 @@ ACAD_PSEXT
   0
 APPID
   5
-4DFC
+4E10
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3491,9 +3491,9 @@ AcDbBlockRepETag
   0
 APPID
   5
-4DFD
+4E11
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3505,9 +3505,9 @@ AcDbDynamicBlockGUID
   0
 APPID
   5
-4DFE
+4E12
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3519,9 +3519,9 @@ AEC_XDATA_BOUND_SPACE
   0
 APPID
   5
-4DFF
+4E13
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3533,9 +3533,9 @@ GradientColor1ACI
   0
 APPID
   5
-4E00
+4E14
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3547,9 +3547,9 @@ GradientColor2ACI
   0
 APPID
   5
-4E01
+4E15
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3561,9 +3561,9 @@ RAK
   0
 APPID
   5
-4E02
+4E16
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3575,9 +3575,9 @@ SANITARYDRAIN
   0
 APPID
   5
-4E03
+4E17
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3589,9 +3589,9 @@ SANITARYFEED
   0
 APPID
   5
-4E04
+4E18
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3603,9 +3603,9 @@ WTHICK
   0
 APPID
   5
-4E05
+4E19
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3617,9 +3617,9 @@ _APP2967
   0
 APPID
   5
-4E06
+4E1A
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3631,9 +3631,9 @@ _APP2968
   0
 APPID
   5
-4E07
+4E1B
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3645,9 +3645,9 @@ _APP2969
   0
 APPID
   5
-4E08
+4E1C
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3659,9 +3659,9 @@ _APP2970
   0
 APPID
   5
-4E09
+4E1D
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3673,9 +3673,9 @@ _APP2971
   0
 APPID
   5
-4E0A
+4E1E
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3687,9 +3687,9 @@ _APP2972
   0
 APPID
   5
-4E0B
+4E1F
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3701,9 +3701,9 @@ _APP2973
   0
 APPID
   5
-4E0C
+4E20
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3715,9 +3715,9 @@ _APP3201
   0
 APPID
   5
-4E0D
+4E21
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3729,9 +3729,9 @@ _APP802
   0
 APPID
   5
-4E0E
+4E22
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3743,9 +3743,9 @@ _APP803
   0
 APPID
   5
-4E0F
+4E23
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3757,9 +3757,9 @@ _APP804
   0
 APPID
   5
-4E10
+4E24
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3771,9 +3771,9 @@ _LayerManage
   0
 APPID
   5
-4E11
+4E25
 330
-4D52
+4D5D
 100
 AcDbSymbolTableRecord
 100
@@ -3789,13 +3789,13 @@ TABLE
   2
 DIMSTYLE
   5
-4D58
+4D63
 330
 0
 100
 AcDbSymbolTable
  70
-2
+9
 100
 AcDbDimStyleTable
  71
@@ -3803,9 +3803,9 @@ AcDbDimStyleTable
   0
 DIMSTYLE
 105
-4D59
+4D64
 330
-4D58
+4D63
 100
 AcDbSymbolTableRecord
 100
@@ -3899,9 +3899,9 @@ STANDARD
 285
 0
 340
-4D49
+4D54
 342
-4CF1
+4CFC
  49
 1.0
  50
@@ -3937,9 +3937,9 @@ STANDARD
   0
 DIMSTYLE
 105
-4D5A
+4D65
 330
-4D58
+4D63
 100
 AcDbSymbolTableRecord
 100
@@ -4033,9 +4033,947 @@ _TCH_ARCH&&150
 285
 0
 340
-4D4F
+4D5A
 342
-4CF1
+4CFC
+ 49
+1.0
+ 50
+0.7853981633974483
+ 79
+2
+ 90
+0
+145
+0.0
+172
+1
+174
+1
+175
+0
+279
+2
+281
+0
+282
+0
+283
+1
+289
+3
+290
+0
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+4D66
+330
+4D63
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+_TCH_ARCH&&50
+ 70
+0
+  3
+
+ 40
+1.0
+ 41
+50.0
+ 42
+150.0
+ 43
+0.0
+ 44
+125.0
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+175.0
+141
+0.09
+142
+0.0
+143
+25.4
+144
+1.0
+146
+1.0
+147
+50.0
+148
+0.0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+0
+170
+0
+171
+2
+176
+0
+177
+0
+178
+7
+179
+2
+271
+0
+272
+0
+273
+2
+275
+0
+276
+0
+277
+2
+278
+46
+280
+0
+284
+0
+285
+0
+340
+4D5A
+342
+4CFC
+ 49
+1.0
+ 50
+0.7853981633974483
+ 79
+2
+ 90
+0
+145
+0.0
+172
+1
+174
+1
+175
+0
+279
+2
+281
+0
+282
+0
+283
+1
+289
+3
+290
+0
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+4D67
+330
+4D63
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+_TCH_ARCH&&100
+ 70
+0
+  3
+
+ 40
+1.0
+ 41
+100.0
+ 42
+300.0
+ 43
+0.0
+ 44
+250.0
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+350.0
+141
+0.09
+142
+0.0
+143
+25.4
+144
+1.0
+146
+1.0
+147
+100.0
+148
+0.0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+0
+170
+0
+171
+2
+176
+0
+177
+0
+178
+7
+179
+2
+271
+0
+272
+0
+273
+2
+275
+0
+276
+0
+277
+2
+278
+46
+280
+0
+284
+0
+285
+0
+340
+4D5A
+342
+4CFC
+ 49
+1.0
+ 50
+0.7853981633974483
+ 79
+2
+ 90
+0
+145
+0.0
+172
+1
+174
+1
+175
+0
+279
+2
+281
+0
+282
+0
+283
+1
+289
+3
+290
+0
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+4D68
+330
+4D63
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+_TCH_ARCH&&200
+ 70
+0
+  3
+
+ 40
+1.0
+ 41
+200.0
+ 42
+600.0
+ 43
+0.0
+ 44
+500.0
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+700.0
+141
+0.09
+142
+0.0
+143
+25.4
+144
+1.0
+146
+1.0
+147
+200.0
+148
+0.0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+0
+170
+0
+171
+2
+176
+0
+177
+0
+178
+7
+179
+2
+271
+0
+272
+0
+273
+2
+275
+0
+276
+0
+277
+2
+278
+46
+280
+0
+284
+0
+285
+0
+340
+4D5A
+342
+4CFC
+ 49
+1.0
+ 50
+0.7853981633974483
+ 79
+2
+ 90
+0
+145
+0.0
+172
+1
+174
+1
+175
+0
+279
+2
+281
+0
+282
+0
+283
+1
+289
+3
+290
+0
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+4D69
+330
+4D63
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+_TCH_LEADER&&50
+ 70
+0
+  3
+
+ 40
+1.0
+ 41
+167.0
+ 42
+150.0
+ 43
+0.0
+ 44
+125.0
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+175.0
+141
+0.09
+142
+0.0
+143
+25.4
+144
+1.0
+146
+1.0
+147
+50.0
+148
+0.0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+0
+170
+0
+171
+2
+176
+0
+177
+0
+178
+7
+179
+2
+271
+0
+272
+0
+273
+2
+275
+0
+276
+0
+277
+2
+278
+46
+280
+0
+284
+0
+285
+0
+340
+4D5A
+342
+4CFC
+ 49
+1.0
+ 50
+0.7853981633974483
+ 79
+2
+ 90
+0
+145
+0.0
+172
+1
+174
+1
+175
+0
+279
+2
+281
+0
+282
+0
+283
+1
+289
+3
+290
+0
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+4D6A
+330
+4D63
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+_TCH_LEADER&&100
+ 70
+0
+  3
+
+ 40
+1.0
+ 41
+333.0
+ 42
+300.0
+ 43
+0.0
+ 44
+250.0
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+350.0
+141
+0.09
+142
+0.0
+143
+25.4
+144
+1.0
+146
+1.0
+147
+100.0
+148
+0.0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+0
+170
+0
+171
+2
+176
+0
+177
+0
+178
+7
+179
+2
+271
+0
+272
+0
+273
+2
+275
+0
+276
+0
+277
+2
+278
+46
+280
+0
+284
+0
+285
+0
+340
+4D5A
+342
+4CFC
+ 49
+1.0
+ 50
+0.7853981633974483
+ 79
+2
+ 90
+0
+145
+0.0
+172
+1
+174
+1
+175
+0
+279
+2
+281
+0
+282
+0
+283
+1
+289
+3
+290
+0
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+4D6B
+330
+4D63
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+_TCH_LEADER&&150
+ 70
+0
+  3
+
+ 40
+1.0
+ 41
+500.0
+ 42
+450.0
+ 43
+0.0
+ 44
+375.0
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+525.0
+141
+0.09
+142
+0.0
+143
+25.4
+144
+1.0
+146
+1.0
+147
+150.0
+148
+0.0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+0
+170
+0
+171
+2
+176
+0
+177
+0
+178
+7
+179
+2
+271
+0
+272
+0
+273
+2
+275
+0
+276
+0
+277
+2
+278
+46
+280
+0
+284
+0
+285
+0
+340
+4D5A
+342
+4CFC
+ 49
+1.0
+ 50
+0.7853981633974483
+ 79
+2
+ 90
+0
+145
+0.0
+172
+1
+174
+1
+175
+0
+279
+2
+281
+0
+282
+0
+283
+1
+289
+3
+290
+0
+371
+-2
+372
+-2
+  0
+DIMSTYLE
+105
+4D6C
+330
+4D63
+100
+AcDbSymbolTableRecord
+100
+AcDbDimStyleTableRecord
+  2
+_TCH_LEADER&&200
+ 70
+0
+  3
+
+ 40
+1.0
+ 41
+667.0
+ 42
+600.0
+ 43
+0.0
+ 44
+500.0
+ 45
+0.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+140
+700.0
+141
+0.09
+142
+0.0
+143
+25.4
+144
+1.0
+146
+1.0
+147
+200.0
+148
+0.0
+ 71
+0
+ 72
+0
+ 73
+0
+ 74
+0
+ 75
+0
+ 76
+0
+ 77
+1
+ 78
+0
+170
+0
+171
+2
+176
+0
+177
+0
+178
+7
+179
+2
+271
+0
+272
+0
+273
+2
+275
+0
+276
+0
+277
+2
+278
+46
+280
+0
+284
+0
+285
+0
+340
+4D5A
+342
+4CFC
  49
 1.0
  50
@@ -4075,19 +5013,19 @@ TABLE
   2
 BLOCK_RECORD
   5
-4D5B
+4D6D
 330
 0
 100
 AcDbSymbolTable
  70
-23
+24
   0
 BLOCK_RECORD
   5
-4CDC
+4CE6
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4095,13 +5033,13 @@ AcDbBlockTableRecord
   2
 *Model_Space
 340
-4D21
+4D2C
   0
 BLOCK_RECORD
   5
-4CDD
+4CE7
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4109,13 +5047,13 @@ AcDbBlockTableRecord
   2
 *Paper_Space
 340
-4D22
+4D2D
   0
 BLOCK_RECORD
   5
-4CDE
+4CE8
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4131,9 +5069,9 @@ A-CUR-01
   0
 BLOCK_RECORD
   5
-4CDF
+4CE9
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4161,9 +5099,9 @@ DesignCenter Data
   0
 BLOCK_RECORD
   5
-4CE0
+4CEA
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4191,9 +5129,9 @@ DesignCenter Data
   0
 BLOCK_RECORD
   5
-4CE1
+4CEB
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4209,9 +5147,9 @@ A-DOR-01
   0
 BLOCK_RECORD
   5
-4CE2
+4CEC
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4227,9 +5165,9 @@ A-DOR-02
   0
 BLOCK_RECORD
   5
-4CE3
+4CED
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4245,9 +5183,9 @@ A-DRAIN-01
   0
 BLOCK_RECORD
   5
-4CE4
+4CEE
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4263,9 +5201,9 @@ A-ENTRY-01
   0
 BLOCK_RECORD
   5
-4CE5
+4CEF
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4285,9 +5223,9 @@ _TCH
   0
 BLOCK_RECORD
   5
-4CE6
+4CF0
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4303,9 +5241,9 @@ A-FIXT-02
   0
 BLOCK_RECORD
   5
-4CE7
+4CF1
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4321,9 +5259,9 @@ A-FIXT-03
   0
 BLOCK_RECORD
   5
-4CE8
+4CF2
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4339,9 +5277,9 @@ A-FIXT-04
   0
 BLOCK_RECORD
   5
-4CE9
+4CF3
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4357,9 +5295,9 @@ A-FIXT-05
   0
 BLOCK_RECORD
   5
-4CEA
+4CF4
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4375,9 +5313,9 @@ A-FIXT-06
   0
 BLOCK_RECORD
   5
-4CEB
+4CF5
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4393,9 +5331,27 @@ A-FIXT-07
   0
 BLOCK_RECORD
   5
-4CEC
+4CF6
 330
-4D5B
+4D6D
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+A-FRAM-STD
+340
+0
+ 70
+0
+280
+1
+  0
+BLOCK_RECORD
+  5
+4CF7
+330
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4427,9 +5383,9 @@ DesignCenter Data
   0
 BLOCK_RECORD
   5
-4CED
+4CF8
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4449,9 +5405,9 @@ _TCH
   0
 BLOCK_RECORD
   5
-4CEE
+4CF9
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4471,9 +5427,9 @@ _TCH
   0
 BLOCK_RECORD
   5
-4CEF
+4CFA
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4489,9 +5445,9 @@ A-WIN-03
   0
 BLOCK_RECORD
   5
-4CF0
+4CFB
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4507,9 +5463,9 @@ _AXISO
   0
 BLOCK_RECORD
   5
-4CF1
+4CFC
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4525,9 +5481,9 @@ _ArchTick
   0
 BLOCK_RECORD
   5
-4CF2
+4CFD
 330
-4D5B
+4D6D
 100
 AcDbSymbolTableRecord
 100
@@ -4551,9 +5507,9 @@ BLOCKS
   0
 BLOCK
   5
-4D5C
+4D6E
 330
-4CDC
+4CE6
 100
 AcDbEntity
   8
@@ -4577,9 +5533,9 @@ AcDbBlockBegin
   0
 ENDBLK
   5
-4D5D
+4D6F
 330
-4CDC
+4CE6
 100
 AcDbEntity
   8
@@ -4589,9 +5545,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D5E
+4D70
 330
-4CDD
+4CE7
 100
 AcDbEntity
  67
@@ -4617,9 +5573,9 @@ AcDbBlockBegin
   0
 ENDBLK
   5
-4D5F
+4D71
 330
-4CDD
+4CE7
 100
 AcDbEntity
  67
@@ -4631,9 +5587,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D60
+4D72
 330
-4CDE
+4CE8
 100
 AcDbEntity
   8
@@ -4659,7 +5615,7 @@ HATCH
   5
 2B9C
 330
-4CDE
+4CE8
 100
 AcDbEntity
   8
@@ -4771,7 +5727,7 @@ LWPOLYLINE
   5
 2B9D
 330
-4CDE
+4CE8
 100
 AcDbEntity
   8
@@ -4801,9 +5757,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D61
+4D73
 330
-4CDE
+4CE8
 100
 AcDbEntity
   8
@@ -4813,9 +5769,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D62
+4D74
 330
-4CDF
+4CE9
 100
 AcDbEntity
   8
@@ -4841,7 +5797,7 @@ WIPEOUT
   5
 2667
 330
-4CDF
+4CE9
 100
 AcDbEntity
   8
@@ -4911,7 +5867,7 @@ LWPOLYLINE
   5
 2668
 330
-4CDF
+4CE9
 100
 AcDbEntity
   8
@@ -4943,7 +5899,7 @@ LWPOLYLINE
   5
 2669
 330
-4CDF
+4CE9
 100
 AcDbEntity
   8
@@ -4975,7 +5931,7 @@ LWPOLYLINE
   5
 266B
 330
-4CDF
+4CE9
 100
 AcDbEntity
   8
@@ -5005,9 +5961,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D63
+4D75
 330
-4CDF
+4CE9
 100
 AcDbEntity
   8
@@ -5017,9 +5973,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D64
+4D76
 330
-4CE0
+4CEA
 100
 AcDbEntity
   8
@@ -5045,7 +6001,7 @@ WIPEOUT
   5
 2400
 330
-4CE0
+4CEA
 100
 AcDbEntity
   8
@@ -5115,7 +6071,7 @@ LWPOLYLINE
   5
 2401
 330
-4CE0
+4CEA
 100
 AcDbEntity
   8
@@ -5147,7 +6103,7 @@ LWPOLYLINE
   5
 2402
 330
-4CE0
+4CEA
 100
 AcDbEntity
   8
@@ -5179,7 +6135,7 @@ LWPOLYLINE
   5
 2403
 330
-4CE0
+4CEA
 100
 AcDbEntity
   8
@@ -5209,9 +6165,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D65
+4D77
 330
-4CE0
+4CEA
 100
 AcDbEntity
   8
@@ -5221,9 +6177,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D66
+4D78
 330
-4CE1
+4CEB
 100
 AcDbEntity
   8
@@ -5249,7 +6205,7 @@ LINE
   5
 192
 330
-4CE1
+4CEB
 100
 AcDbEntity
   8
@@ -5273,7 +6229,7 @@ LINE
   5
 193
 330
-4CE1
+4CEB
 100
 AcDbEntity
   8
@@ -5297,7 +6253,7 @@ ARC
   5
 194
 330
-4CE1
+4CEB
 100
 AcDbEntity
   8
@@ -5325,7 +6281,7 @@ LINE
   5
 195
 330
-4CE1
+4CEB
 100
 AcDbEntity
   8
@@ -5349,7 +6305,7 @@ LINE
   5
 196
 330
-4CE1
+4CEB
 100
 AcDbEntity
   8
@@ -5371,9 +6327,9 @@ AcDbLine
   0
 ENDBLK
   5
-4D67
+4D79
 330
-4CE1
+4CEB
 100
 AcDbEntity
   8
@@ -5383,9 +6339,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D68
+4D7A
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5411,7 +6367,7 @@ LINE
   5
 97
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5435,7 +6391,7 @@ LINE
   5
 98
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5459,7 +6415,7 @@ LINE
   5
 99
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5483,7 +6439,7 @@ LINE
   5
 9A
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5507,7 +6463,7 @@ ARC
   5
 9B
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5535,7 +6491,7 @@ ARC
   5
 9C
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5563,7 +6519,7 @@ LINE
   5
 9D
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5587,7 +6543,7 @@ LINE
   5
 9E
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5611,7 +6567,7 @@ LINE
   5
 9F
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5635,7 +6591,7 @@ LINE
   5
 A0
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5657,9 +6613,9 @@ AcDbLine
   0
 ENDBLK
   5
-4D69
+4D7B
 330
-4CE2
+4CEC
 100
 AcDbEntity
   8
@@ -5669,9 +6625,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D6A
+4D7C
 330
-4CE3
+4CED
 100
 AcDbEntity
   8
@@ -5697,7 +6653,7 @@ LINE
   5
 2B31
 330
-4CE3
+4CED
 100
 AcDbEntity
   8
@@ -5721,7 +6677,7 @@ LINE
   5
 2B32
 330
-4CE3
+4CED
 100
 AcDbEntity
   8
@@ -5745,7 +6701,7 @@ CIRCLE
   5
 2B33
 330
-4CE3
+4CED
 100
 AcDbEntity
   8
@@ -5763,9 +6719,9 @@ AcDbCircle
   0
 ENDBLK
   5
-4D6B
+4D7D
 330
-4CE3
+4CED
 100
 AcDbEntity
   8
@@ -5775,9 +6731,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D6C
+4D7E
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -5803,7 +6759,7 @@ LWPOLYLINE
   5
 2B34
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -5837,7 +6793,7 @@ LWPOLYLINE
   5
 2B35
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -5871,7 +6827,7 @@ LWPOLYLINE
   5
 2B36
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -5909,7 +6865,7 @@ LWPOLYLINE
   5
 2B37
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -5935,7 +6891,7 @@ LINE
   5
 2B38
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -5959,7 +6915,7 @@ LINE
   5
 2B39
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -5983,7 +6939,7 @@ LINE
   5
 2B3A
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6007,7 +6963,7 @@ LINE
   5
 2B3B
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6031,7 +6987,7 @@ LWPOLYLINE
   5
 2B3C
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6065,7 +7021,7 @@ LWPOLYLINE
   5
 2B3D
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6103,7 +7059,7 @@ LINE
   5
 2B3E
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6127,7 +7083,7 @@ LWPOLYLINE
   5
 2B3F
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6161,7 +7117,7 @@ LWPOLYLINE
   5
 2B40
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6195,7 +7151,7 @@ LINE
   5
 2B41
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6219,7 +7175,7 @@ LWPOLYLINE
   5
 2B42
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6253,7 +7209,7 @@ LWPOLYLINE
   5
 2B43
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6297,7 +7253,7 @@ LINE
   5
 2B44
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6321,7 +7277,7 @@ LWPOLYLINE
   5
 2B45
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6355,7 +7311,7 @@ LWPOLYLINE
   5
 2B46
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6425,7 +7381,7 @@ LINE
   5
 2B47
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6449,7 +7405,7 @@ LWPOLYLINE
   5
 2B48
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6483,7 +7439,7 @@ LWPOLYLINE
   5
 2B49
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6521,7 +7477,7 @@ LINE
   5
 2B4A
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6545,7 +7501,7 @@ LWPOLYLINE
   5
 2B4B
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6579,7 +7535,7 @@ LWPOLYLINE
   5
 2B4C
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6613,7 +7569,7 @@ LWPOLYLINE
   5
 2B4D
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6683,7 +7639,7 @@ LINE
   5
 2B4E
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6707,7 +7663,7 @@ LWPOLYLINE
   5
 2B4F
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6741,7 +7697,7 @@ LWPOLYLINE
   5
 2B50
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6779,7 +7735,7 @@ LINE
   5
 2B51
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6803,7 +7759,7 @@ LWPOLYLINE
   5
 2B52
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6837,7 +7793,7 @@ LWPOLYLINE
   5
 2B53
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6871,7 +7827,7 @@ LWPOLYLINE
   5
 2B54
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6941,7 +7897,7 @@ LINE
   5
 2B55
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6965,7 +7921,7 @@ LWPOLYLINE
   5
 2B56
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -6999,7 +7955,7 @@ LWPOLYLINE
   5
 2B57
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7037,7 +7993,7 @@ LINE
   5
 2B58
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7061,7 +8017,7 @@ LWPOLYLINE
   5
 2B59
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7095,7 +8051,7 @@ LWPOLYLINE
   5
 2B5A
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7129,7 +8085,7 @@ LWPOLYLINE
   5
 2B5B
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7199,7 +8155,7 @@ LINE
   5
 2B5C
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7223,7 +8179,7 @@ LWPOLYLINE
   5
 2B5D
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7257,7 +8213,7 @@ LWPOLYLINE
   5
 2B5E
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7295,7 +8251,7 @@ LINE
   5
 2B5F
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7319,7 +8275,7 @@ LWPOLYLINE
   5
 2B60
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7353,7 +8309,7 @@ LWPOLYLINE
   5
 2B61
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7387,7 +8343,7 @@ LWPOLYLINE
   5
 2B62
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7457,7 +8413,7 @@ LINE
   5
 2B63
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7481,7 +8437,7 @@ LWPOLYLINE
   5
 2B64
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7515,7 +8471,7 @@ LWPOLYLINE
   5
 2B65
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7553,7 +8509,7 @@ LINE
   5
 2B66
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7577,7 +8533,7 @@ LWPOLYLINE
   5
 2B67
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7611,7 +8567,7 @@ LWPOLYLINE
   5
 2B68
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7645,7 +8601,7 @@ LWPOLYLINE
   5
 2B69
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7715,7 +8671,7 @@ LWPOLYLINE
   5
 2B6A
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7749,7 +8705,7 @@ LWPOLYLINE
   5
 2B6B
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7783,7 +8739,7 @@ LWPOLYLINE
   5
 2B6C
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7817,7 +8773,7 @@ LWPOLYLINE
   5
 2B6D
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7851,7 +8807,7 @@ LWPOLYLINE
   5
 2B6E
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7885,7 +8841,7 @@ LINE
   5
 2B6F
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7909,7 +8865,7 @@ LINE
   5
 2B70
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7933,7 +8889,7 @@ LINE
   5
 2B71
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7957,7 +8913,7 @@ LWPOLYLINE
   5
 2B72
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -7987,7 +8943,7 @@ LWPOLYLINE
   5
 2B73
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8017,7 +8973,7 @@ LWPOLYLINE
   5
 2B74
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8051,7 +9007,7 @@ LWPOLYLINE
   5
 2B75
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8085,7 +9041,7 @@ LINE
   5
 2B76
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8109,7 +9065,7 @@ LINE
   5
 2B77
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8133,7 +9089,7 @@ LWPOLYLINE
   5
 2B78
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8159,7 +9115,7 @@ LINE
   5
 2B79
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8183,7 +9139,7 @@ LWPOLYLINE
   5
 2B7A
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8209,7 +9165,7 @@ LWPOLYLINE
   5
 2B7B
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8235,7 +9191,7 @@ LWPOLYLINE
   5
 2B7C
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8267,7 +9223,7 @@ LWPOLYLINE
   5
 2B7D
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8299,7 +9255,7 @@ LINE
   5
 2B7E
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8323,7 +9279,7 @@ LINE
   5
 2B7F
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8347,7 +9303,7 @@ LINE
   5
 2B80
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8371,7 +9327,7 @@ LWPOLYLINE
   5
 2B81
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8401,7 +9357,7 @@ LWPOLYLINE
   5
 2B82
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8427,7 +9383,7 @@ LWPOLYLINE
   5
 2B83
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8453,7 +9409,7 @@ LWPOLYLINE
   5
 2B84
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8479,7 +9435,7 @@ LINE
   5
 2B85
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8503,7 +9459,7 @@ LINE
   5
 2B86
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8527,7 +9483,7 @@ LWPOLYLINE
   5
 2B87
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8557,7 +9513,7 @@ LWPOLYLINE
   5
 2B88
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8583,7 +9539,7 @@ LWPOLYLINE
   5
 2B89
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8609,7 +9565,7 @@ LWPOLYLINE
   5
 2B8A
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8635,7 +9591,7 @@ LWPOLYLINE
   5
 2B8B
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8661,7 +9617,7 @@ LWPOLYLINE
   5
 2B8C
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8687,7 +9643,7 @@ LWPOLYLINE
   5
 2B8D
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8713,7 +9669,7 @@ LWPOLYLINE
   5
 2B8E
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8739,7 +9695,7 @@ LINE
   5
 2B8F
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8763,7 +9719,7 @@ LWPOLYLINE
   5
 2B90
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8793,7 +9749,7 @@ LWPOLYLINE
   5
 2B91
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8819,7 +9775,7 @@ LWPOLYLINE
   5
 2B92
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8863,7 +9819,7 @@ LWPOLYLINE
   5
 2B93
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8901,7 +9857,7 @@ LINE
   5
 2B94
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8925,7 +9881,7 @@ LINE
   5
 2B95
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -8949,7 +9905,7 @@ HATCH
   5
 2B96
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -9061,7 +10017,7 @@ LWPOLYLINE
   5
 2B97
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -9093,9 +10049,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D6D
+4D7F
 330
-4CE4
+4CEE
 100
 AcDbEntity
   8
@@ -9105,9 +10061,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D6E
+4D80
 330
-4CE5
+4CEF
 100
 AcDbEntity
   8
@@ -9133,7 +10089,7 @@ ARC
   5
 248A
 330
-4CE5
+4CEF
 100
 AcDbEntity
   8
@@ -9161,7 +10117,7 @@ LINE
   5
 248B
 330
-4CE5
+4CEF
 100
 AcDbEntity
   8
@@ -9185,9 +10141,9 @@ AcDbLine
   0
 ENDBLK
   5
-4D6F
+4D81
 330
-4CE5
+4CEF
 100
 AcDbEntity
   8
@@ -9197,9 +10153,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D70
+4D82
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9227,7 +10183,7 @@ LWPOLYLINE
   5
 230B
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9319,7 +10275,7 @@ LINE
   5
 230D
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9345,7 +10301,7 @@ LINE
   5
 230E
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9371,7 +10327,7 @@ ARC
   5
 230F
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9399,7 +10355,7 @@ LINE
   5
 2310
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9425,7 +10381,7 @@ LINE
   5
 2311
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9451,7 +10407,7 @@ ARC
   5
 2312
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9479,7 +10435,7 @@ LINE
   5
 2313
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9505,7 +10461,7 @@ LINE
   5
 2314
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9531,7 +10487,7 @@ LINE
   5
 2315
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9557,7 +10513,7 @@ LINE
   5
 2316
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9583,7 +10539,7 @@ LINE
   5
 2317
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9609,7 +10565,7 @@ LINE
   5
 2318
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9635,7 +10591,7 @@ LINE
   5
 2319
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9661,7 +10617,7 @@ LINE
   5
 231A
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9687,7 +10643,7 @@ LINE
   5
 231B
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9713,7 +10669,7 @@ LINE
   5
 231C
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9739,7 +10695,7 @@ LINE
   5
 231D
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9765,7 +10721,7 @@ LINE
   5
 231E
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9791,7 +10747,7 @@ LINE
   5
 231F
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9817,7 +10773,7 @@ LINE
   5
 2320
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9843,7 +10799,7 @@ LINE
   5
 2321
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9869,7 +10825,7 @@ ARC
   5
 2322
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9897,7 +10853,7 @@ ARC
   5
 2323
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9925,7 +10881,7 @@ ARC
   5
 2324
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9953,7 +10909,7 @@ ARC
   5
 2325
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -9981,7 +10937,7 @@ ARC
   5
 2326
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10009,7 +10965,7 @@ ARC
   5
 2327
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10037,7 +10993,7 @@ ARC
   5
 2328
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10065,7 +11021,7 @@ ARC
   5
 2329
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10093,7 +11049,7 @@ ARC
   5
 232A
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10121,7 +11077,7 @@ ARC
   5
 232B
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10149,7 +11105,7 @@ ARC
   5
 232C
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10177,7 +11133,7 @@ ARC
   5
 232D
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10205,7 +11161,7 @@ ARC
   5
 232E
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10233,7 +11189,7 @@ ARC
   5
 232F
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10261,7 +11217,7 @@ LINE
   5
 2330
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10287,7 +11243,7 @@ ARC
   5
 2331
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10315,7 +11271,7 @@ ARC
   5
 2332
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10343,7 +11299,7 @@ LINE
   5
 2333
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10369,7 +11325,7 @@ ARC
   5
 2334
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10397,7 +11353,7 @@ ARC
   5
 2335
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10425,7 +11381,7 @@ ARC
   5
 2336
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10453,7 +11409,7 @@ ARC
   5
 2337
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10481,7 +11437,7 @@ ARC
   5
 2338
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10509,7 +11465,7 @@ ARC
   5
 2339
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10537,7 +11493,7 @@ ARC
   5
 233A
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10565,7 +11521,7 @@ ARC
   5
 233B
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10593,7 +11549,7 @@ CIRCLE
   5
 233C
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10615,7 +11571,7 @@ ARC
   5
 233D
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10643,7 +11599,7 @@ ARC
   5
 233E
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10671,7 +11627,7 @@ ARC
   5
 233F
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10699,7 +11655,7 @@ ARC
   5
 2340
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10727,7 +11683,7 @@ ARC
   5
 2341
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10755,7 +11711,7 @@ ARC
   5
 2342
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10783,7 +11739,7 @@ ARC
   5
 2343
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10811,7 +11767,7 @@ LINE
   5
 2344
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10837,7 +11793,7 @@ LINE
   5
 2345
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10863,7 +11819,7 @@ LINE
   5
 2346
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10889,7 +11845,7 @@ LINE
   5
 2347
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10915,7 +11871,7 @@ LINE
   5
 2348
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10941,7 +11897,7 @@ LINE
   5
 2349
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10967,7 +11923,7 @@ LINE
   5
 234A
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -10993,7 +11949,7 @@ LINE
   5
 234B
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11019,7 +11975,7 @@ LINE
   5
 234C
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11045,7 +12001,7 @@ LINE
   5
 234D
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11071,7 +12027,7 @@ LINE
   5
 234E
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11097,7 +12053,7 @@ LINE
   5
 234F
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11123,7 +12079,7 @@ LINE
   5
 2350
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11149,7 +12105,7 @@ LINE
   5
 2351
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11175,7 +12131,7 @@ LINE
   5
 2352
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11201,7 +12157,7 @@ ARC
   5
 2353
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11229,7 +12185,7 @@ ARC
   5
 2354
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11255,9 +12211,9 @@ AcDbArc
   0
 ENDBLK
   5
-4D71
+4D83
 330
-4CE6
+4CF0
 100
 AcDbEntity
   8
@@ -11267,9 +12223,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D72
+4D84
 330
-4CE7
+4CF1
 100
 AcDbEntity
   8
@@ -11297,7 +12253,7 @@ LWPOLYLINE
   5
 24C7
 330
-4CE7
+4CF1
 100
 AcDbEntity
   8
@@ -11383,7 +12339,7 @@ LINE
   5
 24C8
 330
-4CE7
+4CF1
 100
 AcDbEntity
   8
@@ -11407,7 +12363,7 @@ LINE
   5
 24C9
 330
-4CE7
+4CF1
 100
 AcDbEntity
   8
@@ -11431,7 +12387,7 @@ ARC
   5
 24CA
 330
-4CE7
+4CF1
 100
 AcDbEntity
   8
@@ -11457,7 +12413,7 @@ ARC
   5
 24CB
 330
-4CE7
+4CF1
 100
 AcDbEntity
   8
@@ -11481,9 +12437,9 @@ AcDbArc
   0
 ENDBLK
   5
-4D73
+4D85
 330
-4CE7
+4CF1
 100
 AcDbEntity
   8
@@ -11493,9 +12449,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D74
+4D86
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11521,7 +12477,7 @@ POINT
   5
 245F
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11551,7 +12507,7 @@ LINE
   5
 2461
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11575,7 +12531,7 @@ LINE
   5
 2462
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11599,7 +12555,7 @@ LINE
   5
 2463
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11623,7 +12579,7 @@ LINE
   5
 2464
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11647,7 +12603,7 @@ LINE
   5
 2465
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11671,7 +12627,7 @@ CIRCLE
   5
 2466
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11699,9 +12655,9 @@ TWTSYS(00000102)
   0
 ENDBLK
   5
-4D75
+4D87
 330
-4CE8
+4CF2
 100
 AcDbEntity
   8
@@ -11711,9 +12667,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D76
+4D88
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -11739,7 +12695,7 @@ POINT
   5
 24A5
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -11769,7 +12725,7 @@ ELLIPSE
   5
 24A6
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -11801,7 +12757,7 @@ SPLINE
   5
 24A7
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -12469,7 +13425,7 @@ ELLIPSE
   5
 24A8
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -12501,7 +13457,7 @@ SPLINE
   5
 24A9
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13145,7 +14101,7 @@ POINT
   5
 24AA
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13175,7 +14131,7 @@ LINE
   5
 24AB
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13201,7 +14157,7 @@ LINE
   5
 24AC
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13227,7 +14183,7 @@ CIRCLE
   5
 24AD
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13249,7 +14205,7 @@ CIRCLE
   5
 24AE
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13271,7 +14227,7 @@ CIRCLE
   5
 24AF
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13293,7 +14249,7 @@ CIRCLE
   5
 24B0
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13315,7 +14271,7 @@ CIRCLE
   5
 24B1
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13337,7 +14293,7 @@ CIRCLE
   5
 24B2
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13359,7 +14315,7 @@ ARC
   5
 24B3
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13387,7 +14343,7 @@ LINE
   5
 24B4
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13413,7 +14369,7 @@ LINE
   5
 24B5
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13439,7 +14395,7 @@ ELLIPSE
   5
 24B6
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13469,9 +14425,9 @@ AcDbEllipse
   0
 ENDBLK
   5
-4D77
+4D89
 330
-4CE9
+4CF3
 100
 AcDbEntity
   8
@@ -13481,9 +14437,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D78
+4D8A
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13509,7 +14465,7 @@ POINT
   5
 2504
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13539,7 +14495,7 @@ POINT
   5
 2505
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13569,7 +14525,7 @@ CIRCLE
   5
 2506
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13589,7 +14545,7 @@ LINE
   5
 2507
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13613,7 +14569,7 @@ LINE
   5
 2508
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13637,7 +14593,7 @@ LWPOLYLINE
   5
 2509
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13671,7 +14627,7 @@ LWPOLYLINE
   5
 250A
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13705,7 +14661,7 @@ LINE
   5
 250B
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13729,7 +14685,7 @@ LINE
   5
 250C
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13751,9 +14707,9 @@ AcDbLine
   0
 ENDBLK
   5
-4D79
+4D8B
 330
-4CEA
+4CF4
 100
 AcDbEntity
   8
@@ -13763,9 +14719,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D7A
+4D8C
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -13791,7 +14747,7 @@ LWPOLYLINE
   5
 2478
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -13847,7 +14803,7 @@ ARC
   5
 2479
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -13873,7 +14829,7 @@ LINE
   5
 247A
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -13897,7 +14853,7 @@ ARC
   5
 247B
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -13923,7 +14879,7 @@ LINE
   5
 247C
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -13947,7 +14903,7 @@ ARC
   5
 247D
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -13973,7 +14929,7 @@ POINT
   5
 247E
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -14003,7 +14959,7 @@ LINE
   5
 247F
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -14027,7 +14983,7 @@ CIRCLE
   5
 2480
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -14047,7 +15003,7 @@ POINT
   5
 2481
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -14077,7 +15033,7 @@ CIRCLE
   5
 2482
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -14095,9 +15051,9 @@ AcDbCircle
   0
 ENDBLK
   5
-4D7B
+4D8D
 330
-4CEB
+4CF5
 100
 AcDbEntity
   8
@@ -14107,9 +15063,237 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D7C
+4D8E
 330
-4CEC
+4CF6
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+A-FRAM-STD
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+A-FRAM-STD
+  1
+
+  4
+Standard frame A1 with PROJECT/TITLE/SCALE attdefs (P3)
+  0
+LWPOLYLINE
+  5
+3CE0
+330
+4CF6
+100
+AcDbEntity
+  8
+A-FRAM
+ 48
+1.5
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 10
+126150.0
+ 20
+0.0
+ 10
+126150.0
+ 20
+89100.0
+ 10
+0.0
+ 20
+89100.0
+  0
+LWPOLYLINE
+  5
+3CE1
+330
+4CF6
+100
+AcDbEntity
+  8
+A-FRAM
+ 48
+1.5
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+1500.0
+ 20
+1500.0
+ 10
+124650.0
+ 20
+1500.0
+ 10
+124650.0
+ 20
+87600.0
+ 10
+1500.0
+ 20
+87600.0
+  0
+ATTDEF
+  5
+3CE2
+330
+4CF6
+100
+AcDbEntity
+  8
+A-FRAM
+ 48
+1.5
+100
+AcDbText
+ 10
+100000.0
+ 20
+3000.0
+ 30
+0.0
+ 40
+750.0
+  1
+
+ 41
+0.7
+  7
+ZYWK
+100
+AcDbAttributeDefinition
+280
+0
+  3
+PROJECT
+  2
+PROJECT
+ 70
+0
+280
+0
+  0
+ATTDEF
+  5
+3CE3
+330
+4CF6
+100
+AcDbEntity
+  8
+A-FRAM
+ 48
+1.5
+100
+AcDbText
+ 10
+100000.0
+ 20
+2000.0
+ 30
+0.0
+ 40
+1050.0
+  1
+
+ 41
+0.7
+  7
+ZYWK
+100
+AcDbAttributeDefinition
+280
+0
+  3
+TITLE
+  2
+TITLE
+ 70
+0
+280
+0
+  0
+ATTDEF
+  5
+3CE4
+330
+4CF6
+100
+AcDbEntity
+  8
+A-FRAM
+ 48
+1.5
+100
+AcDbText
+ 10
+100000.0
+ 20
+1000.0
+ 30
+0.0
+ 40
+750.0
+  1
+
+ 41
+0.7
+  7
+ZYWK
+100
+AcDbAttributeDefinition
+280
+0
+  3
+SCALE
+  2
+SCALE
+ 70
+0
+280
+0
+  0
+ENDBLK
+  5
+4D8F
+330
+4CF6
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+4D90
+330
+4CF7
 100
 AcDbEntity
   8
@@ -14135,7 +15319,7 @@ LINE
   5
 256E
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14169,7 +15353,7 @@ ARC
   5
 2570
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14205,7 +15389,7 @@ LINE
   5
 2571
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14239,7 +15423,7 @@ ARC
   5
 2572
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14275,7 +15459,7 @@ LINE
   5
 2573
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14309,7 +15493,7 @@ ARC
   5
 2574
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14345,7 +15529,7 @@ LINE
   5
 2575
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14379,7 +15563,7 @@ ARC
   5
 2576
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14415,7 +15599,7 @@ LWPOLYLINE
   5
 2577
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14449,7 +15633,7 @@ LINE
   5
 2578
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14483,7 +15667,7 @@ LINE
   5
 2579
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14517,7 +15701,7 @@ ARC
   5
 257A
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14553,7 +15737,7 @@ LINE
   5
 257B
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14587,7 +15771,7 @@ LINE
   5
 257C
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14621,7 +15805,7 @@ LWPOLYLINE
   5
 257D
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14655,7 +15839,7 @@ LWPOLYLINE
   5
 257E
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14689,7 +15873,7 @@ LINE
   5
 257F
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14723,7 +15907,7 @@ LINE
   5
 2580
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14757,7 +15941,7 @@ ARC
   5
 2581
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14793,7 +15977,7 @@ LINE
   5
 2582
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14827,7 +16011,7 @@ LINE
   5
 2583
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14861,7 +16045,7 @@ LWPOLYLINE
   5
 2584
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14895,7 +16079,7 @@ LWPOLYLINE
   5
 2585
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14929,7 +16113,7 @@ LINE
   5
 2586
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14963,7 +16147,7 @@ LINE
   5
 2587
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -14997,7 +16181,7 @@ LINE
   5
 2588
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15031,7 +16215,7 @@ LINE
   5
 2589
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15065,7 +16249,7 @@ LWPOLYLINE
   5
 258A
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15099,7 +16283,7 @@ LWPOLYLINE
   5
 258B
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15133,7 +16317,7 @@ LINE
   5
 258C
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15167,7 +16351,7 @@ LINE
   5
 258D
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15201,7 +16385,7 @@ ARC
   5
 258E
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15237,7 +16421,7 @@ LINE
   5
 258F
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15271,7 +16455,7 @@ LINE
   5
 2590
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15305,7 +16489,7 @@ LWPOLYLINE
   5
 2591
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15339,7 +16523,7 @@ LINE
   5
 2592
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15367,7 +16551,7 @@ ARC
   5
 2593
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15397,7 +16581,7 @@ ARC
   5
 2594
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15425,9 +16609,9 @@ AcDbArc
   0
 ENDBLK
   5
-4D7D
+4D91
 330
-4CEC
+4CF7
 100
 AcDbEntity
   8
@@ -15437,9 +16621,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D7E
+4D92
 330
-4CED
+4CF8
 100
 AcDbEntity
   8
@@ -15465,7 +16649,7 @@ LWPOLYLINE
   5
 108
 330
-4CED
+4CF8
 100
 AcDbEntity
   8
@@ -15491,7 +16675,7 @@ LWPOLYLINE
   5
 109
 330
-4CED
+4CF8
 100
 AcDbEntity
   8
@@ -15517,7 +16701,7 @@ LWPOLYLINE
   5
 10A
 330
-4CED
+4CF8
 100
 AcDbEntity
   8
@@ -15543,7 +16727,7 @@ LWPOLYLINE
   5
 10B
 330
-4CED
+4CF8
 100
 AcDbEntity
   8
@@ -15569,7 +16753,7 @@ LWPOLYLINE
   5
 10C
 330
-4CED
+4CF8
 100
 AcDbEntity
   8
@@ -15595,7 +16779,7 @@ LWPOLYLINE
   5
 10D
 330
-4CED
+4CF8
 100
 AcDbEntity
   8
@@ -15619,9 +16803,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D7F
+4D93
 330
-4CED
+4CF8
 100
 AcDbEntity
   8
@@ -15631,9 +16815,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D80
+4D94
 330
-4CEE
+4CF9
 100
 AcDbEntity
   8
@@ -15659,7 +16843,7 @@ LWPOLYLINE
   5
 1AC
 330
-4CEE
+4CF9
 100
 AcDbEntity
   8
@@ -15687,7 +16871,7 @@ LWPOLYLINE
   5
 1AE
 330
-4CEE
+4CF9
 100
 AcDbEntity
   8
@@ -15715,7 +16899,7 @@ LWPOLYLINE
   5
 1AF
 330
-4CEE
+4CF9
 100
 AcDbEntity
   8
@@ -15741,7 +16925,7 @@ LWPOLYLINE
   5
 1B0
 330
-4CEE
+4CF9
 100
 AcDbEntity
   8
@@ -15765,9 +16949,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D81
+4D95
 330
-4CEE
+4CF9
 100
 AcDbEntity
   8
@@ -15777,9 +16961,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D82
+4D96
 330
-4CEF
+4CFA
 100
 AcDbEntity
   8
@@ -15805,7 +16989,7 @@ WIPEOUT
   5
 2B98
 330
-4CEF
+4CFA
 100
 AcDbEntity
   8
@@ -15875,7 +17059,7 @@ LWPOLYLINE
   5
 2B99
 330
-4CEF
+4CFA
 100
 AcDbEntity
   8
@@ -15907,7 +17091,7 @@ LWPOLYLINE
   5
 2B9A
 330
-4CEF
+4CFA
 100
 AcDbEntity
   8
@@ -15939,7 +17123,7 @@ LWPOLYLINE
   5
 2B9B
 330
-4CEF
+4CFA
 100
 AcDbEntity
   8
@@ -15967,9 +17151,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D83
+4D97
 330
-4CEF
+4CFA
 100
 AcDbEntity
   8
@@ -15979,9 +17163,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D84
+4D98
 330
-4CF0
+4CFB
 100
 AcDbEntity
   8
@@ -16007,7 +17191,7 @@ CIRCLE
   5
 3D8
 330
-4CF0
+4CFB
 100
 AcDbEntity
   8
@@ -16027,7 +17211,7 @@ ATTDEF
   5
 3D9
 330
-4CF0
+4CFB
 100
 AcDbEntity
   8
@@ -16071,9 +17255,9 @@ A
   0
 ENDBLK
   5
-4D85
+4D99
 330
-4CF0
+4CFB
 100
 AcDbEntity
   8
@@ -16083,9 +17267,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D86
+4D9A
 330
-4CF1
+4CFC
 100
 AcDbEntity
   8
@@ -16111,7 +17295,7 @@ LWPOLYLINE
   5
 33
 330
-4CF1
+4CFC
 100
 AcDbEntity
   8
@@ -16139,9 +17323,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D87
+4D9B
 330
-4CF1
+4CFC
 100
 AcDbEntity
   8
@@ -16151,9 +17335,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-4D88
+4D9C
 330
-4CF2
+4CFD
 100
 AcDbEntity
   8
@@ -16179,7 +17363,7 @@ SOLID
   5
 17A
 330
-4CF2
+4CFD
 100
 AcDbEntity
   8
@@ -16215,7 +17399,7 @@ LWPOLYLINE
   5
 17E
 330
-4CF2
+4CFD
 100
 AcDbEntity
   8
@@ -16245,9 +17429,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-4D89
+4D9D
 330
-4CF2
+4CFD
 100
 AcDbEntity
   8
@@ -16269,7 +17453,7 @@ OBJECTS
   0
 DICTIONARY
   5
-4CF7
+4D02
 330
 0
 100
@@ -16279,85 +17463,85 @@ AcDbDictionary
   3
 ACAD_GROUP
 350
-4CF8
+4D03
   3
 ACAD_LAYOUT
 350
-4CF9
+4D04
   3
 ACAD_MLEADERSTYLE
 350
-4D8A
+4D9E
   3
 ACAD_MLINESTYLE
 350
-4CF3
+4CFE
   3
 ACAD_PLOTSTYLENAME
 350
-4D1F
+4D2A
   3
 ACAD_TABLESTYLE
 350
-4CFA
+4D05
   3
 CADCRAFT_HANDSEED
 350
-4CFB
+4D06
   3
 CADCRAFT_MLEADERSTYLE
 350
-4CFC
+4D07
   3
 ACAD_SCALELIST
 350
-4CFD
+4D08
   3
 ACAD_COLOR
 350
-4D8E
+4DA2
   3
 ACAD_DATALINK
 350
-4D8F
+4DA3
   3
 ACAD_DETAILVIEWSTYLE
 350
-4D90
+4DA4
   3
 ACAD_MATERIAL
 350
-4D91
+4DA5
   3
 ACAD_PLOTSETTINGS
 350
-4D92
+4DA6
   3
 ACAD_SECTIONVIEWSTYLE
 350
-4D93
+4DA7
   3
 ACAD_VISUALSTYLE
 350
-4D94
+4DA8
   3
 ACDB_RECOMPOSE_DATA
 350
-4D95
+4DA9
   3
 AcDbVariableDictionary
 350
-4D96
+4DAA
   3
 TCH_DBCONFIG
 350
-4D97
+4DAB
   0
 DICTIONARY
   5
-4CF8
+4D03
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -16365,9 +17549,9 @@ AcDbDictionary
   0
 DICTIONARY
   5
-4D8A
+4D9E
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -16375,19 +17559,19 @@ AcDbDictionary
   3
 Standard
 350
-4CF6
+4D01
   0
 MLEADERSTYLE
   5
-4CF6
+4D01
 102
 {ACAD_REACTORS
 330
-4D8A
+4D9E
 102
 }
 330
-4D8A
+4D9E
 100
 AcDbMLeaderStyle
 179
@@ -16409,7 +17593,7 @@ AcDbMLeaderStyle
  91
 -1056964608
 340
-4D26
+4D31
  92
 -2
 290
@@ -16427,7 +17611,7 @@ AcDbMLeaderStyle
 300
 
 342
-4D49
+4D54
 174
 1
 178
@@ -16479,9 +17663,9 @@ AcDbMLeaderStyle
   0
 DICTIONARY
   5
-4CF3
+4CFE
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -16489,19 +17673,19 @@ AcDbDictionary
   3
 STANDARD
 350
-4CF4
+4CFF
   0
 MLINESTYLE
   5
-4CF4
+4CFF
 102
 {ACAD_REACTORS
 330
-4CF3
+4CFE
 102
 }
 330
-4CF3
+4CFE
 100
 AcDbMlineStyle
   2
@@ -16533,9 +17717,9 @@ BYLAYER
   0
 DICTIONARY
   5
-4CFA
+4D05
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -16543,19 +17727,19 @@ AcDbDictionary
   3
 Standard
 350
-4CF5
+4D00
   0
 TABLESTYLE
   5
-4CF5
+4D00
 102
 {ACAD_REACTORS
 330
-4CFA
+4D05
 102
 }
 330
-4CFA
+4D05
 100
 AcDbTableStyle
   3
@@ -16739,15 +17923,15 @@ ineweight":"byBlock"},"insideV":{"visible":true,"color":{"kind":"byBlock"},"line
   0
 ACDBDICTIONARYWDFLT
   5
-4D1F
+4D2A
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -16755,53 +17939,53 @@ AcDbDictionary
   3
 Normal
 350
-4D20
+4D2B
 100
 AcDbDictionaryWithDefault
 340
-4D20
+4D2B
   0
 ACDBPLACEHOLDER
   5
-4D20
+4D2B
 102
 {ACAD_REACTORS
 330
-4D1F
+4D2A
 102
 }
 330
-4D1F
+4D2A
   0
 XRECORD
   5
-4CFB
+4D06
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbXrecord
 280
 1
   1
-3CDB
+3CE5
   0
 XRECORD
   5
-4CFC
+4D07
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbXrecord
 280
@@ -16811,15 +17995,15 @@ Standard
   0
 DICTIONARY
   5
-4CFD
+4D08
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -16827,147 +18011,147 @@ AcDbDictionary
   3
 S0
 350
-4CFE
+4D09
   3
 S1
 350
-4CFF
+4D0A
   3
 S2
 350
-4D00
+4D0B
   3
 S3
 350
-4D01
+4D0C
   3
 S4
 350
-4D02
+4D0D
   3
 S5
 350
-4D03
+4D0E
   3
 S6
 350
-4D04
+4D0F
   3
 S7
 350
-4D05
+4D10
   3
 S8
 350
-4D06
+4D11
   3
 S9
 350
-4D07
+4D12
   3
 S10
 350
-4D08
+4D13
   3
 S11
 350
-4D09
+4D14
   3
 S12
 350
-4D0A
+4D15
   3
 S13
 350
-4D0B
+4D16
   3
 S14
 350
-4D0C
+4D17
   3
 S15
 350
-4D0D
+4D18
   3
 S16
 350
-4D0E
+4D19
   3
 S17
 350
-4D0F
+4D1A
   3
 S18
 350
-4D10
+4D1B
   3
 S19
 350
-4D11
+4D1C
   3
 S20
 350
-4D12
+4D1D
   3
 S21
 350
-4D13
+4D1E
   3
 S22
 350
-4D14
+4D1F
   3
 S23
 350
-4D15
+4D20
   3
 S24
 350
-4D16
+4D21
   3
 S25
 350
-4D17
+4D22
   3
 S26
 350
-4D18
+4D23
   3
 S27
 350
-4D19
+4D24
   3
 S28
 350
-4D1A
+4D25
   3
 S29
 350
-4D1B
+4D26
   3
 S30
 350
-4D1C
+4D27
   3
 S31
 350
-4D1D
+4D28
   3
 S32
 350
-4D1E
+4D29
   0
 SCALE
   5
-4CFE
+4D09
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -16983,15 +18167,15 @@ AcDbScale
   0
 SCALE
   5
-4CFF
+4D0A
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17007,15 +18191,15 @@ AcDbScale
   0
 SCALE
   5
-4D00
+4D0B
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17031,15 +18215,15 @@ AcDbScale
   0
 SCALE
   5
-4D01
+4D0C
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17055,15 +18239,15 @@ AcDbScale
   0
 SCALE
   5
-4D02
+4D0D
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17079,15 +18263,15 @@ AcDbScale
   0
 SCALE
   5
-4D03
+4D0E
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17103,15 +18287,15 @@ AcDbScale
   0
 SCALE
   5
-4D04
+4D0F
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17127,15 +18311,15 @@ AcDbScale
   0
 SCALE
   5
-4D05
+4D10
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17151,15 +18335,15 @@ AcDbScale
   0
 SCALE
   5
-4D06
+4D11
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17175,15 +18359,15 @@ AcDbScale
   0
 SCALE
   5
-4D07
+4D12
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17199,15 +18383,15 @@ AcDbScale
   0
 SCALE
   5
-4D08
+4D13
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17223,15 +18407,15 @@ AcDbScale
   0
 SCALE
   5
-4D09
+4D14
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17247,15 +18431,15 @@ AcDbScale
   0
 SCALE
   5
-4D0A
+4D15
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17271,15 +18455,15 @@ AcDbScale
   0
 SCALE
   5
-4D0B
+4D16
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17295,15 +18479,15 @@ AcDbScale
   0
 SCALE
   5
-4D0C
+4D17
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17319,15 +18503,15 @@ AcDbScale
   0
 SCALE
   5
-4D0D
+4D18
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17343,15 +18527,15 @@ AcDbScale
   0
 SCALE
   5
-4D0E
+4D19
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17367,15 +18551,15 @@ AcDbScale
   0
 SCALE
   5
-4D0F
+4D1A
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17391,15 +18575,15 @@ AcDbScale
   0
 SCALE
   5
-4D10
+4D1B
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17415,15 +18599,15 @@ AcDbScale
   0
 SCALE
   5
-4D11
+4D1C
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17439,15 +18623,15 @@ AcDbScale
   0
 SCALE
   5
-4D12
+4D1D
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17463,15 +18647,15 @@ AcDbScale
   0
 SCALE
   5
-4D13
+4D1E
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17487,15 +18671,15 @@ AcDbScale
   0
 SCALE
   5
-4D14
+4D1F
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17511,15 +18695,15 @@ AcDbScale
   0
 SCALE
   5
-4D15
+4D20
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17535,15 +18719,15 @@ AcDbScale
   0
 SCALE
   5
-4D16
+4D21
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17559,15 +18743,15 @@ AcDbScale
   0
 SCALE
   5
-4D17
+4D22
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17583,15 +18767,15 @@ AcDbScale
   0
 SCALE
   5
-4D18
+4D23
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17607,15 +18791,15 @@ AcDbScale
   0
 SCALE
   5
-4D19
+4D24
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17631,15 +18815,15 @@ AcDbScale
   0
 SCALE
   5
-4D1A
+4D25
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17655,15 +18839,15 @@ AcDbScale
   0
 SCALE
   5
-4D1B
+4D26
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17679,15 +18863,15 @@ AcDbScale
   0
 SCALE
   5
-4D1C
+4D27
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17703,15 +18887,15 @@ AcDbScale
   0
 SCALE
   5
-4D1D
+4D28
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17727,15 +18911,15 @@ AcDbScale
   0
 SCALE
   5
-4D1E
+4D29
 102
 {ACAD_REACTORS
 330
-4CFD
+4D08
 102
 }
 330
-4CFD
+4D08
 100
 AcDbScale
  70
@@ -17751,9 +18935,9 @@ AcDbScale
   0
 DICTIONARY
   5
-4CF9
+4D04
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -17761,17 +18945,17 @@ AcDbDictionary
   3
 Model
 350
-4D21
+4D2C
   3
 布局1
 350
-4D22
+4D2D
   0
 LAYOUT
   5
-4D21
+4D2C
 330
-4CF9
+4D04
 100
 AcDbPlotSettings
   1
@@ -17891,13 +19075,13 @@ Model
  76
 0
 330
-4CDC
+4CE6
   0
 LAYOUT
   5
-4D22
+4D2D
 330
-4CF9
+4D04
 100
 AcDbPlotSettings
   1
@@ -18017,13 +19201,13 @@ AcDbLayout
  76
 0
 330
-4CDD
+4CE7
   0
 DICTIONARY
   5
-4D8C
+4DA0
 330
-4D2D
+4D38
 100
 AcDbDictionary
 280
@@ -18033,17 +19217,17 @@ AcDbDictionary
   3
 ACAD_LAYERFILTERS
 360
-4D98
+4DAC
   3
 ACLYDICTIONARY
 360
-4D99
+4DAD
   0
 DICTIONARY
   5
-4D8D
+4DA1
 330
-4D2E
+4D39
 100
 AcDbDictionary
 280
@@ -18053,19 +19237,19 @@ AcDbDictionary
   3
 ADSK_XREC_LAYER_RECONCILED
 360
-4D9A
+4DAE
   0
 DICTIONARY
   5
-4D8E
+4DA2
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -18073,15 +19257,15 @@ AcDbDictionary
   0
 DICTIONARY
   5
-4D8F
+4DA3
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 280
@@ -18091,15 +19275,15 @@ AcDbDictionary
   0
 DICTIONARY
   5
-4D90
+4DA4
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -18107,19 +19291,19 @@ AcDbDictionary
   3
 Imperial24
 350
-4D9B
+4DAF
   0
 DICTIONARY
   5
-4D91
+4DA5
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -18127,27 +19311,27 @@ AcDbDictionary
   3
 ByBlock
 350
-4D9C
+4DB0
   3
 ByLayer
 350
-4D9D
+4DB1
   3
 Global
 350
-4D9E
+4DB2
   0
 DICTIONARY
   5
-4D92
+4DA6
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -18155,15 +19339,15 @@ AcDbDictionary
   0
 DICTIONARY
   5
-4D93
+4DA7
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -18171,19 +19355,19 @@ AcDbDictionary
   3
 Imperial24
 350
-4D9F
+4DB3
   0
 DICTIONARY
   5
-4D94
+4DA8
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -18191,111 +19375,111 @@ AcDbDictionary
   3
 2dWireframe
 350
-4DA0
+4DB4
   3
 Basic
 350
-4DA1
+4DB5
   3
 Brighten
 350
-4DA2
+4DB6
   3
 ColorChange
 350
-4DA3
+4DB7
   3
 Conceptual
 350
-4DA4
+4DB8
   3
 Dim
 350
-4DA5
+4DB9
   3
 EdgeColorOff
 350
-4DA6
+4DBA
   3
 Facepattern
 350
-4DA7
+4DBB
   3
 Flat
 350
-4DA8
+4DBC
   3
 FlatWithEdges
 350
-4DA9
+4DBD
   3
 Gouraud
 350
-4DAA
+4DBE
   3
 GouraudWithEdges
 350
-4DAB
+4DBF
   3
 Hidden
 350
-4DAC
+4DC0
   3
 JitterOff
 350
-4DAD
+4DC1
   3
 Linepattern
 350
-4DAE
+4DC2
   3
 OverhangOff
 350
-4DAF
+4DC3
   3
 Realistic
 350
-4DB0
+4DC4
   3
 Shaded
 350
-4DB1
+4DC5
   3
 Shaded with edges
 350
-4DB2
+4DC6
   3
 Shades of Gray
 350
-4DB3
+4DC7
   3
 Sketchy
 350
-4DB4
+4DC8
   3
 Thicken
 350
-4DB5
+4DC9
   3
 Wireframe
 350
-4DB6
+4DCA
   3
 X-Ray
 350
-4DB7
+4DCB
   0
 XRECORD
   5
-4D95
+4DA9
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbXrecord
 280
@@ -18303,19 +19487,19 @@ AcDbXrecord
  90
 1
 330
-4CF5
+4D00
   0
 DICTIONARY
   5
-4D96
+4DAA
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbDictionary
 281
@@ -18323,47 +19507,47 @@ AcDbDictionary
   3
 CANNOSCALE
 350
-4DB8
+4DCC
   3
 CMLEADERSTYLE
 350
-4DB9
+4DCD
   3
 CTABLESTYLE
 350
-4DBA
+4DCE
   3
 CVIEWDETAILSTYLE
 350
-4DBB
+4DCF
   3
 CVIEWSECTIONSTYLE
 350
-4DBC
+4DD0
   3
 MSLTSCALE
 350
-4DBD
+4DD1
   3
 SOLIDHIST
 350
-4DBE
+4DD2
   3
 XCLIPFRAME
 350
-4DBF
+4DD3
   0
 ACAD_PROXY_OBJECT
   5
-4D97
+4DAB
 102
 {ACAD_REACTORS
 330
-4CF7
+4D02
 102
 }
 330
-4CF7
+4D02
 100
 AcDbProxyObject
  90
@@ -18385,9 +19569,9 @@ AcDbProxyObject
 310
 14D5105391105491110C4BBC7BDD1F9CABDBDE7CFDEB1C8C0FD7200000000000C062400001E00000000000002200
 340
-4D2A
+4D35
 340
-4D29
+4D34
 340
 0
 340
@@ -18409,15 +19593,15 @@ AcDbProxyObject
   0
 DICTIONARY
   5
-4D98
+4DAC
 102
 {ACAD_REACTORS
 330
-4D8C
+4DA0
 102
 }
 330
-4D8C
+4DA0
 100
 AcDbDictionary
 281
@@ -18425,15 +19609,15 @@ AcDbDictionary
   0
 DICTIONARY
   5
-4D99
+4DAD
 102
 {ACAD_REACTORS
 330
-4D8C
+4DA0
 102
 }
 330
-4D8C
+4DA0
 100
 AcDbDictionary
 281
@@ -18445,15 +19629,15 @@ ACAD
   0
 XRECORD
   5
-4D9A
+4DAE
 102
 {ACAD_REACTORS
 330
-4D8D
+4DA1
 102
 }
 330
-4D8D
+4DA1
 100
 AcDbXrecord
 280
@@ -18463,21 +19647,21 @@ AcDbXrecord
   0
 ACDBDETAILVIEWSTYLE
   5
-4D9B
+4DAF
 102
 {ACAD_REACTORS
 330
-4D90
+4DA4
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC0
+4DD4
 102
 }
 330
-4D90
+4DA4
 100
 AcDbModelDocViewStyle
  70
@@ -18497,7 +19681,7 @@ AcDbDetailViewStyle
  71
 1
 340
-4D49
+4D54
  62
 256
  40
@@ -18517,7 +19701,7 @@ AcDbDetailViewStyle
  71
 2
 340
-4D28
+4D33
  90
 25
  62
@@ -18525,7 +19709,7 @@ AcDbDetailViewStyle
  71
 3
 340
-4D49
+4D54
  62
 256
  40
@@ -18541,13 +19725,13 @@ AcDbDetailViewStyle
  71
 4
 340
-4D28
+4D33
  90
 25
  62
 256
 340
-4D28
+4D33
  90
 25
  62
@@ -18557,15 +19741,15 @@ AcDbDetailViewStyle
   0
 MATERIAL
   5
-4D9C
+4DB0
 102
 {ACAD_REACTORS
 330
-4D91
+4DA5
 102
 }
 330
-4D91
+4DA5
 100
 AcDbMaterial
   1
@@ -18577,15 +19761,15 @@ ByBlock
   0
 MATERIAL
   5
-4D9D
+4DB1
 102
 {ACAD_REACTORS
 330
-4D91
+4DA5
 102
 }
 330
-4D91
+4DA5
 100
 AcDbMaterial
   1
@@ -18597,21 +19781,21 @@ ByLayer
   0
 MATERIAL
   5
-4D9E
+4DB2
 102
 {ACAD_REACTORS
 330
-4D91
+4DA5
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC1
+4DD5
 102
 }
 330
-4D91
+4DA5
 100
 AcDbMaterial
   1
@@ -18623,21 +19807,21 @@ Global
   0
 ACDBSECTIONVIEWSTYLE
   5
-4D9F
+4DB3
 102
 {ACAD_REACTORS
 330
-4D93
+4DA7
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC2
+4DD6
 102
 }
 330
-4D93
+4DA7
 100
 AcDbModelDocViewStyle
  70
@@ -18657,7 +19841,7 @@ AcDbSectionViewStyle
  71
 1
 340
-4D49
+4D54
  62
 256
  40
@@ -18683,13 +19867,13 @@ I, O, Q, S, X, Z
  71
 2
 340
-4D28
+4D33
  90
 25
  62
 256
 340
-4D28
+4D33
  90
 50
  62
@@ -18703,7 +19887,7 @@ I, O, Q, S, X, Z
  71
 3
 340
-4D49
+4D54
  62
 256
  40
@@ -18749,21 +19933,21 @@ ANSI31
   0
 VISUALSTYLE
   5
-4DA0
+4DB4
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC3
+4DD7
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -18893,21 +20077,21 @@ AcDbVisualStyle
   0
 VISUALSTYLE
   5
-4DA1
+4DB5
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC4
+4DD8
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -19037,21 +20221,21 @@ Basic
   0
 VISUALSTYLE
   5
-4DA2
+4DB6
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC5
+4DD9
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -19181,21 +20365,21 @@ Brighten
   0
 VISUALSTYLE
   5
-4DA3
+4DB7
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC6
+4DDA
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -19327,21 +20511,21 @@ ColorChange
   0
 VISUALSTYLE
   5
-4DA4
+4DB8
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC7
+4DDB
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -19471,21 +20655,21 @@ Conceptual
   0
 VISUALSTYLE
   5
-4DA5
+4DB9
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC8
+4DDC
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -19615,21 +20799,21 @@ Dim
   0
 VISUALSTYLE
   5
-4DA6
+4DBA
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DC9
+4DDD
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -19759,21 +20943,21 @@ EdgeColorOff
   0
 VISUALSTYLE
   5
-4DA7
+4DBB
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DCA
+4DDE
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -19903,21 +21087,21 @@ Facepattern
   0
 VISUALSTYLE
   5
-4DA8
+4DBC
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DCB
+4DDF
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -20047,21 +21231,21 @@ Flat
   0
 VISUALSTYLE
   5
-4DA9
+4DBD
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DCC
+4DE0
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -20191,21 +21375,21 @@ FlatWithEdges
   0
 VISUALSTYLE
   5
-4DAA
+4DBE
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DCD
+4DE1
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -20335,21 +21519,21 @@ Gouraud
   0
 VISUALSTYLE
   5
-4DAB
+4DBF
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DCE
+4DE2
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -20479,21 +21663,21 @@ GouraudWithEdges
   0
 VISUALSTYLE
   5
-4DAC
+4DC0
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DCF
+4DE3
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -20623,21 +21807,21 @@ Hidden
   0
 VISUALSTYLE
   5
-4DAD
+4DC1
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD0
+4DE4
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -20767,21 +21951,21 @@ JitterOff
   0
 VISUALSTYLE
   5
-4DAE
+4DC2
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD1
+4DE5
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -20911,21 +22095,21 @@ Linepattern
   0
 VISUALSTYLE
   5
-4DAF
+4DC3
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD2
+4DE6
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -21055,21 +22239,21 @@ OverhangOff
   0
 VISUALSTYLE
   5
-4DB0
+4DC4
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD3
+4DE7
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -21199,21 +22383,21 @@ Realistic
   0
 VISUALSTYLE
   5
-4DB1
+4DC5
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD4
+4DE8
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -21345,21 +22529,21 @@ Shaded
   0
 VISUALSTYLE
   5
-4DB2
+4DC6
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD5
+4DE9
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -21489,21 +22673,21 @@ Shaded with edges
   0
 VISUALSTYLE
   5
-4DB3
+4DC7
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD6
+4DEA
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -21633,21 +22817,21 @@ Shades of Gray
   0
 VISUALSTYLE
   5
-4DB4
+4DC8
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD7
+4DEB
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -21777,21 +22961,21 @@ Sketchy
   0
 VISUALSTYLE
   5
-4DB5
+4DC9
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD8
+4DEC
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -21921,21 +23105,21 @@ Thicken
   0
 VISUALSTYLE
   5
-4DB6
+4DCA
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DD9
+4DED
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -22065,21 +23249,21 @@ Wireframe
   0
 VISUALSTYLE
   5
-4DB7
+4DCB
 102
 {ACAD_REACTORS
 330
-4D94
+4DA8
 102
 }
 102
 {ACAD_XDICTIONARY
 360
-4DDA
+4DEE
 102
 }
 330
-4D94
+4DA8
 100
 AcDbVisualStyle
   2
@@ -22209,15 +23393,15 @@ X-Ray
   0
 DICTIONARYVAR
   5
-4DB8
+4DCC
 102
 {ACAD_REACTORS
 330
-4D96
+4DAA
 102
 }
 330
-4D96
+4DAA
 100
 DictionaryVariables
 280
@@ -22227,455 +23411,135 @@ DictionaryVariables
   0
 DICTIONARYVAR
   5
-4DB9
-102
-{ACAD_REACTORS
-330
-4D96
-102
-}
-330
-4D96
-100
-DictionaryVariables
-280
-0
-  1
-Standard
-  0
-DICTIONARYVAR
-  5
-4DBA
-102
-{ACAD_REACTORS
-330
-4D96
-102
-}
-330
-4D96
-100
-DictionaryVariables
-280
-0
-  1
-Standard
-  0
-DICTIONARYVAR
-  5
-4DBB
-102
-{ACAD_REACTORS
-330
-4D96
-102
-}
-330
-4D96
-100
-DictionaryVariables
-280
-0
-  1
-Imperial24
-  0
-DICTIONARYVAR
-  5
-4DBC
-102
-{ACAD_REACTORS
-330
-4D96
-102
-}
-330
-4D96
-100
-DictionaryVariables
-280
-0
-  1
-Imperial24
-  0
-DICTIONARYVAR
-  5
-4DBD
-102
-{ACAD_REACTORS
-330
-4D96
-102
-}
-330
-4D96
-100
-DictionaryVariables
-280
-0
-  1
-0
-  0
-DICTIONARYVAR
-  5
-4DBE
-102
-{ACAD_REACTORS
-330
-4D96
-102
-}
-330
-4D96
-100
-DictionaryVariables
-280
-0
-  1
-1
-  0
-DICTIONARYVAR
-  5
-4DBF
-102
-{ACAD_REACTORS
-330
-4D96
-102
-}
-330
-4D96
-100
-DictionaryVariables
-280
-0
-  1
-0
-  0
-DICTIONARY
-  5
-4DC0
-330
-4D9B
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DDB
-  0
-DICTIONARY
-  5
-4DC1
-330
-4D9E
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-FBXASSET
-360
-4DDC
-  0
-DICTIONARY
-  5
-4DC2
-330
-4D9F
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DDD
-  0
-DICTIONARY
-  5
-4DC3
-330
-4DA0
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DDE
-  0
-DICTIONARY
-  5
-4DC4
-330
-4DA1
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DDF
-  0
-DICTIONARY
-  5
-4DC5
-330
-4DA2
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE0
-  0
-DICTIONARY
-  5
-4DC6
-330
-4DA3
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE1
-  0
-DICTIONARY
-  5
-4DC7
-330
-4DA4
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE2
-  0
-DICTIONARY
-  5
-4DC8
-330
-4DA5
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE3
-  0
-DICTIONARY
-  5
-4DC9
-330
-4DA6
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE4
-  0
-DICTIONARY
-  5
-4DCA
-330
-4DA7
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE5
-  0
-DICTIONARY
-  5
-4DCB
-330
-4DA8
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE6
-  0
-DICTIONARY
-  5
-4DCC
-330
-4DA9
-100
-AcDbDictionary
-280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE7
-  0
-DICTIONARY
-  5
 4DCD
+102
+{ACAD_REACTORS
+330
+4DAA
+102
+}
 330
 4DAA
 100
-AcDbDictionary
+DictionaryVariables
 280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE8
+0
+  1
+Standard
   0
-DICTIONARY
+DICTIONARYVAR
   5
 4DCE
+102
+{ACAD_REACTORS
 330
-4DAB
+4DAA
+102
+}
+330
+4DAA
 100
-AcDbDictionary
+DictionaryVariables
 280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DE9
+0
+  1
+Standard
   0
-DICTIONARY
+DICTIONARYVAR
   5
 4DCF
+102
+{ACAD_REACTORS
 330
-4DAC
+4DAA
+102
+}
+330
+4DAA
 100
-AcDbDictionary
+DictionaryVariables
 280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DEA
+0
+  1
+Imperial24
   0
-DICTIONARY
+DICTIONARYVAR
   5
 4DD0
+102
+{ACAD_REACTORS
 330
-4DAD
+4DAA
+102
+}
+330
+4DAA
 100
-AcDbDictionary
+DictionaryVariables
 280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DEB
+0
+  1
+Imperial24
   0
-DICTIONARY
+DICTIONARYVAR
   5
 4DD1
+102
+{ACAD_REACTORS
 330
-4DAE
+4DAA
+102
+}
+330
+4DAA
 100
-AcDbDictionary
+DictionaryVariables
 280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DEC
+0
+  1
+0
   0
-DICTIONARY
+DICTIONARYVAR
   5
 4DD2
+102
+{ACAD_REACTORS
 330
-4DAF
+4DAA
+102
+}
+330
+4DAA
 100
-AcDbDictionary
+DictionaryVariables
 280
+0
+  1
 1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DED
   0
-DICTIONARY
+DICTIONARYVAR
   5
 4DD3
+102
+{ACAD_REACTORS
 330
-4DB0
+4DAA
+102
+}
+330
+4DAA
 100
-AcDbDictionary
+DictionaryVariables
 280
-1
-281
-1
-  3
-ACAD_XREC_ROUNDTRIP
-360
-4DEE
+0
+  1
+0
   0
 DICTIONARY
   5
 4DD4
 330
-4DB1
+4DAF
 100
 AcDbDictionary
 280
@@ -22699,7 +23563,7 @@ AcDbDictionary
 281
 1
   3
-ACAD_XREC_ROUNDTRIP
+FBXASSET
 360
 4DF0
   0
@@ -22783,17 +23647,337 @@ ACAD_XREC_ROUNDTRIP
 360
 4DF5
   0
-XRECORD
+DICTIONARY
   5
 4DDB
+330
+4DB8
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DF6
+  0
+DICTIONARY
+  5
+4DDC
+330
+4DB9
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DF7
+  0
+DICTIONARY
+  5
+4DDD
+330
+4DBA
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DF8
+  0
+DICTIONARY
+  5
+4DDE
+330
+4DBB
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DF9
+  0
+DICTIONARY
+  5
+4DDF
+330
+4DBC
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DFA
+  0
+DICTIONARY
+  5
+4DE0
+330
+4DBD
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DFB
+  0
+DICTIONARY
+  5
+4DE1
+330
+4DBE
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DFC
+  0
+DICTIONARY
+  5
+4DE2
+330
+4DBF
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DFD
+  0
+DICTIONARY
+  5
+4DE3
+330
+4DC0
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DFE
+  0
+DICTIONARY
+  5
+4DE4
+330
+4DC1
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4DFF
+  0
+DICTIONARY
+  5
+4DE5
+330
+4DC2
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E00
+  0
+DICTIONARY
+  5
+4DE6
+330
+4DC3
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E01
+  0
+DICTIONARY
+  5
+4DE7
+330
+4DC4
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E02
+  0
+DICTIONARY
+  5
+4DE8
+330
+4DC5
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E03
+  0
+DICTIONARY
+  5
+4DE9
+330
+4DC6
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E04
+  0
+DICTIONARY
+  5
+4DEA
+330
+4DC7
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E05
+  0
+DICTIONARY
+  5
+4DEB
+330
+4DC8
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E06
+  0
+DICTIONARY
+  5
+4DEC
+330
+4DC9
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E07
+  0
+DICTIONARY
+  5
+4DED
+330
+4DCA
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E08
+  0
+DICTIONARY
+  5
+4DEE
+330
+4DCB
+100
+AcDbDictionary
+280
+1
+281
+1
+  3
+ACAD_XREC_ROUNDTRIP
+360
+4E09
+  0
+XRECORD
+  5
+4DEF
 102
 {ACAD_REACTORS
 330
-4DC0
+4DD4
 102
 }
 330
-4DC0
+4DD4
 100
 AcDbXrecord
 280
@@ -22809,15 +23993,15 @@ FLAGS
   0
 XRECORD
   5
-4DDC
+4DF0
 102
 {ACAD_REACTORS
 330
-4DC1
+4DD5
 102
 }
 330
-4DC1
+4DD5
 100
 AcDbXrecord
 280
@@ -24117,5122 +25301,6 @@ B99F37D4786DFE0D504B010214001400060808004F74585B00000000000000000000000037000000
   0
 XRECORD
   5
-4DDD
-102
-{ACAD_REACTORS
-330
-4DC2
-102
-}
-330
-4DC2
-100
-AcDbXrecord
-280
-1
-102
-DISPLAYNAME
-  1
-Imperial24
-102
-FLAGS
- 90
-0
-  0
-XRECORD
-  5
-4DDE
-102
-{ACAD_REACTORS
-330
-4DC3
-102
-}
-330
-4DC3
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-1
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-0
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DDF
-102
-{ACAD_REACTORS
-330
-4DC4
-102
-}
-330
-4DC4
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE0
-102
-{ACAD_REACTORS
-330
-4DC5
-102
-}
-330
-4DC5
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE1
-102
-{ACAD_REACTORS
-330
-4DC6
-102
-}
-330
-4DC6
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE2
-102
-{ACAD_REACTORS
-330
-4DC7
-102
-}
-330
-4DC7
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE3
-102
-{ACAD_REACTORS
-330
-4DC8
-102
-}
-330
-4DC8
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE4
-102
-{ACAD_REACTORS
-330
-4DC9
-102
-}
-330
-4DC9
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-0
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-0
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-0
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-0
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-0
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-0
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-0
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-0
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-0
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-0
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-0
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-0
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-0
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-0
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-0
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-0
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-0
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-0
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-0
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-0
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-0
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-0
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-0
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-0
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-0
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-0
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-0
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-0
-  0
-XRECORD
-  5
-4DE5
-102
-{ACAD_REACTORS
-330
-4DCA
-102
-}
-330
-4DCA
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE6
-102
-{ACAD_REACTORS
-330
-4DCB
-102
-}
-330
-4DCB
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE7
-102
-{ACAD_REACTORS
-330
-4DCC
-102
-}
-330
-4DCC
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE8
-102
-{ACAD_REACTORS
-330
-4DCD
-102
-}
-330
-4DCD
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DE9
-102
-{ACAD_REACTORS
-330
-4DCE
-102
-}
-330
-4DCE
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DEA
-102
-{ACAD_REACTORS
-330
-4DCF
-102
-}
-330
-4DCF
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DEB
-102
-{ACAD_REACTORS
-330
-4DD0
-102
-}
-330
-4DD0
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-0
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-0
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-0
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-0
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-0
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-0
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-0
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-0
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-0
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-0
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-0
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-0
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-0
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-0
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-0
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-0
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-0
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-0
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-0
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-0
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-0
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-0
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-0
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-0
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-0
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-0
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-0
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-0
-  0
-XRECORD
-  5
-4DEC
-102
-{ACAD_REACTORS
-330
-4DD1
-102
-}
-330
-4DD1
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DED
-102
-{ACAD_REACTORS
-330
-4DD2
-102
-}
-330
-4DD2
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-0
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-0
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-0
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-0
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-0
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-0
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-0
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-0
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-0
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-0
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-0
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-0
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-0
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-0
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-0
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-0
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-0
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-0
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-0
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-0
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-0
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-0
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-0
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-0
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-0
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-0
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-0
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-0
-  0
-XRECORD
-  5
-4DEE
-102
-{ACAD_REACTORS
-330
-4DD3
-102
-}
-330
-4DD3
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DEF
-102
-{ACAD_REACTORS
-330
-4DD4
-102
-}
-330
-4DD4
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
-4DF0
-102
-{ACAD_REACTORS
-330
-4DD5
-102
-}
-330
-4DD5
-100
-AcDbXrecord
-280
-1
-102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
-  1
-strokes_ogs.tif
-102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
-0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
-  0
-XRECORD
-  5
 4DF1
 102
 {ACAD_REACTORS
@@ -29247,257 +25315,13 @@ AcDbXrecord
 280
 1
 102
-RTVSPost2010Prop28
-280
-0
-102
-RTVSPost2010PropOp28
- 70
-1
-102
-RTVSPost2010Prop29
-280
-1
-102
-RTVSPost2010PropOp29
- 70
-1
-102
-RTVSPost2010Prop30
-280
-1
-102
-RTVSPost2010PropOp30
- 70
-1
-102
-RTVSPost2010Prop31
-280
-0
-102
-RTVSPost2010PropOp31
- 70
-1
-102
-RTVSPost2010Prop32
-280
-0
-102
-RTVSPost2010PropOp32
- 70
-1
-102
-RTVSPost2010Prop33
-280
-0
-102
-RTVSPost2010PropOp33
- 70
-1
-102
-RTVSPost2010Prop34
-280
-0
-102
-RTVSPost2010PropOp34
- 70
-1
-102
-RTVSPost2010Prop35
-280
-0
-102
-RTVSPost2010PropOp35
- 70
-1
-102
-RTVSPost2010Prop36
-280
-0
-102
-RTVSPost2010PropOp36
- 70
-1
-102
-RTVSPost2010Prop37
- 90
-50
-102
-RTVSPost2010PropOp37
- 70
-1
-102
-RTVSPost2010Prop38
-140
-0.0
-102
-RTVSPost2010PropOp38
- 70
-1
-102
-RTVSPost2010Prop39
-140
-1.0
-102
-RTVSPost2010PropOp39
- 70
-1
-102
-RTVSPost2010Prop40
- 90
-0
-102
-RTVSPost2010PropOp40
- 70
-1
-102
-RTVSPost2010Prop41ColorIndex
- 90
-18
-102
-RTVSPost2010Prop41ColorRGB
- 90
-0
-102
-RTVSPost2010PropOp41
- 70
-1
-102
-RTVSPost2010Prop42
- 90
-50
-102
-RTVSPost2010PropOp42
- 70
-1
-102
-RTVSPost2010Prop43
- 90
-3
-102
-RTVSPost2010PropOp43
- 70
-1
-102
-RTVSPost2010Prop44ColorIndex
- 90
-5
-102
-RTVSPost2010Prop44ColorRGB
- 90
-255
-102
-RTVSPost2010PropOp44
- 70
-1
-102
-RTVSPost2010Prop45
-280
-0
-102
-RTVSPost2010PropOp45
- 70
-1
-102
-RTVSPost2010Prop46
- 90
-50
-102
-RTVSPost2010PropOp46
- 70
-1
-102
-RTVSPost2010Prop47
- 90
-50
-102
-RTVSPost2010PropOp47
- 70
-1
-102
-RTVSPost2010Prop48
- 90
-50
-102
-RTVSPost2010PropOp48
- 70
-1
-102
-RTVSPost2010Prop49
-280
-0
-102
-RTVSPost2010PropOp49
- 70
-1
-102
-RTVSPost2010Prop50
- 90
-50
-102
-RTVSPost2010PropOp50
- 70
-1
-102
-RTVSPost2010Prop51ColorIndex
- 90
-256
-102
-RTVSPost2010Prop51ColorRGB
- 90
--16777216
-102
-RTVSPost2010PropOp51
- 70
-0
-102
-RTVSPost2010Prop52
-140
-1.0
-102
-RTVSPost2010PropOp52
- 70
-0
-102
-RTVSPost2010Prop53
- 90
-2
-102
-RTVSPost2010PropOp53
- 70
-1
-102
-RTVSPost2010Prop54
+DISPLAYNAME
   1
-strokes_ogs.tif
+Imperial24
 102
-RTVSPost2010PropOp54
- 70
-1
-102
-RTVSPost2010Prop55
-280
+FLAGS
+ 90
 0
-102
-RTVSPost2010PropOp55
- 70
-1
-102
-RTVSPost2010Prop56
-140
-1.0
-102
-RTVSPost2010PropOp56
- 70
-1
-102
-RTVSPost2010Prop57
-140
-1.0
-102
-RTVSPost2010PropOp57
- 70
-1
   0
 XRECORD
   5
@@ -29517,7 +25341,7 @@ AcDbXrecord
 102
 RTVSPost2010Prop28
 280
-0
+1
 102
 RTVSPost2010PropOp28
  70
@@ -29533,7 +25357,7 @@ RTVSPost2010PropOp29
 102
 RTVSPost2010Prop30
 280
-1
+0
 102
 RTVSPost2010PropOp30
  70
@@ -30314,6 +26138,5366 @@ XRECORD
 }
 330
 4DDA
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DF6
+102
+{ACAD_REACTORS
+330
+4DDB
+102
+}
+330
+4DDB
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DF7
+102
+{ACAD_REACTORS
+330
+4DDC
+102
+}
+330
+4DDC
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DF8
+102
+{ACAD_REACTORS
+330
+4DDD
+102
+}
+330
+4DDD
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+0
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+0
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+0
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+0
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+0
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+0
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+0
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+0
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+0
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+0
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+0
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+0
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+0
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+0
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+0
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+0
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+0
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+0
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+0
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+0
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+0
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+0
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+0
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+0
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+0
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+0
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+0
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+0
+  0
+XRECORD
+  5
+4DF9
+102
+{ACAD_REACTORS
+330
+4DDE
+102
+}
+330
+4DDE
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DFA
+102
+{ACAD_REACTORS
+330
+4DDF
+102
+}
+330
+4DDF
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DFB
+102
+{ACAD_REACTORS
+330
+4DE0
+102
+}
+330
+4DE0
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DFC
+102
+{ACAD_REACTORS
+330
+4DE1
+102
+}
+330
+4DE1
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DFD
+102
+{ACAD_REACTORS
+330
+4DE2
+102
+}
+330
+4DE2
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DFE
+102
+{ACAD_REACTORS
+330
+4DE3
+102
+}
+330
+4DE3
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4DFF
+102
+{ACAD_REACTORS
+330
+4DE4
+102
+}
+330
+4DE4
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+0
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+0
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+0
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+0
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+0
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+0
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+0
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+0
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+0
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+0
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+0
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+0
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+0
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+0
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+0
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+0
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+0
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+0
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+0
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+0
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+0
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+0
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+0
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+0
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+0
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+0
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+0
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+0
+  0
+XRECORD
+  5
+4E00
+102
+{ACAD_REACTORS
+330
+4DE5
+102
+}
+330
+4DE5
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4E01
+102
+{ACAD_REACTORS
+330
+4DE6
+102
+}
+330
+4DE6
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+0
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+0
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+0
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+0
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+0
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+0
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+0
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+0
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+0
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+0
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+0
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+0
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+0
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+0
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+0
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+0
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+0
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+0
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+0
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+0
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+0
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+0
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+0
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+0
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+0
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+0
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+0
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+0
+  0
+XRECORD
+  5
+4E02
+102
+{ACAD_REACTORS
+330
+4DE7
+102
+}
+330
+4DE7
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4E03
+102
+{ACAD_REACTORS
+330
+4DE8
+102
+}
+330
+4DE8
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4E04
+102
+{ACAD_REACTORS
+330
+4DE9
+102
+}
+330
+4DE9
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4E05
+102
+{ACAD_REACTORS
+330
+4DEA
+102
+}
+330
+4DEA
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4E06
+102
+{ACAD_REACTORS
+330
+4DEB
+102
+}
+330
+4DEB
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4E07
+102
+{ACAD_REACTORS
+330
+4DEC
+102
+}
+330
+4DEC
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4E08
+102
+{ACAD_REACTORS
+330
+4DED
+102
+}
+330
+4DED
+100
+AcDbXrecord
+280
+1
+102
+RTVSPost2010Prop28
+280
+0
+102
+RTVSPost2010PropOp28
+ 70
+1
+102
+RTVSPost2010Prop29
+280
+1
+102
+RTVSPost2010PropOp29
+ 70
+1
+102
+RTVSPost2010Prop30
+280
+1
+102
+RTVSPost2010PropOp30
+ 70
+1
+102
+RTVSPost2010Prop31
+280
+0
+102
+RTVSPost2010PropOp31
+ 70
+1
+102
+RTVSPost2010Prop32
+280
+0
+102
+RTVSPost2010PropOp32
+ 70
+1
+102
+RTVSPost2010Prop33
+280
+0
+102
+RTVSPost2010PropOp33
+ 70
+1
+102
+RTVSPost2010Prop34
+280
+0
+102
+RTVSPost2010PropOp34
+ 70
+1
+102
+RTVSPost2010Prop35
+280
+0
+102
+RTVSPost2010PropOp35
+ 70
+1
+102
+RTVSPost2010Prop36
+280
+0
+102
+RTVSPost2010PropOp36
+ 70
+1
+102
+RTVSPost2010Prop37
+ 90
+50
+102
+RTVSPost2010PropOp37
+ 70
+1
+102
+RTVSPost2010Prop38
+140
+0.0
+102
+RTVSPost2010PropOp38
+ 70
+1
+102
+RTVSPost2010Prop39
+140
+1.0
+102
+RTVSPost2010PropOp39
+ 70
+1
+102
+RTVSPost2010Prop40
+ 90
+0
+102
+RTVSPost2010PropOp40
+ 70
+1
+102
+RTVSPost2010Prop41ColorIndex
+ 90
+18
+102
+RTVSPost2010Prop41ColorRGB
+ 90
+0
+102
+RTVSPost2010PropOp41
+ 70
+1
+102
+RTVSPost2010Prop42
+ 90
+50
+102
+RTVSPost2010PropOp42
+ 70
+1
+102
+RTVSPost2010Prop43
+ 90
+3
+102
+RTVSPost2010PropOp43
+ 70
+1
+102
+RTVSPost2010Prop44ColorIndex
+ 90
+5
+102
+RTVSPost2010Prop44ColorRGB
+ 90
+255
+102
+RTVSPost2010PropOp44
+ 70
+1
+102
+RTVSPost2010Prop45
+280
+0
+102
+RTVSPost2010PropOp45
+ 70
+1
+102
+RTVSPost2010Prop46
+ 90
+50
+102
+RTVSPost2010PropOp46
+ 70
+1
+102
+RTVSPost2010Prop47
+ 90
+50
+102
+RTVSPost2010PropOp47
+ 70
+1
+102
+RTVSPost2010Prop48
+ 90
+50
+102
+RTVSPost2010PropOp48
+ 70
+1
+102
+RTVSPost2010Prop49
+280
+0
+102
+RTVSPost2010PropOp49
+ 70
+1
+102
+RTVSPost2010Prop50
+ 90
+50
+102
+RTVSPost2010PropOp50
+ 70
+1
+102
+RTVSPost2010Prop51ColorIndex
+ 90
+256
+102
+RTVSPost2010Prop51ColorRGB
+ 90
+-16777216
+102
+RTVSPost2010PropOp51
+ 70
+0
+102
+RTVSPost2010Prop52
+140
+1.0
+102
+RTVSPost2010PropOp52
+ 70
+0
+102
+RTVSPost2010Prop53
+ 90
+2
+102
+RTVSPost2010PropOp53
+ 70
+1
+102
+RTVSPost2010Prop54
+  1
+strokes_ogs.tif
+102
+RTVSPost2010PropOp54
+ 70
+1
+102
+RTVSPost2010Prop55
+280
+0
+102
+RTVSPost2010PropOp55
+ 70
+1
+102
+RTVSPost2010Prop56
+140
+1.0
+102
+RTVSPost2010PropOp56
+ 70
+1
+102
+RTVSPost2010Prop57
+140
+1.0
+102
+RTVSPost2010PropOp57
+ 70
+1
+  0
+XRECORD
+  5
+4E09
+102
+{ACAD_REACTORS
+330
+4DEE
+102
+}
+330
+4DEE
 100
 AcDbXrecord
 280

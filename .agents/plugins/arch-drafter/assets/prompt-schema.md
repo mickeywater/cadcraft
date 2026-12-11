@@ -1,9 +1,9 @@
 # prompt-schema（arch-drafter 建筑规格输入模式说明）
 
-- 机器版：`assets/prompt-schema.yaml`（v0.4.0，字段约束以 yaml 为准，本文件为解读与话术）。
+- 机器版：`assets/prompt-schema.yaml`（v0.5.0，字段约束以 yaml 为准，本文件为解读与话术）。
 - 依据：`benchmarks/workshop-annex/source-analysis.md`（6 张原图反向提炼）+ `assets/mapping-schema.md`（画法引用）。
-- 产出：`building-spec.yaml`（Grill 收敛结果，须通过 §5 结构校验 R1–R6 + R5b/R5c + R7/R8）。
-- 版本：0.4.0（Phase 5：内天沟 center 表达＋实例 rotation；变更见 §6）。数字口径：长度/坐标 mm（整数优先，小数至多 1 位），标高 m（3 位小数），坡度 %（至多 1 位小数），轴号一律字符串。
+- 产出：`building-spec.yaml`（Grill 收敛结果，须通过 §5 结构校验 R1–R6 + R5b/R5c + R7/R8 + R9/R10）。
+- 版本：0.5.0（P2：分区屋面＋箭线坡度＋多层骨架＋r6_waiver 标准化；旧 0.4.0 spec 兼容放行；变更见 §6）。数字口径：长度/坐标 mm（整数优先，小数至多 1 位），标高 m（3 位小数），坡度 %（至多 1 位小数），轴号一律字符串。
 
 ## 1 七域总览
 
@@ -22,7 +22,7 @@
 
 ## 2 字段定义（按域，必填 ★ / 选填 ☆）
 
-### 2.1 project（9 字段）
+### 2.1 project（10 字段）
 
 | 字段 | 必填 | 类型 | 默认 | 说明 |
 |---|---|---|---|---|
@@ -30,8 +30,9 @@
 | `building_name` | ★ | string | — | 单体名称（中文） |
 | `building_class` | ☆ | enum | 戊类 ※ | 甲/乙/丙/丁/戊五选一（E10，错别字 R3 拦截） |
 | `fire_rating` | ☆ | enum | 二级 ※ | 一/二/三/四级四选一（E10，错别字 R3 拦截） |
-| `floors_above_ground` | ★ | integer | — | 地上层数 |
-| `drawing_scale` | ★ | enum | 1:150 ※ | 1:50/1:100/1:150/1:200（须配 `_TCH_ARCH&&150` 样式族） |
+| `floors_above_ground` | ★ | integer | — | 地上层数（多层时宜等于 `floors[]` 长度，R9 WARN） |
+| `floors` | ☆ | list | `[]` | 多层骨架 `[{floor, name, elevation_m}]`（P2 skeleton；绘图暂按单层执行，多层几何后票） |
+| `drawing_scale` | ★ | enum | 1:150 ※ | 1:50/1:100/1:150/1:200（须配 `_TCH_ARCH&&50/100/150/200` 样式族，按 scale 取项，P3） |
 | `sheet_set` | ★ | list | — | 出图清单，元素 `{drawing, title}`，顺序即验收顺序 |
 | `length_unit` | ★ | enum | mm | 固定 mm，不可更改 |
 | `elevation_unit` | ★ | enum | m | 固定 m，不可更改 |
@@ -79,13 +80,14 @@ workshop-annex 注意：前后立面檐口 5.300、山墙 5.400，按源分列�
 幕墙实例 `curtain_walls[].instances[]`：`at`（★，插入点）+ `scale`（☆，默认 `[1,1]`）
 + `rotation`（☆整数，默认 0，常规 0/90/180/270，见 R8）。
 
-### 2.5 openings（3 字段；instances 展开见下，E9）
+### 2.5 openings（4 字段；instances 展开见下，E9）
 
 | 字段 | 必填 | 类型 | 默认 | 说明 |
 |---|---|---|---|---|
 | `doors` | ☆ | list | `[]` | 门 `[{mark, width_mm, block, instances}]`，`width_mm` 即块 scale.x |
 | `windows` | ☆ | list | `[]` | 窗 `[{mark, width_mm, kind, block, paint_spec?, instances}]`，`kind` 含百叶 louver |
 | `label_rule` | ★ | map | — | 编号规则固定值：`_TCH_WINDOW` / 446.25 / 洞口上方居中；`offset_mm` 默认 390（D11） |
+| `r6_waiver` | ☆ | string | — | R6 豁免（标准化：`理由，用户YYYY-MM-DD确认`；非空放行 R6，review C1 转 SKIP-豁免见 P6） |
 
 门实例 `doors[].instances[]` 内部结构：
 
@@ -104,21 +106,22 @@ workshop-annex 注意：前后立面檐口 5.300、山墙 5.400，按源分列�
 必填（R5b 三者互锁：louver⟺NONE⟺paint_spec）；有块窗种不得填 `paint_spec`
 （无 default 键，缺键=无，R2v2）。不许把百叶扔进 `general_notes` 自由文本冒充收敛。
 
-R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并在运行记录留豁免理由。
+R6：`doors` + `windows` 至少一项非空；纯墙体/纯屋顶 0 门窗须用户亲口确认并写入 `openings.r6_waiver`（标准化格式，WARN 放行）。
 无编号门 `mark` 填 `NONE_序号`。
 
-### 2.6 roof_drainage（6 字段）
+### 2.6 roof_drainage（7 字段）
 
 | 字段 | 必填 | 类型 | 默认 | 说明 |
 |---|---|---|---|---|
-| `roof_type` | ★ | enum | — | accessible=上人 / inaccessible=不上人 |
-| `slopes` | ☆ | list | `[]` | 坡度 `[{value_percent, triangle_orientation, label_at}]`；三角几何见 mapping-schema §6.4 |
+| `roof_type` | ★ | enum | — | accessible=上人 / inaccessible=不上人 / maintenance=检修（P2 新增；`roof_zones` 非空时为默认回退值） |
+| `roof_zones` | ☆ | list | `[]` | 分区屋面 `[{id, roof_type, elevation_m, bounds?}]`（P2；每区独立类型与标高，高低跨由此表达；`bounds` 缺键=逻辑分区） |
+| `slopes` | ☆ | list | `[]` | 坡度 `[{value_percent, style?, arrow_size?, triangle_orientation?, label_at}]`；`style` 默认 triangle（三角几何见 mapping-schema §6.4），leader=箭线坡度（配 `arrow_size` 默认 500，R10） |
 | `drains` | ☆ | list | `[]` | 雨水斗 `[{id, at, mirror_y}]`（A-DRAIN-01, scale 1.5, Ø281） |
 | `downspouts` | ☆ | list | `[]` | 雨水立管 `[{id, at}]`（TG_Y 覆盖，唯一例外） |
 | `overflows` | ☆ | list | `[]` | 溢流口 `[{id, at, diameter_mm}]`（r75 圆，洞径默认 150 ※） |
 | `gutters` | ☆ | list | `[]` | 排水沟 `[{id, along, from_mm, to_mm, width_mm}]`（画法见 mapping §6.4；`width_mm` 默认 500，D10；`along` 另有 `center`=中间内天沟，此时 `center_mm` 必填（R7，X 向沟给 Y，本版仅 X 向）） |
 
-坡度字图面写作 `0.5%%%`/`5%%%`（渲染为 %）；5% 配竖三角、0.5% 配横三角。
+坡度字图面写作：triangle `0.5%%%`/`5%%%`（渲染为 %），5% 配竖三角、0.5% 配横三角；leader `10%`/`2%`/`1%`（箭线，引线+注记，箭头 500 经 overrides 生效，P3 按 scale 联动）。
 
 ### 2.7 equipment_annotations（8 字段）
 
@@ -165,11 +168,11 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 再问本轮项；用户说"按常规/你定"时填入 §3 默认并标记来源；用户数字与原图规律冲突时
 复核一遍，不擅自覆盖。
 
-### 第 1 轮：骨架与标高（域 1+2+3，约 8~12 问）
+### 第 1 轮：骨架与标高（域 1+2+3，约 8~13 问）
 
-1. 项目名称、单体名称、地上层数？（→ `project` 三必填，无默认，必须问）
+1. 项目名称、单体名称、地上层数？（→ `project` 三必填，无默认，必须问；多层追问各层层名与楼面标高 → `floors[]`，R9）
 2. 火灾危险性类别、耐火等级？（→ D1/D2；用户说"常规"则填戊类/二级并声明来源）
-3. 出图比例？（→ D3；默认 1:150，声明须配 `_TCH_ARCH&&150` 样式族）
+3. 出图比例？（→ D3；默认 1:150，声明须配族内对应项 `_TCH_ARCH&&50/100/150/200` 按 scale 取项，P3）
 4. 出哪几张图？（→ `sheet_set`；默认 6 张全套，顺序即验收顺序）
 5. 数字轴几条、轴号、间距？（→ `numbered_axes`；提醒"缺号请直说，如无 2/17 轴"）
 6. 字母轴几条、轴号、进深？（→ `lettered_axes`）
@@ -190,12 +193,12 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 7. 门：编号、宽度、块、每个安装点（坐标/墙段/镜像）？（→ `doors`；无编号用 NONE_序号）
 8. 窗（含百叶）：编号、宽度、类型、块、安装点？（→ `windows`；提醒百叶归 louver）
 9. （告知非问）编号规则固定：`_TCH_WINDOW`/446.25/洞口上方居中，间距默认 390（D11，源实测众数）。（→ `label_rule`）
-10. 门窗若全无：与用户确认纯墙体建筑，记录豁免理由。（→ R6）
+10. 门窗若全无：与用户确认纯墙体/纯屋顶 0 门窗设计，写入 `openings.r6_waiver`（标准化格式`理由，用户YYYY-MM-DD确认`，R6 WARN 放行）。（→ R6）
 
-### 第 3 轮：屋面细部与设备（域 6+7，约 8~10 问）
+### 第 3 轮：屋面细部与设备（域 6+7，约 8~12 问）
 
-1. 上人/不上人屋面？（→ `roof_type`，无默认，必须问）
-2. 坡度：几处、坡度值、三角朝向、注记位置？（→ `slopes`；提醒 5% 配竖三角、0.5% 配横三角）
+1. 上人/不上人/检修屋面？单区还是分区（高低跨/混合屋面）？（→ `roof_type` 必问 + `roof_zones[]`，每区类型与标高，R9）
+2. 坡度：几处、坡度值、三角还是箭线、注记位置？（→ `slopes`；triangle 提醒 5% 配竖三角、0.5% 配横三角；leader 追问箭头尺寸默认 500，R10）
 3. 雨水斗：几个、坐标、是否镜像？（→ `drains`）
 4. 雨水立管位置？（→ `downspouts`；说明 TG_Y 线型自动处理）
 5. 溢流口：几个、圆心、洞径？（→ `overflows` + D8）
@@ -212,9 +215,9 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 三轮问完 → 组装 `building-spec.yaml` → 跑 §5 结构校验 → 通过则交付，
 不通过则返回对应轮次补问（缺失/类型/引用错误定位到字段级）。
 
-## 5 结构校验规则 R1–R6 + R5b/R5c（与 prompt-schema.yaml 尾部一致，yaml 为准）
+## 5 结构校验规则 R1–R6 + R5b/R5c + R7/R8 + R9/R10（与 prompt-schema.yaml 尾部一致，yaml 为准）
 
-- R1 顶层：`schema` == `prompt-schema`，`spec_version` == yaml `version`，7 域齐全，无多余顶层键。
+- R1 顶层：`schema` == `prompt-schema`，`spec_version` == yaml `version`（旧 `0.4.0` 兼容 WARN 放行），7 域齐全，无多余顶层键。
 - R2 必填（v2）：required=true 不得缺失、不得 null；required=false 缺键时有非空默认用默认、
   无 default 键允许缺键（=无），仅 2 个待定 null 字段须显式给值或 null。
 - R3 类型：string/number/integer（bool 不算）/boolean/enum（值在表内，E10 类别错别字拦截）/list/map；带 unit 的 number 须合数字口径。
@@ -222,9 +225,11 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 - R5 引用：`floor_level_key` 命中 `levels[].key`；`wall_ref` 必填，外墙 id 命中或哨兵 INTERIOR/FACADE，空串非法；`block`（NONE 除外）命中 template.dxf 块定义。
 - R5b 百叶互锁：`kind: louver` ⟺ `block: NONE` ⟺ `paint_spec` 必填。
 - R5c 注记 warning：`fire_note` 非空非 REF 告警（不判 FAIL），运行记录须说明例外原文。
-- R6 门窗非空：`doors`+`windows` 至少一项非空，否则运行记录留用户确认的豁免理由。
+- R6 门窗非空：`doors`+`windows` 至少一项非空，否则写入 `openings.r6_waiver`（标准化格式）WARN 放行。
 - R7 内天沟条件必填：`gutters[].along == center` 时 `center_mm` 必填，由 `build_anchor.py` A4 强制（缺失 `A4-center` FAIL）；本版仅支持 X 向内天沟。
 - R8 插入旋转：doors/plumbing/curtain/hvac/windows 实例 `rotation` 为整数（R3 类型覆盖；常规 0/90/180/270，135 系源残留复刻；arch-draw 照值插入）。
+- R9 多层/分区一致性（WARN 为主）：`floors[]` floor 号唯一、`floors_above_ground` 宜等于长度、`elevation_m` 宜命中标高表；`roof_zones[]` id 唯一；`bounds` 四轴号须命中轴表（未命中 review B8 FAIL）。
+- R10 坡度表达：`slopes[].style` 缺键默认 triangle；triangle 缺 `triangle_orientation` 则 review B9 FAIL；leader 省略 orientation（有值 WARN 忽略），`arrow_size` 默认 500；B9 配对仅判 triangle，leader 只判 B10 范围。
 
 ## 6 版本与回修
 
@@ -240,6 +245,10 @@ R6：`doors` + `windows` 至少一项非空；纯墙体建筑须用户确认并�
 - v0.4.0（Phase 5 源实测回修）：`gutters[].along` 加 `center`（中间内天沟）＋ `center_mm`
   （R7，along=center 时必填，本版仅 X 向）；doors/plumbing/curtain/hvac 实例加 `rotation`
   （R8，整数默认 0；windows 已有不改）；旧 spec 内容后向兼容（仅 `spec_version` 字串跟随）。
+- v0.5.0（P2 泛化）：`roof_drainage` 加 `roof_zones[]`（每区独立 `roof_type`/`elevation_m`/`bounds?`，R9）＋ `roof_type` 枚举加 `maintenance`；
+  `slopes[]` 加 `style`（triangle/leader，默认 triangle）＋ `arrow_size`（默认 500）＋ `triangle_orientation` 改选填（R10）；
+  `project` 加 `floors[]` 骨架（floor/name/elevation_m，R9）；`openings.r6_waiver` 标准化（格式+文档+C1 联动见 P6）；
+  旧 0.4.0 spec 内容后向兼容（`spec_version` 兼容 WARN 放行，见 R1）。
 - Phase 5 三联验收若发现字段缺失/口径漂移，回修本 schema（升版本）后重跑 Grill 模拟复验。
 
 ## 7 Grill 规律展开公式（E6：calc 可重算）

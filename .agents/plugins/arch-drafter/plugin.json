@@ -1,5 +1,6 @@
 {
   "name": "arch-drafter",
   "version": "0.1.0",
-  "description": "Self-contained local architecture drafting agent: Grill specs, draw via CADCraft MCP on template.dxf, review against library codes."
+  "description": "Self-contained local architecture drafting agent: Grill specs, draw via CADCraft MCP on template.dxf, review against library codes.",
+  "logo": "assets/logo.svg"
 }

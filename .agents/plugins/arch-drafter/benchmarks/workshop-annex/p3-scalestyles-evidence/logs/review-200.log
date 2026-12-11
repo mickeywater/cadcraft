@@ -1,0 +1,8 @@
+drawing: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p3-scalestyles-evidence/dxf/p3-out-200.dxf | entities-layers: 16
+[D2] PASS — skipped=0, readNotes=[]
+[D1] PASS — 288实体全在标准图层（16层）
+[D4] PASS — 含 _TCH_ARCH&&200（scale=1:200）
+[D3] PASS — 轴号覆盖（19个期望全命中，图面19个，sheet=roof-plan）
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50001（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50104（见 library/README.md §1 投放），本项跳过，基础校核继续。
+RESULT: PASS

@@ -9,7 +9,10 @@ A3 F2 复算：`# calc F2(start,step,n)` 逐组重算后续 at 项，0mm 比对�
     仅吸收浮点误差）；F1/F3/F4 记 SKIP-未实现（WARN，不拦截）。
 A4 排水锚点：gutter 中心线归并 + drain 落沟检查（沿墙向越界 FAIL，法向偏心 WARN）。
 A5 对齐预检：sheet 名合法 + 单表覆盖声明。
-输出：ANCHOR: PASS/FAIL + 逐项证据行；--out 落盘 anchor.json（Step 2 绘图唯一坐标源）。
+A6 自动避让（P4）：相邻轴距<1440mm（1.2×1200）贪心分层（层距 1400）+ 簇走廊折线引出，
+    气泡中心距≥1400零碰撞；注释按字高×字符数估 bbox，冲突 WARN 并给避让区间。
+输出：ANCHOR: PASS/FAIL + 逐项证据行；--out 落盘 anchor.json（Step 2 绘图唯一坐标源；
+  axes.bubbles 为避让后气泡/引出点，batch_draw.py 优先消费）。
 退出码：0=PASS，1=FAIL，2=用法错。WARN/SKIP 不阻塞，但须入运行记录。
 """
 import re
@@ -298,6 +301,184 @@ def main():
         f"单锚点表覆盖：{len(anchor_axes['numbered_axes'])}数字轴/"
         f"{len(anchor_axes['lettered_axes'])}字母轴/"
         f"{len(levels_mm)}标高/6图共享，无漂移源")
+
+    # ---- A6 自动避让（P4） ----
+    # 常数与 mapping §6.1 同源：气泡 Ø1200，数字基位 Y-4089.5/边-3489.5，字母基位 X-3323.7/边-2723.7
+    DENSE_T = 1440.0  # 1.2×1200
+    LAYER_D = 1400.0  # 层距（中心距≥1400）
+    NUM_Y0, NUM_YE = -4089.5, -3489.5
+    LET_X0, LET_XE = -3323.7, -2723.7
+    nums_sorted = sorted([(a["id"], float(a["position_mm"])) for a in axes["numbered_axes"]],
+                         key=lambda t: t[1])
+    lets_sorted = sorted([(a["id"], float(a["position_mm"])) for a in axes["lettered_axes"]],
+                         key=lambda t: t[1])
+    xmin = min(x for _, x in nums_sorted)
+    ymin = min(y for _, y in lets_sorted)
+
+    def color_levels(items):
+        """贪心分层：dx<1440 须异层（异层即距≥1400），返回 {id: level}。"""
+        levels = {}
+        for idx, (aid, pos) in enumerate(items):
+            used = set()
+            for j in range(idx):
+                bid, bpos = items[j]
+                if abs(pos - bpos) < DENSE_T:
+                    used.add(levels[bid])
+            k = 0
+            while k in used:
+                k += 1
+            levels[aid] = k
+        return levels
+
+    def clusters(items):
+        """密集簇：相邻 gap<1440 连通，返回 [[(id,pos),...],...]。"""
+        if not items:
+            return []
+        cl, cur = [], [items[0]]
+        for it in items[1:]:
+            if it[1] - cur[-1][1] < DENSE_T:
+                cur.append(it)
+            else:
+                cl.append(cur)
+                cur = [it]
+        cl.append(cur)
+        return [c for c in cl if len(c) > 1]
+
+    num_lv = color_levels(nums_sorted)
+    let_lv = color_levels(lets_sorted)
+    num_cl = clusters(nums_sorted)
+    let_cl = clusters(lets_sorted)
+    # 簇走廊：数字东侧 max+800，字母南侧 min-800
+    num_corr = {}
+    for c in num_cl:
+        cx = max(p for _, p in c) + 800.0
+        for aid, _ in c:
+            num_corr[aid] = cx
+    let_corr = {}
+    for c in let_cl:
+        cy = min(p for _, p in c) - 800.0
+        for aid, _ in c:
+            let_corr[aid] = cy
+    bubbles = []
+    for aid, x in nums_sorted:
+        k = num_lv[aid]
+        by = NUM_Y0 - k * LAYER_D
+        if k == 0:
+            pts = [[x, ymin], [x, NUM_YE]]
+        else:
+            cx = num_corr.get(aid, x + 800.0)
+            bye = by + 600.0
+            pts = [[x, ymin], [cx, NUM_YE], [cx, bye], [x, bye]]
+        bubbles.append({"id": aid, "dir": "numbered", "at": [x, by],
+                        "level": k, "leader_pts": pts})
+    for aid, y in lets_sorted:
+        k = let_lv[aid]
+        bx = LET_X0 - k * LAYER_D
+        if k == 0:
+            pts = [[xmin, y], [LET_XE, y]]
+        else:
+            cy = let_corr.get(aid, y - 800.0)
+            bxe = bx + 600.0
+            pts = [[xmin, y], [LET_XE, cy], [bxe, cy], [bxe, y]]
+        bubbles.append({"id": aid, "dir": "lettered", "at": [bx, y],
+                        "level": k, "leader_pts": pts})
+    # 零碰撞校验：dx<1440 对中心距须≥1400（异层保证，机查兜底）
+    import math
+    bad6 = []
+    for i in range(len(bubbles)):
+        for j in range(i + 1, len(bubbles)):
+            bi, bj = bubbles[i], bubbles[j]
+            if bi["dir"] != bj["dir"]:
+                continue
+            dx = abs(bi["at"][0] - bj["at"][0])
+            dy = abs(bi["at"][1] - bj["at"][1])
+            # 同向轴：沿轴向原始差距<1440 才须判（否则原始已拉开）
+            if bi["dir"] == "numbered":
+                raw = abs(bi["at"][0] - bj["at"][0])  # X 即轴位（气泡 X=轴位）
+            else:
+                raw = abs(bi["at"][1] - bj["at"][1])
+            if raw < DENSE_T:
+                dist = math.hypot(dx, dy)
+                if dist < 1400.0 - 1e-6:
+                    bad6.append(f"{bi['id']}-{bj['id']} 距{dist:.1f}<1400")
+    anchor["axes"]["bubbles"] = bubbles
+    n_dense = sum(1 for b in bubbles if b["level"] > 0)
+    if bad6:
+        rec("A6-bubble", "FAIL", f"气泡碰撞：{bad6[:6]}")
+    else:
+        rec("A6-bubble", "PASS",
+            f"{len(bubbles)}气泡零碰撞（密集错位{n_dense}个，数字簇{len(num_cl)}，字母簇{len(let_cl)}）")
+    # 注释避让区间：字高×字符数估 bbox（CJK 1.0×h，ASCII 0.7×h），重叠 WARN + 建议北移
+    def text_w(s, h):
+        w = 0.0
+        for ch in s:
+            o = ord(ch)
+            # CJK 基本区/全角：1.0h，其余 0.7h（ZYWK 宽比）
+            if (0x4E00 <= o <= 0x9FFF) or (0xFF00 <= o <= 0xFFEF) or o > 0x2000:
+                w += 1.0 * h
+            else:
+                w += 0.7 * h
+        return w
+    annots = []
+    num_map = {a["id"]: float(a["position_mm"]) for a in axes["numbered_axes"]}
+    let_map = {a["id"]: float(a["position_mm"]) for a in axes["lettered_axes"]}
+    for rm in spec["zones_envelope"]["rooms"]:
+        b = rm["bounds"]
+        try:
+            x0, x1 = num_map[b["from_numbered_axis"]], num_map[b["to_numbered_axis"]]
+            y0, y1 = let_map[b["from_lettered_axis"]], let_map[b["to_lettered_axis"]]
+        except KeyError:
+            continue
+        h = float(rm.get("label_height", 750))
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        w = text_w(rm["name"], h)
+        annots.append({"kind": "room", "text": rm["name"],
+                       "at": [cx, cy], "h": h,
+                       "bbox": [cx - w / 2, cy, cx + w / 2, cy + h]})
+    for sec in ("doors", "windows"):
+        for it in spec["openings"].get(sec, []) or []:
+            mark = it.get("mark", "")
+            if not mark or mark.startswith("NONE_"):
+                continue
+            for inst in it.get("instances", []) or []:
+                if inst.get("wall_ref") in ("", "FACADE"):
+                    continue
+                # 编号位置与 batch_draw 同口径简化：INTERIOR 上方 390，其余按墙（此处仅 INTERIOR 精确，其余近似）
+                at = inst["at"]
+                h = 446.25
+                w = text_w(mark, h)
+                # 近似取 at 上方 390（北墙等精确位由 batch 定，此处避让区间保守放大 2 倍高）
+                tx, ty = float(at[0]), float(at[1]) + 390.0
+                annots.append({"kind": "tag", "text": mark,
+                               "at": [tx, ty], "h": h,
+                               "bbox": [tx - w / 2, ty, tx + w / 2, ty + h * 2]})
+    for sl in spec["roof_drainage"].get("slopes", []) or []:
+        v = sl["value_percent"]
+        s = f"{int(float(v))}%" if float(v).is_integer() else f"{v}%"
+        h = 525.0
+        x, y = float(sl["label_at"][0]), float(sl["label_at"][1])
+        w = text_w(s, h)
+        annots.append({"kind": "slope", "text": s, "at": [x, y], "h": h,
+                       "bbox": [x, y, x + w, y + h]})
+    conflicts = []
+    for i in range(len(annots)):
+        for j in range(i + 1, len(annots)):
+            a, b = annots[i], annots[j]
+            ax0, ay0, ax1, ay1 = a["bbox"]
+            bx0, by0, bx1, by1 = b["bbox"]
+            if ax0 < bx1 and bx0 < ax1 and ay0 < by1 and by0 < ay1:
+                conflicts.append((i, j))
+    anchor["annotation_avoidance"] = {
+        "annots": annots,
+        "conflicts": [{"a": annots[i]["text"], "b": annots[j]["text"],
+                       "suggest": f"{annots[j]['text']}北移{annots[j]['h'] + 200:.0f}mm 或东移{(annots[i]['bbox'][2] - annots[j]['bbox'][0] + 200):.0f}mm"}
+                      for i, j in conflicts[:20]],
+    }
+    if conflicts:
+        rec("A6-annot", "WARN",
+            f"注释 bbox 重叠{len(conflicts)}对（首对：{anchor['annotation_avoidance']['conflicts'][0] if anchor['annotation_avoidance']['conflicts'] else {}}），避让区间见 anchor.annotation_avoidance")
+    else:
+        rec("A6-annot", "PASS", f"{len(annots)}注释 bbox 零重叠")
 
     # ---- 输出 ----
     for cid, verdict, detail in results:

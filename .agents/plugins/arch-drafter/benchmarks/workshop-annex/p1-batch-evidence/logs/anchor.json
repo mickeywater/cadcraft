@@ -1,0 +1,261 @@
+{
+  "spec": ".agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml",
+  "schema_version": "0.4.0",
+  "axes": {
+    "numbered_axes": {
+      "1": 0,
+      "3": 7500,
+      "4": 15000,
+      "5": 22500,
+      "6": 30000,
+      "7": 37500,
+      "8": 45000,
+      "9": 50550,
+      "10": 52250,
+      "11": 62700,
+      "12": 73500,
+      "13": 75600,
+      "14": 82500,
+      "15": 90000,
+      "16": 97500,
+      "18": 105000
+    },
+    "lettered_axes": {
+      "A": 0,
+      "B": 2400,
+      "C": 9000
+    },
+    "unnumbered_axes": [
+      {
+        "direction": "X",
+        "position_mm": 51150,
+        "applies_to": [
+          "roof-plan",
+          "ground-floor-plan",
+          "front-elevation",
+          "rear-elevation"
+        ]
+      },
+      {
+        "direction": "X",
+        "position_mm": 51650,
+        "applies_to": [
+          "roof-plan",
+          "ground-floor-plan",
+          "front-elevation",
+          "rear-elevation"
+        ]
+      },
+      {
+        "direction": "X",
+        "position_mm": 74100,
+        "applies_to": [
+          "roof-plan",
+          "ground-floor-plan",
+          "front-elevation",
+          "rear-elevation"
+        ]
+      },
+      {
+        "direction": "X",
+        "position_mm": 75000,
+        "applies_to": [
+          "roof-plan",
+          "ground-floor-plan",
+          "front-elevation",
+          "rear-elevation"
+        ]
+      },
+      {
+        "direction": "X",
+        "position_mm": 18500,
+        "applies_to": [
+          "ground-floor-plan"
+        ]
+      },
+      {
+        "direction": "X",
+        "position_mm": 60000,
+        "applies_to": [
+          "ground-floor-plan"
+        ]
+      },
+      {
+        "direction": "Y",
+        "position_mm": 4500,
+        "applies_to": [
+          "ground-floor-plan"
+        ]
+      }
+    ]
+  },
+  "levels_mm": {
+    "outdoor_ground": -150,
+    "indoor_floor": 0,
+    "sanitary_low1": -20,
+    "sanitary_low2": -8,
+    "rail_4700": 4700,
+    "eaves_front": 5300,
+    "eaves_gable": 5400,
+    "parapet_top": 6000
+  },
+  "y_lines_mm": {
+    "front": [
+      -150,
+      0,
+      5300
+    ],
+    "rear": [
+      0,
+      5300
+    ]
+  },
+  "eaves_gable_mm": 5400,
+  "f2": [
+    {
+      "line": 519,
+      "formula": [
+        4349.4,
+        1200.0,
+        3
+      ],
+      "axis": "y",
+      "fixed": 15350.0,
+      "items": [
+        [
+          15350.0,
+          4349.4
+        ],
+        [
+          15350.0,
+          5549.4
+        ],
+        [
+          15350.0,
+          6749.4
+        ]
+      ]
+    },
+    {
+      "line": 523,
+      "formula": [
+        19148.4,
+        700.0,
+        3
+      ],
+      "axis": "x",
+      "fixed": 5580.0,
+      "items": [
+        [
+          19148.4,
+          5580.0
+        ],
+        [
+          19848.4,
+          5580.0
+        ],
+        [
+          20548.4,
+          5580.0
+        ]
+      ]
+    },
+    {
+      "line": 527,
+      "formula": [
+        6250.0,
+        925.0,
+        3
+      ],
+      "axis": "y",
+      "fixed": 18400.0,
+      "items": [
+        [
+          18400.0,
+          6250.0
+        ],
+        [
+          18400.0,
+          7175.0
+        ],
+        [
+          18400.0,
+          8100.0
+        ]
+      ]
+    }
+  ],
+  "gutters": [
+    {
+      "id": "G2W",
+      "along": "north",
+      "from_mm": 0,
+      "to_mm": 51250,
+      "width_mm": 500,
+      "center_mm": 8750.0,
+      "span_axis": "x"
+    },
+    {
+      "id": "G2E",
+      "along": "north",
+      "from_mm": 75100,
+      "to_mm": 105000,
+      "width_mm": 500,
+      "center_mm": 8750.0,
+      "span_axis": "x"
+    },
+    {
+      "id": "M1",
+      "along": "center",
+      "from_mm": 51750,
+      "to_mm": 74700,
+      "width_mm": 500,
+      "center_mm": 4500,
+      "span_axis": "x"
+    }
+  ],
+  "drains": [
+    {
+      "id": "RD1",
+      "at": [
+        7150,
+        8750
+      ]
+    },
+    {
+      "id": "RD2",
+      "at": [
+        37200,
+        8750
+      ]
+    },
+    {
+      "id": "RD3",
+      "at": [
+        82850,
+        8750
+      ]
+    },
+    {
+      "id": "RD4",
+      "at": [
+        97850,
+        8750
+      ]
+    },
+    {
+      "id": "RD5",
+      "at": [
+        52100,
+        4500
+      ]
+    },
+    {
+      "id": "RD6",
+      "at": [
+        74375,
+        4500
+      ]
+    }
+  ]
+}

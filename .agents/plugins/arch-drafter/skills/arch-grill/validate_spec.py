@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""arch-grill building-spec 结构校验器（R1-R6 + R5b/R5c），随 skill 进版本（E1）。
+"""arch-grill building-spec 结构校验器（R1-R6 + R5b/R5c + R9/R10），随 skill 进版本（E1）。
 
 用法：python3 .agents/plugins/arch-drafter/skills/arch-grill/validate_spec.py <building-spec.yaml>
-退出码：0=PASS，1=FAIL。warning（R5c）只告警不判 FAIL。
+退出码：0=PASS，1=FAIL。warning（R5c/R9/R1-compat）只告警不判 FAIL。
 注：YAML parse 后尾零丢失（如 5.300 -> 5.3），unit 精度检查的是"精度上限"
 （m 不超过 3 位小数，mm/% 不超过 1 位），与 prompt-schema 口径一致。
+兼容：spec_version "0.4.0" 旧 spec 放行（WARN，建议升级），内容后向兼容（P2）。
 """
 import sys
 from decimal import Decimal
@@ -115,8 +116,12 @@ def main():
     # ---- R1 顶层 ----
     if spec.get("schema") != "prompt-schema":
         err("schema", f"须为 'prompt-schema'，实为 {spec.get('schema')!r}（R1）")
-    if str(spec.get("spec_version")) != str(schema["version"]):
-        err("spec_version", f"须为 {schema['version']!r}，实为 {spec.get('spec_version')!r}（R1）")
+    sv, cv = str(spec.get("spec_version")), str(schema["version"])
+    if sv != cv:
+        if sv == "0.4.0" and cv == "0.5.0":
+            warn("spec_version", f"旧版 {sv!r} 兼容放行，建议升级至 {cv!r}（R1-compat，不判 FAIL）")
+        else:
+            err("spec_version", f"须为 {schema['version']!r}，实为 {spec.get('spec_version')!r}（R1）")
     domains = schema["domains"]
     for dname in domains:
         if dname not in spec:
@@ -207,19 +212,58 @@ def main():
     except (KeyError, TypeError):
         pass
 
+    # ---- R9 多层/分区一致性（v0.5.0，WARN 为主；bounds 未命中 FAIL 交 review B8）----
+    try:
+        fl = spec["project"].get("floors", []) or []
+        ids = [f.get("id", f.get("floor")) for f in fl]
+        # floors 无 id 字段，用 floor 号唯一性
+        fns = [f.get("floor") for f in fl]
+        if len(fns) != len(set(fns)):
+            warn("project.floors", f"floor 号重复：{fns}（R9）")
+        nag = spec["project"].get("floors_above_ground")
+        if fl and nag is not None and nag != len(fl):
+            warn("project.floors", f"floors_above_ground={nag}≠len(floors)={len(fl)}（R9）")
+        try:
+            lvs = {lv["value_m"] for lv in spec["elevations"]["levels"]}
+            for i, f in enumerate(fl):
+                if f.get("elevation_m") not in lvs:
+                    warn(f"project.floors[{i}].elevation_m",
+                         f"{f.get('elevation_m')} 未命中 elevations.levels[].value_m（R9）")
+        except (KeyError, TypeError):
+            pass
+        zids = [z.get("id") for z in spec["roof_drainage"].get("roof_zones", []) or []]
+        if len(zids) != len(set(zids)):
+            warn("roof_drainage.roof_zones", f"id 重复：{zids}（R9）")
+    except (KeyError, TypeError):
+        pass
+
+    # ---- R10 坡度表达（v0.5.0）：triangle 缺 orientation 告警（FAIL 交 review B9），leader 带 orientation 告警忽略 ----
+    try:
+        for i, sl in enumerate(spec["roof_drainage"].get("slopes", []) or []):
+            st = sl.get("style", "triangle")
+            has_o = "triangle_orientation" in sl
+            if st == "triangle" and not has_o:
+                warn(f"roof_drainage.slopes[{i}]",
+                     "style=triangle 但缺 triangle_orientation（R10，review B9 将 FAIL）")
+            if st == "leader" and has_o:
+                warn(f"roof_drainage.slopes[{i}]",
+                     "style=leader 带 triangle_orientation 将被忽略（R10）")
+    except (KeyError, TypeError):
+        pass
+
     # ---- 报告 ----
     print(f"schema: prompt-schema v{schema['version']} | spec: {spec_path}")
     print(f"checked: {checked['fields']} fields, {checked['lists']} lists")
     for w in warnings:
         print(f"  ! WARNING: {w}")
     if warnings:
-        print(f"warnings: {len(warnings)}（R5c，不判 FAIL）")
+        print(f"warnings: {len(warnings)}（R5c/R9/R10/R1-compat，不判 FAIL）")
     if errors:
         print(f"RESULT: FAIL ({len(errors)} errors)")
         for e in errors:
             print(f"  - {e}")
         return 1
-    print("RESULT: PASS (R1-R6 + R5b 全过)")
+    print("RESULT: PASS (R1-R6 + R5b + R9/R10 全过)")
     return 0
 
 

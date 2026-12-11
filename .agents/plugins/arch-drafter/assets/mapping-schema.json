@@ -1,6 +1,6 @@
 {
   "schema": "arch-drafter/mapping-schema",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "template": "template.dxf",
   "basis": "source-analysis.md Phase0 929-line report + Phase1 extraction probes (merge-table.json, .tmp/ev crops)",
   "units": {
@@ -1343,6 +1343,31 @@
       "rotation": 0,
       "attributes": {},
       "note": "west-end curtain panel X=1235/3700 Y=4200; x-mirrored"
+    },
+    "A-FRAM-STD": {
+      "legacy": null,
+      "refs_in_source": 0,
+      "insert_layer": "A-FRAM",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {
+        "PROJECT": {
+          "style": "ZYWK",
+          "note": "项目名，h750"
+        },
+        "TITLE": {
+          "style": "ZYWK",
+          "note": "图题，h1050"
+        },
+        "SCALE": {
+          "style": "ZYWK",
+          "note": "比例注记，h750"
+        }
+      },
+      "note": "P3 standard frame A1 126150x89100 (841x594@1:150) + inner 1500 margin + PROJECT/TITLE/SCALE attdefs; insert with attribs, scale to fit"
     }
   },
   "text_styles": {
@@ -1427,6 +1452,146 @@
     "STANDARD": {
       "current": false,
       "note": "default; zero refs in source"
+    },
+    "_TCH_ARCH&&50": {
+      "current": false,
+      "verification": "P3 scaled from _TCH_ARCH&&150 (factor 50/150)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 50,
+        "text_style": "ZYWK_T3",
+        "text_height": 175,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 125,
+        "ext_offset": 150,
+        "text_gap": 50,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "aligned type"
+      }
+    },
+    "_TCH_ARCH&&100": {
+      "current": false,
+      "verification": "P3 scaled from _TCH_ARCH&&150 (factor 100/150)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 100,
+        "text_style": "ZYWK_T3",
+        "text_height": 350,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 250,
+        "ext_offset": 300,
+        "text_gap": 100,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "aligned type"
+      }
+    },
+    "_TCH_ARCH&&200": {
+      "current": false,
+      "verification": "P3 scaled from _TCH_ARCH&&150 (factor 200/150)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 200,
+        "text_style": "ZYWK_T3",
+        "text_height": 700,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 500,
+        "ext_offset": 600,
+        "text_gap": 200,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "aligned type"
+      }
+    },
+    "_TCH_LEADER&&50": {
+      "current": false,
+      "verification": "P3 leader style (arrow 167=500*50/150, DIMLDRBLK empty)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 167,
+        "text_style": "ZYWK_T3",
+        "text_height": 175,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 125,
+        "ext_offset": 150,
+        "text_gap": 50,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "leader use (current-switch or overrides DIMASZ)"
+      }
+    },
+    "_TCH_LEADER&&100": {
+      "current": false,
+      "verification": "P3 leader style (arrow 333=500*100/150, DIMLDRBLK empty)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 333,
+        "text_style": "ZYWK_T3",
+        "text_height": 350,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 250,
+        "ext_offset": 300,
+        "text_gap": 100,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "leader use (current-switch or overrides DIMASZ)"
+      }
+    },
+    "_TCH_LEADER&&150": {
+      "current": false,
+      "verification": "P3 leader style (arrow 500=500*150/150, DIMLDRBLK empty)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 500,
+        "text_style": "ZYWK_T3",
+        "text_height": 525,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 375,
+        "ext_offset": 450,
+        "text_gap": 150,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "leader use (current-switch or overrides DIMASZ)"
+      }
+    },
+    "_TCH_LEADER&&200": {
+      "current": false,
+      "verification": "P3 leader style (arrow 667=500*200/150, DIMLDRBLK empty)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 667,
+        "text_style": "ZYWK_T3",
+        "text_height": 700,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 500,
+        "ext_offset": 600,
+        "text_gap": 200,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "leader use (current-switch or overrides DIMASZ)"
+      }
     }
   },
   "linetypes": {
@@ -1522,7 +1687,7 @@
     "C6 rear 建-轴线 7 wipeouts are 1430x1430 WINDOW masks (Y1035-2465), not axis-bubble masks -> A-WIND.",
     "C7 A-ANNO-ROOM (Color 40) added beyond TASK S3 frame per report S12.8 (independent text layer for room names)."
   ],
-  "maturity_note": "0.9.0 + Phase 4: gutter method CLOSED (twin-line 500 band, drains on centerline), tag spacing 390 CLOSED, title axis-note height 750 conventional (pending user confirm), .pat drop-in interface specified; REMAINING: 7 true patterns pending drop-in/ruling (see pat-source-survey.md); bump to 1.0 when closed | 0.9.1 Phase 5: rotation-per-spec R8, center-gutter R7, verbatim wall segments, rear mirror formula, title note sizes 559.29/414.51 (750 conventional voided).",
+  "maturity_note": "0.9.2 P3: dimstyle family _TCH_ARCH&&50/100/150/200 + _TCH_LEADER&&50/100/150/200 (scale-linked, §5.2) + block A-FRAM-STD (frame+PROJECT/TITLE/SCALE attdefs, §4); patterns gap unchanged (7 pending, see pat-source-survey.md); bump to 1.0 when patterns closed | 0.9.1 Phase 5: rotation-per-spec R8, center-gutter R7, verbatim wall segments, rear mirror formula, title note sizes 559.29/414.51 (750 conventional voided).",
   "linetype_pseudo_entries": [
     "ByBlock",
     "ByLayer"

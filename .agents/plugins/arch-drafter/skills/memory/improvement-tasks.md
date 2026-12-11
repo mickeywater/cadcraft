@@ -1,6 +1,8 @@
 # arch-drafter Plugin 改进与提效任务清单（对照 TASK.md）
 
 > 对比基线：仓库根目录 `TASK.md`（Phase 0–5 目标与四维门禁）vs 真实项目实例（`氧气压缩机厂房 - 屋顶平面图`，232 实体）端到端实测暴露出的瓶颈与缺口。
+>
+> 交付状态（2026-12-11）：P1–P7 全交付（分支 `openchamber/cadcraft-p1-p7`，证据见 `benchmarks/workshop-annex/p*-evidence/`；P6 5 规范哥 B 渠道到货已投放关账，见 `p6-library-evidence/source-survey.md` §4）。本清单为问题与任务定义原文，保留备查，不追踪状态。
 
 ---
 

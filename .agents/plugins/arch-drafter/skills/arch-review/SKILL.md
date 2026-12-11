@@ -13,7 +13,7 @@ description: Review building-spec.yaml before drawing (Tier B base checks + Tier
 输出：逐项 verdict + 总 verdict（`PASS` / `BLOCKED`）+ 运行记录（含证据行）。
 
 约束文件（执行前必读）：
-- `assets/prompt-schema.yaml` + `assets/prompt-schema.md`（被校对对象的契约，§5 R1–R6 口径）
+- `assets/prompt-schema.yaml` + `assets/prompt-schema.md`（被校对对象的契约，§5 R1–R6+R9/R10 口径）
 - `assets/mapping-schema.json`（标准英文图层全集：D1 杂层判定依据）+ `mapping-schema.md`（画法引用）
 - `library/index.yaml` + `library/README.md`（Tier C 槽位、检索规则 L1–L4、投放约定）
 - `skills/arch-grill/validate_spec.py`（P0 前置结构校验器，复用不复制）
@@ -53,8 +53,9 @@ description: Review building-spec.yaml before drawing (Tier B base checks + Tier
 
 ### Tier D：图面几何检查（常跑，不依赖 library/）
 
-- D1 零杂层、D2 零跳过、D4 标注样式存在：无条件执行（定义见 §3 表三）。
+- D1 零杂层、D2 零跳过、D4 标注样式存在、D5 文本碰撞预检：无条件执行（定义见 §3 表三；D5 WARN 须 render 前清零，见下）。
 - D3 轴号覆盖：带 `--spec --sheet <英文图名>` 时执行；不带 `--spec` → `SKIP-待输入`（写明缺 `--spec`）。
+- D5 先行：CP 联动时先跑 `review_drawing.py` 看 D5，WARN 即停修（按句柄 `erase` 重放，见 Memory §3.5），复验 D5 PASS 后再 `render` 目检（R3 终判）。
 - 任一 `FAIL` → 总 verdict `BLOCKED`。
 
 ### Tier C-plot：制图国标抽检（library/ 门控，C3 定义见 §3 表二）
@@ -116,8 +117,8 @@ verdict 符号：`PASS` 通过；`FAIL` 拦截（总 verdict 置 `BLOCKED`）；
 | B5 | B4 的两标高值 | `indoor_floor` > `outdoor_ground` | ≤（B4 已 FAIL 时本项不再判） | 同 B1 |
 | B6 | `levels[].value_m` | 每项 −10 ≤ v ≤ 50（m；超限极可能 mm/m 单位误填） | 任一项超限 | 同 B1 |
 | B7 | 相邻数字轴间距 | 每段 ≤ 30000（mm；源极值 10800 × 裕度≈3） | 任一段超限 | 同 B1 |
-| B8 | `rooms[].bounds` 四轴号 | 数字号命中 `numbered_axes[].id`，字母号命中 `lettered_axes[].id` | 任一未命中 | 同 B1 |
-| B9 | `slopes[]` | `value_percent=5` 配 `vertical`、`0.5` 配 `horizontal`（源规律） | 命中 5/0.5 但朝向错配 | 表外坡度值 → `WARN`（待用户确认，不拦截） |
+| B8 | `rooms[].bounds` 四轴号 + `roof_zones[].bounds` | 数字号命中 `numbered_axes[].id`，字母号命中 `lettered_axes[].id` | 任一未命中 | 同 B1 |
+| B9 | `slopes[]` | triangle：`value_percent=5` 配 `vertical`、`0.5` 配 `horizontal`（源规律）；leader 跳过配对 | triangle 命中 5/0.5 但朝向错配；triangle 缺 `triangle_orientation`（R10） | leader 只判 B10（10/2/1 常规箭线值不 WARN）；triangle 表外坡度值 → `WARN`（待用户确认，不拦截） |
 | B10 | `slopes[].value_percent` | 0 < v ≤ 10（%；超限极可能百分号误填） | v ≤ 0 或 v > 10 | 同 B1 |
 | B11 | `doors/windows[].width_mm` | 0 < w ≤ 3000（mm；源极值 2400 + 裕度） | w ≤ 0 或 w > 3000 | 同 B1 |
 | B12 | 洞口 `at` + `wall_ref` 外墙段 | 沿墙向坐标 ∈ `[from_mm, to_mm]`（含端点） | 越界 | `INTERIOR`/`FACADE` 哨兵跳过（合法，不判） |
@@ -130,7 +131,7 @@ verdict 符号：`PASS` 通过；`FAIL` 拦截（总 verdict 置 `BLOCKED`）；
 
 | ID | 输入 | 槽位 | 空库行为 | 有文件行为（人工比对清单） |
 |---|---|---|---|---|
-| C1 疏散门 | `doors[]`（mark/width/instances） | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW：逐门抄 mark/width_mm/点位数量，在命中行定位净宽/数量/间距条款，逐门判定并按统一格式记录 |
+| C1 疏散门 | `doors[]`（mark/width/instances）+ `r6_waiver` | GB 50016 | `SKIP-待规范` | `r6_waiver` 非空 → `SKIP-豁免`（P6：0 门窗跳过，提示关联楼层复核）；否则 NEEDS-REVIEW：逐门抄 mark/width_mm/点位数量，在命中行定位净宽/数量/间距条款，逐门判定并按统一格式记录 |
 | C2 防火组合 | `building_class` + `fire_rating` | GB 50016 | `SKIP-待规范` | NEEDS-REVIEW 五步：①抄两字段实测值 ②在命中行定位类别×耐火组合条款 ③列实测组合落矩阵哪行 ④允许→PASS(人工)/禁止→FAIL(人工)/无对应条款→记"无条款，转人工裁决"不擅判 ⑤按统一格式记录 |
 | C3 制图 | 图面实体 + `drawing_scale`/`label_rule`/`title_rule` | GB/T 50001 + GB/T 50104 | `SKIP-待规范` | NEEDS-REVIEW：用 entities/texts/dimstyle.list 取字高/线型/标注样式实测值，在命中行定位条款，逐项判定并按统一格式记录 |
 | C4 保温 | `insulation` + `finish_notes` | GB 51245 | `SKIP-待规范` | NEEDS-REVIEW：①逐墙段抄 id/along/material/hatch_spacing_mm ②抄 applies_to 归属该墙的 finish_notes 原文 ③核对材料允许性与构造要求 ④逐墙段按统一格式记录；厚度/层数 spec 无字段，记细项 SKIP-待扩展（缺字段名写明） |
@@ -150,11 +151,12 @@ PDF 投放时条款定位写 `（<file> p.<页码>）`。
 | D1 | `entities` 全量图层 | 实体图层 ⊆ mapping-schema.json 图层全集 | ≥1 个杂层实体（列杂层名+计数） | 无（空库照跑） |
 | D2 | `info` | `skipped.count == 0` 且 `readNotes == []` | 任一不合 | 无 |
 | D3 | `_AXISO` 属性（`entities Insert` attribs TAG=A；TEXT 式轴号并入兼容）+ `--spec` 轴表 | 图面轴号值 ⊇ 期望子集（`--sheet` 决定：山墙 {A,C}、正/后立面数字轴全集、屋面/地面 19 全集；缺省全集） | 缺任一期望编号 | 不带 `--spec` → `SKIP-待输入`；`_AXISO` 非 A-AXIS-NUM 层 → `D3-LAYER` WARN（列前 6 个） |
-| D4 | `dimstyle.list` | 含 `_TCH_ARCH&&150` | 缺失 | 无 |
+| D4 | `dimstyle.list` | 含族内对应项（P3 动态：`drawing_scale` 1:50/100/150/200 → `_TCH_ARCH&&50/100/150/200`；`--scale` 优先，次取 `--spec`，缺省 1:150） | 缺对应项 | 无 |
+| D5 | `texts` + `entities`（P5 预检） | 文本 bbox 零碰撞（text-text/text-axis/text-entity 全无交） | —（本项无 FAIL） | 碰撞 → `WARN`（列前 8 处+冲突句柄，render 前须清零；轴号泡内属性跳过，左基线近似） |
 
 ## 4 未覆盖项（诚实缺口，不硬填）
 
-1. 室内净高：prompt-schema v0.4.0 仍无净高/层高字段，无法校核 → 待 schema 扩展（Phase 5 未排入，后票）。
+1. 室内净高：prompt-schema v0.5.0 仍无净高/层高字段，无法校核 → 待 schema 扩展（Phase 5 未排入，后票）。
 2. 采光窗地比：缺窗高度字段（见 C6），即使投放 GB 50033 也只能 `SKIP-待扩展`。
 3. 门洞高度：同上缺字段；本版只核宽度（B11）。
 4. 尺寸链闭合：需 DIMENSION 实体几何求值，待 arch-draw 联调后再定义通过标准

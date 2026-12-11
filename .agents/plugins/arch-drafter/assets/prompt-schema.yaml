@@ -5,7 +5,8 @@
 # 上游依据：benchmarks/workshop-annex/source-analysis.md（6 张原图反向提炼），
 #           assets/mapping-schema.md（图元画法，绘图层引用，本文件只引用不重复）。
 # 实例：benchmarks/workshop-annex/building-spec.yaml（Grill 模拟产出，须通过结构校验）。
-# 版本：0.4.0（Phase 5：沟 along 加 center＋center_mm 内天沟表达；doors/plumbing/curtain/hvac 实例加 rotation；见 prompt-schema.md §6）。
+# 版本：0.5.0（P2：roof_zones 分区屋面＋slopes style/arrow_size＋project.floors 骨架＋r6_waiver 标准化；见 prompt-schema.md §6）。
+#   v0.4.0（Phase 5：沟 along 加 center＋center_mm 内天沟表达；doors/plumbing/curtain/hvac 实例加 rotation；见 prompt-schema.md §6）。
 #   v0.3.0（Phase 4：D10 沟宽默认 500、D11 编号间距默认 390）。
 #   v0.2.0（Phase 2 品味返工：E5 百叶结构化 paint_spec、E7 wall_ref 必填+哨兵、
 #   E8 fire_note 引用化、E10 类别 enum 化、R2 缺键口径修正、R5b/R5c）。
@@ -23,10 +24,10 @@
 # ---------------------------------------------------------------------------
 
 schema: prompt-schema
-version: "0.4.0"
+version: "0.5.0"
 
 # building-spec.yaml 顶层形态（校验锚点）：
-#   spec_version: "0.4.0"   # 必填，须等于本文件 version
+#   spec_version: "0.5.0"   # 必填，须等于本文件 version（旧 "0.4.0" 兼容放行，见 R1）
 #   schema: prompt-schema   # 必填，固定值
 #   project: {...}          # 域 1，必填
 #   axes_structure: {...}   # 域 2，必填
@@ -73,8 +74,30 @@ domains:
       floors_above_ground:
         type: integer
         required: true
-        description: "地上层数（ workshop-annex 为单层，取 1）。"
+        description: "地上层数（ workshop-annex 为单层，取 1；多层时与 floors[] 长度一致，R9 告警口径）。"
         # workshop-annex 实例：1
+      floors:
+        type: list
+        required: false
+        default: []
+        description: "多层骨架（P2  skeleton：层号/层名/楼面标高；绘图暂按单层+默认区执行，多层几何后票扩展）。"
+        items:
+          type: map
+          fields:
+            floor:
+              type: integer
+              required: true
+              description: "层号（1 起，地上层）。"
+            name:
+              type: string
+              required: true
+              description: "层名中文（如一层、二层）。"
+            elevation_m:
+              type: number
+              required: true
+              unit: m
+              description: "楼面标高（m，3 位小数；宜与 elevations.levels 某 key 值一致，R9 一致性为 WARN）。"
+        # P2 实例：氧气压缩机高低跨 F1=0.000/F2=6.000（见 p2-schema-evidence/specs/v050-demo.yaml）。
       drawing_scale:
         type: enum
         required: true
@@ -674,7 +697,7 @@ domains:
       r6_waiver:
         type: string
         required: false
-        description: "R6 门窗豁免理由（仅当用户明确提出豁免门窗、走 0 门窗设计时填写；非空字符串放行 R6）。"
+        description: "R6 门窗豁免（标准化：非空=用户亲口确认走 0 门窗设计；格式`理由，用户YYYY-MM-DD确认`，如`纯屋顶图无门窗，用户2026-12-11确认`；放行 R6 并记 WARN，review C1 转 SKIP-豁免见 P6）。"
       # 校验：doors + windows 至少一项非空，或填写用户确认的 r6_waiver 豁免理由（纯墙体/屋面等 0 门窗设计）。
 
   # ===========================================================================
@@ -686,14 +709,58 @@ domains:
       roof_type:
         type: enum
         required: true
-        enum: ["accessible", "inaccessible"]
-        description: "屋面类型：accessible=上人屋面，inaccessible=不上人屋面。"
+        enum: ["accessible", "inaccessible", "maintenance"]
+        description: "屋面类型：accessible=上人屋面，inaccessible=不上人屋面，maintenance=检修屋面（P2 新增；roof_zones 非空时本字段为默认/回退值，分区覆盖见 roof_zones）。"
         # workshop-annex 实例：inaccessible（屋面（不上人））。
+      roof_zones:
+        type: list
+        required: false
+        default: []
+        description: "分区屋面（P2：每区独立 roof_type 与 elevation_m；空=[] 单区回退 roof_type；绘图暂按默认区执行，分区几何后票）。"
+        items:
+          type: map
+          fields:
+            id:
+              type: string
+              required: true
+              description: "分区编号（如 Z1；Grill 自动编，R9 唯一性）。"
+            roof_type:
+              type: enum
+              required: true
+              enum: ["accessible", "inaccessible", "maintenance"]
+              description: "本区屋面类型（同 roof_type 三选一）。"
+            elevation_m:
+              type: number
+              required: true
+              unit: m
+              description: "本区屋面标高（m，3 位小数；高低跨分区高差由此表达）。"
+            bounds:
+              type: map
+              required: false
+              description: "分区轴线包络（可选；缺键=逻辑分区无几何，R2v2；给全四轴则为几何分区）。"
+              fields:
+                from_numbered_axis:
+                  type: string
+                  required: true
+                  description: "起始数字轴号。"
+                to_numbered_axis:
+                  type: string
+                  required: true
+                  description: "终止数字轴号。"
+                from_lettered_axis:
+                  type: string
+                  required: true
+                  description: "起始字母轴号。"
+                to_lettered_axis:
+                  type: string
+                  required: true
+                  description: "终止字母轴号。"
+        # P2 实例：Z1 高区不上人 15.000 / Z2 低区检修 12.000（见 p2-schema-evidence/specs/v050-demo.yaml）。
       slopes:
         type: list
         required: false
         default: []
-        description: "坡度注记表（坡度字白字 525 落 A-ANNO-TEXT，三角 SOLID 落 A-ANNO-SYMB；几何见 mapping-schema §6.4）。"
+        description: "坡度注记表（triangle：坡度字白字 525 落 A-ANNO-TEXT，三角 SOLID 落 A-ANNO-SYMB，几何见 mapping-schema §6.4；leader：箭线坡度，引线+注记，箭头经 dimstyle.overrides 生效）。"
         items:
           type: map
           fields:
@@ -701,19 +768,32 @@ domains:
               type: number
               required: true
               unit: percent
-              description: "坡度值（%，如 0.5、5；图面写作 0.5%%%/5%%%）。"
+              description: "坡度值（%，如 0.5、5、10、2、1；triangle 图面写作 0.5%%%/5%%%，leader 写作 10%/2%/1%）。"
+            style:
+              type: enum
+              required: false
+              enum: ["triangle", "leader"]
+              default: "triangle"
+              description: "坡度表达：triangle=三角注记（默认，旧 spec 兼容），leader=箭线坡度（P2 新增，配 arrow_size）。"
+            arrow_size:
+              type: number
+              required: false
+              unit: mm
+              default: 500
+              description: "箭线箭头尺寸（mm；仅 style=leader 时生效，默认 500，P3 按 scale 联动）。"
             triangle_orientation:
               type: enum
-              required: true
+              required: false
               enum: ["vertical", "horizontal"]
-              description: "坡度三角朝向：vertical=竖坡 60×450（配 5%），horizontal=横坡 450×60（配 0.5%）。"
+              description: "坡度三角朝向：vertical=竖坡 60×450（配 5%），horizontal=横坡 450×60（配 0.5%）；style=triangle 时必填（R10，缺键 review B9 FAIL），style=leader 时省略。"
             label_at:
               type: list
               required: true
-              description: "坡度字插入点 [x, y]（mm；三角按 mapping-schema §6.4 定位规则自动配对）。"
+              description: "坡度字插入点 [x, y]（mm；triangle 按 mapping-schema §6.4 定位规则自动配对；leader 为箭尾/注记点）。"
               items:
                 type: number
         # workshop-annex 实例：0.5%×10（横三角）+ 5%×9（竖三角），共 19 对（§6.4 全表）。
+        # P2 实例：10%/2%/1%×3（leader，arrow 500）+ 5%/0.5% 三角各 1（见 p2-schema-evidence/specs/v050-demo.yaml）。
       drains:
         type: list
         required: false
@@ -1018,7 +1098,8 @@ domains:
 # =============================================================================
 # 顶层校验规则（结构校验脚本依据，与 prompt-schema.md §5 一致）
 # -----------------------------------------------------------------------------
-# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.4.0"）；
+# R1 顶层键：schema == "prompt-schema" 且 spec_version == version（本文件 "0.5.0"）；
+#    旧 "0.4.0" 兼容放行（WARN，不判 FAIL，见 validate_spec.py；0.4.0 spec 内容后向兼容）；
 #    7 域齐全（project / axes_structure / elevations / zones_envelope /
 #    openings / roof_drainage / equipment_annotations），无多余顶层键。
 # R2 必填（v2，E5 口径修正）：required=true 不得缺失、不得为 null；required=false 缺键时：
@@ -1039,10 +1120,18 @@ domains:
 # R5c 防火注记（E8，warning 不判 FAIL）：fire_note 非空且非 REF 时告警，
 #    须在运行记录说明用户亲口指定的例外原文。
 # R6 门窗非空：openings.doors + openings.windows 至少一项非空，否则须填写用户确认的 openings.r6_waiver
-#    并在运行记录留存豁免理由（纯墙体建筑或纯屋顶图等 0 门窗设计）。
+#    （标准化格式`理由，用户YYYY-MM-DD确认`，WARN 放行）并在运行记录留存豁免理由（纯墙体建筑或纯屋顶图等 0 门窗设计）。
 # R7 内天沟条件必填（v0.4.0，build_anchor.py A4 强制执行）：gutters[].along == center
 #    时 center_mm 必填（缺失 A4-center FAIL）；本版仅支持 X 向内天沟（span_axis=x）。
 # R8 插入旋转（v0.4.0）：doors/plumbing/curtain/hvac/windows 实例 rotation 为整数
 #    （R3 类型覆盖；常规 0/90/180/270，135 系源残留复刻，arch-draw 照值插入）。
+# R9 多层/分区一致性（v0.5.0，WARN 不判 FAIL）：project.floors[] id 唯一、floor 唯一；
+#    floors_above_ground 宜等于 len(floors)（多层时，不等 WARN）；floors[].elevation_m 宜命中
+#    elevations.levels[].value_m（不命中 WARN）；roof_zones[] id 唯一；zones bounds 四轴号
+#    须命中轴表（未命中 FAIL，B8 同口径，review_spec 执行）。
+# R10 坡度表达（v0.5.0）：slopes[].style 缺键默认 triangle；style=triangle 时
+#    triangle_orientation 必填（缺键 review B9 FAIL）；style=leader 时省略 orientation
+#    （有值 WARN 忽略），arrow_size 默认 500；B9 配对仅判 triangle（5→vertical/0.5→horizontal），
+#    leader 只判 B10 范围（0,10%]，10/2/1 为常规箭线值不 WARN。
 # =============================================================================
 

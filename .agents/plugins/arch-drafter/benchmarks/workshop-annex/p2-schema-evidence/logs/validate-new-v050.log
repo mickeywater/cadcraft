@@ -1,0 +1,3 @@
+schema: prompt-schema v0.5.0 | spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p2-schema-evidence/specs/v050-demo.yaml
+checked: 1677 fields, 291 lists
+RESULT: PASS (R1-R6 + R5b + R9/R10 全过)

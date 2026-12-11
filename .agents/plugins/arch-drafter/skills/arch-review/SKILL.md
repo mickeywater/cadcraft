@@ -13,7 +13,7 @@ description: Review building-spec.yaml before drawing (Tier B base checks + Tier
 输出：逐项 verdict + 总 verdict（`PASS` / `BLOCKED`）+ 运行记录（含证据行）。
 
 约束文件（执行前必读）：
-- `assets/prompt-schema.yaml` + `assets/prompt-schema.md`（被校对对象的契约，§5 R1–R6 口径）
+- `assets/prompt-schema.yaml` + `assets/prompt-schema.md`（被校对对象的契约，§5 R1–R6+R9/R10 口径）
 - `assets/mapping-schema.json`（标准英文图层全集：D1 杂层判定依据）+ `mapping-schema.md`（画法引用）
 - `library/index.yaml` + `library/README.md`（Tier C 槽位、检索规则 L1–L4、投放约定）
 - `skills/arch-grill/validate_spec.py`（P0 前置结构校验器，复用不复制）
@@ -116,8 +116,8 @@ verdict 符号：`PASS` 通过；`FAIL` 拦截（总 verdict 置 `BLOCKED`）；
 | B5 | B4 的两标高值 | `indoor_floor` > `outdoor_ground` | ≤（B4 已 FAIL 时本项不再判） | 同 B1 |
 | B6 | `levels[].value_m` | 每项 −10 ≤ v ≤ 50（m；超限极可能 mm/m 单位误填） | 任一项超限 | 同 B1 |
 | B7 | 相邻数字轴间距 | 每段 ≤ 30000（mm；源极值 10800 × 裕度≈3） | 任一段超限 | 同 B1 |
-| B8 | `rooms[].bounds` 四轴号 | 数字号命中 `numbered_axes[].id`，字母号命中 `lettered_axes[].id` | 任一未命中 | 同 B1 |
-| B9 | `slopes[]` | `value_percent=5` 配 `vertical`、`0.5` 配 `horizontal`（源规律） | 命中 5/0.5 但朝向错配 | 表外坡度值 → `WARN`（待用户确认，不拦截） |
+| B8 | `rooms[].bounds` 四轴号 + `roof_zones[].bounds` | 数字号命中 `numbered_axes[].id`，字母号命中 `lettered_axes[].id` | 任一未命中 | 同 B1 |
+| B9 | `slopes[]` | triangle：`value_percent=5` 配 `vertical`、`0.5` 配 `horizontal`（源规律）；leader 跳过配对 | triangle 命中 5/0.5 但朝向错配；triangle 缺 `triangle_orientation`（R10） | leader 只判 B10（10/2/1 常规箭线值不 WARN）；triangle 表外坡度值 → `WARN`（待用户确认，不拦截） |
 | B10 | `slopes[].value_percent` | 0 < v ≤ 10（%；超限极可能百分号误填） | v ≤ 0 或 v > 10 | 同 B1 |
 | B11 | `doors/windows[].width_mm` | 0 < w ≤ 3000（mm；源极值 2400 + 裕度） | w ≤ 0 或 w > 3000 | 同 B1 |
 | B12 | 洞口 `at` + `wall_ref` 外墙段 | 沿墙向坐标 ∈ `[from_mm, to_mm]`（含端点） | 越界 | `INTERIOR`/`FACADE` 哨兵跳过（合法，不判） |

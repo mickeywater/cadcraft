@@ -143,11 +143,12 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 ## 覆盖面（画什么 / 不画什么 + 判定方法）
 
-画（prompt-schema v0.4.0 七域内 + mapping 有画法）：
+画（prompt-schema v0.5.0 七域内 + mapping 有画法）：
 单栋单层工业建筑——轴网/标高/房间/外墙+保温/隔墙/幕墙（§4 四块）/
-门窗（有块洞口 + 百叶 `paint_spec`）/屋面坡度 + 斗/管/口/直线沟（含 center 内天沟）/
+门窗（有块洞口 + 百叶 `paint_spec`）/屋面坡度（triangle 三角 + leader 箭线，P2）+ 斗/管/口/直线沟（含 center 内天沟）/
 VRF + 冷媒管/洁具（七块）/留洞/散水地坪/图题注记；图元限 24 层/21 块/
 ZYWK + 446.25/`_TCH_ARCH&&150`/引擎内置填充；插入 rotation 按 spec（R8）。
+多层 `floors[]` 与分区 `roof_zones[]` 为 P2 骨架：收敛建模，绘图暂按单层+默认区执行（多层几何后票），不记"未覆盖项"。
 
 不画（超覆盖面 → 运行记录"未覆盖项"，逐条记理由，不硬画）：
 多层/曲面/斜轴网/异形沟（只画直线沟）/线画洞口编号（DFR-1 类无块洞口，

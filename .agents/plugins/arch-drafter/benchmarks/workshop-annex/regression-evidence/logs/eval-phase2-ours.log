@@ -4,7 +4,7 @@ C1 prompt-yaml: PASS — DOMAINS 7/7（递归键183个）：D1项目与图幅←
 C2 prompt-md: PASS — prompt-schema.md 含字段定义/必填项/默认建议/Grill 话术（21982B）
 C3 grill-skill: PASS — SKILL.md 含分轮流程（三轮+三阶段）/默认建议规则/building-spec 输出契约（6092B）
 C4 grill-run: PASS — 运行记录 .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-prompt.md 含三轮追问+模拟运行，.agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml 通过结构校验（SPEC OK: 映射体，7/7 域，递归键889个，叶值1073个零未文档化空，文档化空豁免6处（允许集4个字段））
-C5 git-clean: FAIL — git status 脏（首行： M .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/logs/eval-phase0-ours.log）
+C5 git-clean: PASS — git status --porcelain 为空
 C6 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有杂散脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
 C7 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
 C8 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失
@@ -36,4 +36,4 @@ C8 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致�
   运行记录：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/rules/AGENTS.md
   国标提示：未发现 GB 编号字样；仍请确认默认建议已注明来源（常规工业建筑默认值标'建议待规范确认'）。
 
-RESULT: FAIL（通过 6/8）
+RESULT: FAIL（通过 7/8）

@@ -6,7 +6,7 @@ C3 review-skill: PASS — SKILL.md 含画前校对+画中画后校对+通过标�
 C4 skill-script: PASS — 自带脚本 review_spec.py 被 SKILL 点名（无注明命令，兜底 --help exit 0）
 C5 intercept-record: PASS — 拦截记录 .agents/plugins/arch-drafter/benchmarks/workshop-annex/review-violation-test.md 含违规参数+拦截结论+结论句（Q4：可与降级记录同文件）
 C6 degrade-record: PASS — 降级记录 .agents/plugins/arch-drafter/benchmarks/workshop-annex/review-degrade-test.md 含基础校核+transcript 代码块+通过结论+补充提示
-C7 git-clean: FAIL — git status 脏（首行： M .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/logs/eval-phase0-ours.log）
+C7 git-clean: PASS — git status --porcelain 为空
 C8 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有杂散脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
 C9 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
 C10 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失
@@ -42,4 +42,4 @@ C10 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致�
     关注：transcript 是否为真实运行输出（命令与输出是否对得上）；基础校核项是否真跑完；补充提示是否明确。
   国标提示：规范库/技能内发现 GB 编号字样 [GB 50016 GB 50033 GB 50074 GB 50345 GB 51245 GB/T 50001 GB/T 50104 GB/T26784 GB/T27903 GB/T50361 GB/T7633 GB/T9978 GB12955 GB13495 GB14102 GB15930 GB16809 GB17945 GB25506 GB50005 GB50016 GB50028 GB50041 GB50052 GB50058 GB50072 GB50074 GB50084 GB50116 GB50156 GB50229 GB50322 GB50368 GB50751 GB50974 GBT50001 GBT50104 ]，请人工确认属索引槽位引用、非编造条文内容。
 
-RESULT: FAIL（通过 8/10）
+RESULT: FAIL（通过 9/10）

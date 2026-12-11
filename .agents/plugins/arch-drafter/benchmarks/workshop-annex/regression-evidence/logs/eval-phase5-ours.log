@@ -8,7 +8,7 @@ C5 rework-record: PASS — 回修记录含缺陷→回修对象→复验结论�
 C6 outputs-acceptance: FAIL — 缺 outputs/acceptance/（只验文件系统存在，不要求进版本，Q3）
 C7 versioned-conclusion: FAIL — C6 未定出 6 张三联图，无法核对版本内 SHA 清单（见 C6）
 C8 five-item-closure: FAIL — 5 项销账不全（第1项沟路径 缺处置结论（无 确认/闭环/复验/裁决/销账/不复刻类表述）;）
-C9 git-clean: FAIL — git status 脏（首行： M .agents/plugins/arch-drafter/benchmarks/workshop-annex/regression-evidence/logs/eval-phase0-ours.log）
+C9 git-clean: PASS — git status --porcelain 为空（outputs/ 被忽略，只验 FS，Q3）
 C10 root-clean: FAIL — 根目录多余条目[README.md]；
 C11 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
 C12 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失（只读使用也零改动）
@@ -28,4 +28,4 @@ C12 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致�
     方法：核对双落盘内容一致；.pat 若走 A 轨，查 .pat 文件来源合法（用户投放/公开规范/手册原文），严禁逆向编造。
   图案文件：(插件内无 .pat)
 
-RESULT: FAIL（通过 5/12）
+RESULT: FAIL（通过 6/12）

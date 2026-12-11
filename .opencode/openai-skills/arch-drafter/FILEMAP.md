@@ -289,13 +289,13 @@ sha256 取前 12 位。标记 `FORMAT-DIFF` 者仅有已声明的封装层差异
 | 279 | `rules/AGENTS.md` | `7a1c356d46ef` | `7a1c356d46ef` | OK |
 | 280 | `rules/README.md` | `607dc9166100` | `607dc9166100` | OK |
 | 281 | `skills/README.md` | `745522584a2e` | `745522584a2e` | OK |
-| 282 | `skills/arch-draw/SKILL.md` | `388f89138d3a` | `357746795731` | FORMAT-DIFF（见下） |
+| 282 | `skills/arch-draw/SKILL.md` | `388f89138d3a` | `77fd7d26081d` | FORMAT-DIFF（见下） |
 | 283 | `skills/arch-draw/batch_draw.py` | `735a55dead69` | `735a55dead69` | OK |
 | 284 | `skills/arch-draw/build_anchor.py` | `ab733932a498` | `ab733932a498` | OK |
 | 285 | `skills/arch-draw/gate1.py` | `89a4f0309ad2` | `89a4f0309ad2` | OK |
-| 286 | `skills/arch-grill/SKILL.md` | `a2018f9fc37f` | `5cbd686b3be0` | FORMAT-DIFF（见下） |
+| 286 | `skills/arch-grill/SKILL.md` | `a2018f9fc37f` | `8c0911fdc482` | FORMAT-DIFF（见下） |
 | 287 | `skills/arch-grill/validate_spec.py` | `43149850559d` | `43149850559d` | OK |
-| 288 | `skills/arch-review/SKILL.md` | `9cf66d5562c9` | `f4b4640ff2ff` | FORMAT-DIFF（见下） |
+| 288 | `skills/arch-review/SKILL.md` | `9cf66d5562c9` | `84058a699109` | FORMAT-DIFF（见下） |
 | 289 | `skills/arch-review/review_drawing.py` | `a4549073ea4a` | `a4549073ea4a` | OK |
 | 290 | `skills/arch-review/review_spec.py` | `6793649a288b` | `6793649a288b` | OK |
 | 291 | `skills/memory/drafting-experience.md` | `e30159eb3d50` | `e30159eb3d50` | OK |

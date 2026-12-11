@@ -192,7 +192,7 @@ ZYWK + 446.25/标注族 `_TCH_ARCH&&50/100/150/200`（按 scale 取项，P3）/�
   `plugin.json` 仅作存档出处，在任何环境都不生效。
 - 存量复用：经 MCP 调用 `cadcraft_*` 工具时，复用存量 skill
   `.opencode/skills/cadcraft/SKILL.md` 的工具约定（只读引用，不复制第二份；
-  Codex 环境下该存量 skill 经仓库 `.opencode/skills/` 或用户级 skills 目录加载）。
+  该存量 skill 在 Codex 环境的发现/加载未实测，见 `<root>/RUNLOG.md` §8）。复用约定本体不动。
 - 发现已实测、加载未测：Codex 发现根为仓库 `.codex/skills/<name>/`、
   `.agents/skills/<name>/`、`$CODEX_HOME/skills/<name>/`；symlink 进发现根
   后 `codex debug prompt-input` 已实测列出本技能（证据见 `<root>/RUNLOG.md`）。

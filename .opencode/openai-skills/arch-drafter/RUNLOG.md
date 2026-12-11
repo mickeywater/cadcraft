@@ -113,8 +113,9 @@ MLC2442(2400×2)/MLC2447(2400×2)，`r6_waiver` 空；外墙 W-S1/N1/W1/E1
 
 - `C1 门宽 1000~2400mm vs GB 50016 第3.7.5条（GB50016-2014.md:L709：门的最小净宽度不宜小于0.90m）→ PASS(人工)`；
   同条 L716「首层外门最小净宽度不应小于1.20m」：M1024(1000)/NONE_1(1050)
-  低于 1200，spec 未标其是否为首层外门 → **转人工裁决**（确认门属性后
-  再判，不擅判 FAIL）。
+  低于 1200，但 spec 明标二者全部 instances 的 `wall_ref: INTERIOR`
+  （building-spec.yaml:332-340），非首层外门，该子条不适用 → 该子项
+  `PASS(人工)`（依 wall_ref 字段；非转裁决）。
 - `C2 戊类×二级×单层 vs GB 50016 第3.3.1条/表3.3.1（GB50016-2014.md:L411、L418、戊行L421：一、二级最多允许层数不限、单层面积不限）→ PASS(人工)`。
 - `C4 岩棉板（四墙段同值）vs GB 51245 第4.3.4条第1项（GB51245-2017.md:L620：按功能选保温材料品种与构造层次）+ 材料表岩棉板（L1570-L1571）→ 材料品种 PASS(人工)`；
   厚度/层数 spec 无字段 → `SKIP-待扩展`（依 SKILL 表二 C4 注记）。
@@ -122,8 +123,9 @@ MLC2442(2400×2)/MLC2447(2400×2)，`r6_waiver` 空；外墙 W-S1/N1/W1/E1
   `横向0.5% vs 第4.2.12条（L485：金属檐沟天沟纵向坡度宜为0.5%）→ 数值吻合 PASS(人工)`；
   雨水斗数量需按汇水面积计算、spec 无此字段 → **转人工裁决**。
 
-人工段总 verdict：无 FAIL(人工)、无 BLOCKED-污染；C1 首层外门属性、
-C5 雨水斗数量 2 项转人工裁决遗留。流程 A 总 verdict 维持脚本
+人工段总 verdict：无 FAIL(人工)、无 BLOCKED-污染；C5 雨水斗数量
+1 项转人工裁决遗留（C1 首层外门子条依 `wall_ref: INTERIOR` 判不适用，
+见上）。流程 A 总 verdict 维持脚本
 `RESULT: PASS`（exit=0），依据为脚本段（§4.2 全文）+ 本人工段，
 不作「全过」表述。B13 WARN（偏心安装未建模）按 SKILL 不拦截、入记录。
 
@@ -199,12 +201,15 @@ $ find .opencode/openai-skills/arch-drafter -type f | wc -l
 ## 7 可粘贴复验命令（仓库根执行）
 
 ```bash
-# 1a 对照真重算：期望恰好 3 行 SKILL.md differ（其余字节一致）
-diff -r --brief -x README.md -x FILEMAP.md -x RUNLOG.md -x openai.yaml \
-  .agents/plugins/arch-drafter .opencode/openai-skills/arch-drafter
-# 1b 三行 hash 重算并与 FILEMAP.md 新 sha256 列比对（前 12 位应一致；awk 以反引号分列取第 6 段=新 hash）
+# 1a 对照真重算（完整 diff，不排除任何同名文件）：期望恰好 9 行——
+#   根目录 Only in×3（FILEMAP.md/README.md/RUNLOG.md 封装层三件）
+#   + skills/arch-{draw,grill,review} 的 Only in agents×3
+#   + 三 SKILL.md differ×3；其余 288 文件无输出 = 字节一致
+diff -r --brief .agents/plugins/arch-drafter .opencode/openai-skills/arch-drafter
+# 1b 三行 hash 重算并与 FILEMAP.md 新 sha256 列比对（前 12 位应一致；
+#   awk 锚定数据行行首「| 编号 | 」且路径段==$f，避开文末封装层清单同名行干扰，取第 6 段=新 hash）
 for f in skills/arch-grill/SKILL.md skills/arch-draw/SKILL.md skills/arch-review/SKILL.md; do
-  echo "$f new=$(sha256sum .opencode/openai-skills/arch-drafter/$f | cut -c1-12) filemap=$(grep -F "$f" .opencode/openai-skills/arch-drafter/FILEMAP.md | awk -F'`' '{print $6}')"
+  echo "$f new=$(sha256sum .opencode/openai-skills/arch-drafter/$f | cut -c1-12) filemap=$(awk -F'`' -v f="$f" '$1 ~ /^\| [0-9]+ \| / && $2==f {print $6}' .opencode/openai-skills/arch-drafter/FILEMAP.md)"
 done
 # 2 格式校验：三行 Skill is valid!
 for s in arch-grill arch-draw arch-review; do python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py .opencode/openai-skills/arch-drafter/skills/$s; done
@@ -223,15 +228,17 @@ git diff HEAD --stat -- .agents .opencode/arch-drafter .opencode/agents .opencod
 
 ## 8 本票自测清单结果
 
-1. 1:1 对照全覆盖、diff 干净：`FILEMAP.md` 291 行（288 OK + 3 FORMAT-DIFF，
-   MISMATCH 0），三 SKILL.md 业务正文逐字节一致已机查（`diff` 前 N 行零差）。
+1. 1:1 对照全覆盖、diff 干净：`FILEMAP.md` 共 314 行 = 291 数据行
+   （288 OK + 3 FORMAT-DIFF，MISMATCH 0）+ 表头/说明/文末差异清单；
+   三 SKILL.md 业务正文与源逐字节一致已机查（源全文 grill 84 行 /
+   draw 169 行 / review 187 行与新文件前缀逐行 diff 零差，复验见 §7 第 1a 步）。
 2. 目标格式校验：`quick_validate.py` 三技能全 `Skill is valid!`。
 3. 发现已测／加载未测：`codex debug prompt-input` 列出三技能（含
    description，§3）；真实 Codex 会话触发 `$arch-*` 未测。隔离两侧实测：
    agent 侧 `debug agents` 无衍生项、skill 侧 `opencode run` 枚举中
    `arch-*` 不在列（§3）。
 4. 最小闭环：arch-review 流程 A 只读一次经新路径跑通脚本段（exit=0），
-   Tier C 人工段已补记（§4.1：无 FAIL(人工)，2 项转裁决遗留），
+   Tier C 人工段已补记（§4.1：无 FAIL(人工)，C5 斗数 1 项转裁决遗留），
    与 README 验证节同口径。
 5. 红线零改动：`git diff HEAD -- .agents .opencode/arch-drafter
    .opencode/agents .opencode/skills inputs` 为空；`git status` 仅新增

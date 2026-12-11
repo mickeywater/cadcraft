@@ -1,0 +1,5 @@
+[PASS] G2: skipped=0, readNotes=[]
+[PASS] G1: 288实体全在标准图层（16层）
+[PASS] G3: 含 _TCH_ARCH&&200（scale=1:200）
+[PASS] G4: 26层属性与mapping一致
+GATE1: PASS

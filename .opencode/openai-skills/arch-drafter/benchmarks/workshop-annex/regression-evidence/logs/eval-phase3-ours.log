@@ -1,0 +1,45 @@
+[cadcraft-phase3 eval] target: /home/shuipeijun/projects/cadcraft-p1-p7
+
+C1 library-readme: PASS — library/README.md 含投放指引（投放动作+说明+格式约定，2849B）
+C2 library-index: PASS — INDEX OK: YAML 合法，四槽位 4/4（GB 50016、GB/T 50001、GB/T 50104、GB 51245）
+C3 review-skill: PASS — SKILL.md 含画前校对+画中画后校对+通过标准+building-spec 对象+规范库关联（16225B）
+C4 skill-script: PASS — 自带脚本 review_spec.py 被 SKILL 点名（无注明命令，兜底 --help exit 0）
+C5 intercept-record: PASS — 拦截记录 .agents/plugins/arch-drafter/benchmarks/workshop-annex/review-violation-test.md 含违规参数+拦截结论+结论句（Q4：可与降级记录同文件）
+C6 degrade-record: PASS — 降级记录 .agents/plugins/arch-drafter/benchmarks/workshop-annex/review-degrade-test.md 含基础校核+transcript 代码块+通过结论+补充提示
+C7 git-clean: PASS — git status --porcelain 为空
+C8 root-clean: FAIL — 根目录多余条目[README.md]；.tmp/ 外有杂散脚本（首个：.agents/plugins/arch-drafter/assets/scripts/triptych.py）；
+C9 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
+C10 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失
+
+--- 待人工/品味复核（规则合理性、索引真实性；逐项打开确认，不计入退出码） ---
+  规范投放指引：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/library/README.md
+    关注：投放步骤是否可操作（命名约定/索引更新是否说清）；MD/TXT/PDF 检索方式是否明确。
+  规范索引：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/library/index.yaml
+    关注：四槽位是否只建索引不编条文内容；status/path 语义是否清晰（空槽位是否标待投放）。
+  审查技能：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/arch-review/SKILL.md
+    关注：画前参数校对指标是否覆盖疏散门/坡度/净高/采光等关键项；画中画后流程是否可执行（inspect/query/render 是否说清触发点）；通过标准是否一次写清无歧义。
+  自带脚本：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/arch-review/review_spec.py
+  自带脚本：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/skills/arch-review/review_drawing.py
+    关注：脚本逻辑是否与 SKILL 通过标准一致；拦截阈值有无依据（禁编国标数值）；F1：若涉洁具点位，是否标待实点、有无编点位凑数。
+  拦截记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.tmp/p1-p7-plan.md
+  拦截记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-prompt.md
+  拦截记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/pat-source-survey.md
+  拦截记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-evidence/README.md
+  拦截记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/p5-bbox-evidence/README.md
+  拦截记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-violation-test.md
+  拦截记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-checklist.md
+    关注：违规参数是否真违规（值与阈值对照）；拦截是否由校对逻辑触发而非手写结论。
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/AGENTS.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/assets/mapping-schema.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-prompt.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-degrade-test.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/source-analysis.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-evidence/README.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/p6-library-evidence/source-survey.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-checklist.md
+  降级记录候选：/home/shuipeijun/projects/cadcraft-p1-p7/.agents/plugins/arch-drafter/rules/AGENTS.md
+    关注：transcript 是否为真实运行输出（命令与输出是否对得上）；基础校核项是否真跑完；补充提示是否明确。
+  国标提示：规范库/技能内发现 GB 编号字样 [GB 50016 GB 50033 GB 50074 GB 50345 GB 51245 GB/T 50001 GB/T 50104 GB/T26784 GB/T27903 GB/T50361 GB/T7633 GB/T9978 GB12955 GB13495 GB14102 GB15930 GB16809 GB17945 GB25506 GB50005 GB50016 GB50028 GB50041 GB50052 GB50058 GB50072 GB50074 GB50084 GB50116 GB50156 GB50229 GB50322 GB50368 GB50751 GB50974 GBT50001 GBT50104 ]，请人工确认属索引槽位引用、非编造条文内容。
+
+RESULT: FAIL（通过 9/10）

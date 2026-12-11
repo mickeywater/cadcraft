@@ -1,0 +1,8 @@
+drawing: .tmp/stray.dxf | entities-layers: 1
+[D2] PASS — skipped=0, readNotes=[]
+[D1] FAIL — 杂层实体1个：{'JUNK': 1}
+[D4] PASS — 含 _TCH_ARCH&&150
+[D3] SKIP-待输入 — 缺 --spec，不判分
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50001（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50104（见 library/README.md §1 投放），本项跳过，基础校核继续。
+RESULT: BLOCKED (1 FAIL)

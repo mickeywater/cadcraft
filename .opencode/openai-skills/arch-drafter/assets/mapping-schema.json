@@ -1,0 +1,1702 @@
+{
+  "schema": "arch-drafter/mapping-schema",
+  "version": "0.9.2",
+  "template": "template.dxf",
+  "basis": "source-analysis.md Phase0 929-line report + Phase1 extraction probes (merge-table.json, .tmp/ev crops)",
+  "units": {
+    "linear": "mm",
+    "insunits": 0,
+    "lunits": 2,
+    "luprec": 0,
+    "ltscale": 100,
+    "note": "INSUNITS=0/MEASUREMENT=0 inherited as source; all numeric values are mm"
+  },
+  "conventions": {
+    "text_heights": {
+      "spec_body": 525,
+      "room_title": 750,
+      "drawing_title": 1050,
+      "door_window_tag": 446.25,
+      "axis_number_fit": "fit in R600 bubble"
+    },
+    "special_text": {
+      "%%P": "renders as ±",
+      "%%%": "renders as %"
+    },
+    "axis_bubble": {
+      "block": "_AXISO",
+      "scale": 1200,
+      "diameter": 1200,
+      "stub_to_bubble_edge": 600,
+      "attribute_tag": "A",
+      "attribute_style": "HD2008",
+      "ruling": "new inserts take def attdef style HD2008 h840 on A-ANNO-TEXT (white); source _TCH_AXIS kept for fidelity only (zero refs in template)"
+    },
+    "ground_line": {
+      "layer": "A-SITE",
+      "polyline_width": 100,
+      "note": "elevations Y=-150 full-span + extensions"
+    },
+    "window_mask": {
+      "type": "Wipeout",
+      "size": "1430x1430 rect centered on unit",
+      "layer": "A-WIND"
+    },
+    "direct_color_rule": "all entities ByLayer; legacy direct colors converged to layer colors (see legacy[].note)"
+  },
+  "layers": {
+    "A-ANNO-DIMS": {
+      "color": 3,
+      "color_name": "Green",
+      "linetype": "Continuous",
+      "purpose": "尺寸标注 (all 88 aligned dims)",
+      "legacy_layers": [
+        {
+          "name": "AA-PUB_DIM",
+          "entities": 88,
+          "drawings": [
+            "g2",
+            "g1",
+            "rear",
+            "front",
+            "roof"
+          ],
+          "mode": "full",
+          "note": "roof has 0 dims; dims use _TCH_ARCH&&150"
+        }
+      ]
+    },
+    "A-ANNO-ELEV": {
+      "color": 7,
+      "color_name": "White",
+      "linetype": "Continuous",
+      "purpose": "标高数值 (white numbers; triangles on A-ANNO-SYMB)",
+      "legacy_layers": [
+        {
+          "name": "AA-文字",
+          "entities": 39,
+          "drawings": [
+            "g2",
+            "g1",
+            "roof",
+            "rear",
+            "front",
+            "ground"
+          ],
+          "mode": "split",
+          "note": "only elevation values 6.000/5.400/5.300/4.700/-0.150/-0.020/-0.008/%%P0.000, h525"
+        },
+        {
+          "name": "A-DIM_ELEV",
+          "entities": 1,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "full",
+          "note": "1 line, Red->White"
+        }
+      ]
+    },
+    "A-ANNO-ROOM": {
+      "color": 40,
+      "color_name": "Color 40",
+      "linetype": "Continuous",
+      "purpose": "房间名与图名 (orange; beyond TASK S3 per report S12.8)",
+      "legacy_layers": [
+        {
+          "name": "AA-文字",
+          "entities": 35,
+          "drawings": [
+            "roof",
+            "rear",
+            "front",
+            "ground"
+          ],
+          "mode": "split",
+          "note": "Color40 direct texts -> layer color: 车间/屋面/门廊/连廊/戊类/耐火/男卫/女卫/盥洗室/-1/-2/20mm/1/2/a/b/c/水泥找平层…"
+        }
+      ]
+    },
+    "A-ANNO-SYMB": {
+      "color": 3,
+      "color_name": "Green",
+      "linetype": "Continuous",
+      "purpose": "引线/符号/门窗编号/标高三角/坡度块",
+      "legacy_layers": [
+        {
+          "name": "AA-DIM_SYMB",
+          "entities": 190,
+          "drawings": [
+            "all6"
+          ],
+          "mode": "full",
+          "note": "incl 20 SOLID slope triangles (roof 19 + ground 1): right-triangles 60x450 vertical for 5%% texts / 450x60 horizontal for 0.5%% texts, 1:1 paired; full 19-coord table + orientation census in md S6.4.3"
+        },
+        {
+          "name": "AA-DIM_LEAD",
+          "entities": 148,
+          "drawings": [
+            "g2",
+            "g1",
+            "roof",
+            "rear",
+            "front"
+          ],
+          "mode": "split",
+          "note": "non-text only: 52 circles + 92 lines + 4 polylines"
+        },
+        {
+          "name": "AA-文字",
+          "entities": 8,
+          "drawings": [
+            "g2",
+            "g1",
+            "rear",
+            "front"
+          ],
+          "mode": "split",
+          "note": "8 circles on AA-文字"
+        },
+        {
+          "name": "AA-WINDOW_TEXT",
+          "entities": 3,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "MQ2/MQ1/MD1824, C150->Green"
+        },
+        {
+          "name": "DIM_LEAD",
+          "entities": 2,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "2 r10 circles at Z=5000"
+        },
+        {
+          "name": "建-符号",
+          "entities": 1,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "full",
+          "note": "r30 circle at (103856,65), C13->Green"
+        }
+      ]
+    },
+    "A-ANNO-TEXT": {
+      "color": 7,
+      "color_name": "White",
+      "linetype": "Continuous",
+      "purpose": "做法说明/图题/坡度/注释正文 (white)",
+      "legacy_layers": [
+        {
+          "name": "AA-DIM_LEAD",
+          "entities": 213,
+          "drawings": [
+            "g2",
+            "g1",
+            "rear",
+            "front"
+          ],
+          "mode": "split",
+          "note": "White direct spec texts 14+14+81+104 -> layer color"
+        },
+        {
+          "name": "AA-文字",
+          "entities": 50,
+          "drawings": [
+            "all6"
+          ],
+          "mode": "split",
+          "note": "white ByLayer remainder: titles 轴立面图/1:150, slopes 0.5%%%/5%%%, notes"
+        },
+        {
+          "name": "建-文字",
+          "entities": 0,
+          "drawings": [
+            "all6"
+          ],
+          "mode": "dropped",
+          "note": "空层已删（6 图全空）；_AXISO 属性定义随定义并入本层（保白字）"
+        }
+      ]
+    },
+    "A-AXIS": {
+      "color": 1,
+      "color_name": "Red",
+      "linetype": "CENTER",
+      "purpose": "轴网主线 (full-span grid lines)",
+      "legacy_layers": [
+        {
+          "name": "AD-AXIS-AXIS",
+          "entities": 61,
+          "drawings": [
+            "roof",
+            "rear",
+            "front",
+            "ground"
+          ],
+          "mode": "full",
+          "note": "Red/CENTER kept"
+        },
+        {
+          "name": "建-轴线",
+          "entities": 1,
+          "drawings": [
+            "front"
+          ],
+          "mode": "split",
+          "note": "1 full-length line Y=0; 7 rear wipeouts -> A-WIND"
+        }
+      ]
+    },
+    "A-AXIS-NUM": {
+      "color": 3,
+      "color_name": "Green",
+      "linetype": "Continuous",
+      "purpose": "轴号 (_AXISO bubbles + stubs grid-to-bubble)",
+      "legacy_layers": [
+        {
+          "name": "AA-AXIS",
+          "entities": 168,
+          "drawings": [
+            "all6"
+          ],
+          "mode": "full",
+          "note": "76 _AXISO refs (scale 1200) + 92 green stub lines"
+        },
+        {
+          "name": "AA-DOTE",
+          "entities": 1,
+          "drawings": [
+            "g2"
+          ],
+          "mode": "full",
+          "note": "axis stub X=0, DOTE/C215 -> Continuous/Green"
+        }
+      ]
+    },
+    "S-BEAM": {
+      "color": 2,
+      "color_name": "Yellow",
+      "linetype": "Continuous",
+      "purpose": "钢梁 (empty in source; reserved)",
+      "legacy_layers": [
+        {
+          "name": "建-梁-平面-钢梁",
+          "entities": 0,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "dropped",
+          "note": "空层已删；A-ENTRY-01 定义内 1 线随定义并入本层；本层新建继承 Yellow"
+        },
+        {
+          "name": "建-梁-剖立面-钢梁",
+          "entities": 0,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "dropped",
+          "note": "空层已删；A-ENTRY-01 定义内 14 线随定义并入本层"
+        }
+      ]
+    },
+    "S-BRAC": {
+      "color": 134,
+      "color_name": "Color 134",
+      "linetype": "Continuous",
+      "purpose": "柱间支撑 (empty in source; reserved)",
+      "legacy_layers": [
+        {
+          "name": "S-钢_柱间支撑",
+          "entities": 0,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "dropped",
+          "note": "空层已删，无内容；本层为新建预留层，继承 134 色"
+        }
+      ]
+    },
+    "S-COLS": {
+      "color": 4,
+      "color_name": "Cyan",
+      "linetype": "Continuous",
+      "purpose": "柱 (steel + concrete + _FZH symbols)",
+      "legacy_layers": [
+        {
+          "name": "S-钢_钢柱",
+          "entities": 38,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "38 polylines"
+        },
+        {
+          "name": "COLUMN",
+          "entities": 38,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "38 lines, Yellow->Cyan"
+        },
+        {
+          "name": "AA-COLUMN",
+          "entities": 8,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "8 _FZH refs"
+        },
+        {
+          "name": "建-柱-平面-混凝土柱",
+          "entities": 3,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "3 _FZH refs, White->Cyan"
+        },
+        {
+          "name": "PUB_HATCH",
+          "entities": 0,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "split",
+          "note": "仅 _FZH 定义内实心 1（其 19 模型填充→A-HATCH）"
+        }
+      ]
+    },
+    "A-WALL": {
+      "color": 4,
+      "color_name": "Cyan",
+      "linetype": "Continuous",
+      "purpose": "主墙/外墙 (plan double-lines + elevation walls)",
+      "legacy_layers": [
+        {
+          "name": "AA-WALL",
+          "entities": 124,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "main plan walls, Cyan kept"
+        },
+        {
+          "name": "建-墙",
+          "entities": 44,
+          "drawings": [
+            "g2",
+            "g1",
+            "rear",
+            "front"
+          ],
+          "mode": "split",
+          "note": "elevation walls White->Cyan; ground 4 mullion refs -> A-CURT；另 A-CUR-MULL-02 定义内 4 线→A-CURT"
+        },
+        {
+          "name": "建-平-墙",
+          "entities": 2,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "200-wide wall strip X=60000 + ANSI33 hatch, C30->Cyan"
+        },
+        {
+          "name": "JC-01-02-1F$0$A-WALL",
+          "entities": 2576,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "$LinePat$波浪线 2576 refs DISCARDED as inserts; redrawn as Hatch on this layer"
+        },
+        {
+          "name": "0",
+          "entities": 2,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "split",
+          "note": "2 wall ticks X=17000/18300 Y9100-9300"
+        }
+      ]
+    },
+    "A-WALL-PART": {
+      "color": 2,
+      "color_name": "Yellow",
+      "linetype": "Continuous",
+      "purpose": "轻质隔墙",
+      "legacy_layers": [
+        {
+          "name": "建-墙-轻质墙",
+          "entities": 51,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "Yellow kept"
+        }
+      ]
+    },
+    "A-CURT": {
+      "color": 140,
+      "color_name": "Color 140",
+      "linetype": "Continuous",
+      "purpose": "幕墙/竖挺/入口组合",
+      "legacy_layers": [
+        {
+          "name": "建-幕墙",
+          "entities": 52,
+          "drawings": [
+            "g2",
+            "g1",
+            "rear",
+            "front",
+            "ground"
+          ],
+          "mode": "full",
+          "note": "C140 kept"
+        },
+        {
+          "name": "图层 1",
+          "entities": 25,
+          "drawings": [
+            "front"
+          ],
+          "mode": "full",
+          "note": "10 polys + 15 closed splines (门廊 9-11轴）, White->C140"
+        },
+        {
+          "name": "JC-01-02-1F$0$A-CURTWALL-竖挺",
+          "entities": 12,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "mullion refs, C13->C140"
+        },
+        {
+          "name": "JC-01-02-1F$0$JC-01-02-1F$0$A-CURTWALL-竖挺",
+          "entities": 3,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "nested mullion refs, C13->C140"
+        },
+        {
+          "name": "A-CURTWALL-竖挺",
+          "entities": 3,
+          "drawings": [
+            "front"
+          ],
+          "mode": "full",
+          "note": "C13->C140"
+        },
+        {
+          "name": "JC-01-02-1F$0$A-CURTWALL",
+          "entities": 1,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "Cyan->C140"
+        },
+        {
+          "name": "建-墙",
+          "entities": 4,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "split",
+          "note": "4 nested mullion refs on 建-墙"
+        },
+        {
+          "name": "AA-WINDOW",
+          "entities": 1,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "split",
+          "note": "1 mullion ref at (-321,-321)"
+        },
+        {
+          "name": "0",
+          "entities": 2,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "split",
+          "note": "2 A-ENTRY-01 refs at X=7150/107150: insert on A-CURT"
+        }
+      ]
+    },
+    "A-DOOR": {
+      "color": 2,
+      "color_name": "Yellow",
+      "linetype": "Continuous",
+      "purpose": "门 (refs + leaves + plan opening X-marks)",
+      "legacy_layers": [
+        {
+          "name": "AA-WINDOW",
+          "entities": 10,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "split",
+          "note": "10 $DorLib2D$ refs -> A-DOR-01/02"
+        },
+        {
+          "name": "建-洞口",
+          "entities": 9,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "split",
+          "note": "6 lines + 3 closed polys: 150-wide opening X-marks in C-wall"
+        },
+        {
+          "name": "建-门扇",
+          "entities": 3,
+          "drawings": [
+            "rear",
+            "ground"
+          ],
+          "mode": "full",
+          "note": "门扇线 3（模型）＋ A-ENTRY-01 定义内 1 线，C32→Yellow"
+        }
+      ]
+    },
+    "A-WIND": {
+      "color": 2,
+      "color_name": "Yellow",
+      "linetype": "Continuous",
+      "purpose": "窗/百叶 + 窗遮罩",
+      "legacy_layers": [
+        {
+          "name": "AA-WINDOW",
+          "entities": 65,
+          "drawings": [
+            "rear",
+            "front",
+            "ground"
+          ],
+          "mode": "split",
+          "note": "7 win refs + 58 lines/polys; 10 dor refs -> A-DOOR, 1 mull -> A-CURT"
+        },
+        {
+          "name": "A-WINDOW",
+          "entities": 23,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "full",
+          "note": "3 refs + 20 polys"
+        },
+        {
+          "name": "建-窗",
+          "entities": 7,
+          "drawings": [
+            "rear",
+            "front",
+            "ground"
+          ],
+          "mode": "full",
+          "note": "C135->Yellow"
+        },
+        {
+          "name": "A-百叶",
+          "entities": 1,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "full",
+          "note": "ANSI32 hatch, C253->Yellow"
+        },
+        {
+          "name": "建-轴线",
+          "entities": 7,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "split",
+          "note": "后立面 7 窗遮罩（模型）＋ A-WIN-03 定义内遮罩 1，1430 方"
+        }
+      ]
+    },
+    "A-ROOF": {
+      "color": 21,
+      "color_name": "Color 21",
+      "linetype": "Continuous",
+      "purpose": "屋面/屋脊",
+      "legacy_layers": [
+        {
+          "name": "建-屋面",
+          "entities": 10,
+          "drawings": [
+            "roof",
+            "rear"
+          ],
+          "mode": "full",
+          "note": "C21 kept"
+        },
+        {
+          "name": "SE_ROOF_RIDG",
+          "entities": 5,
+          "drawings": [
+            "roof"
+          ],
+          "mode": "full",
+          "note": "5 ANSI32 ridge hatches, C251->C21"
+        }
+      ]
+    },
+    "A-ROOF-DRAIN": {
+      "color": 4,
+      "color_name": "Cyan",
+      "linetype": "Continuous",
+      "purpose": "排水沟/雨水斗/落水管/溢流口",
+      "legacy_layers": [
+        {
+          "name": "VPIPE-雨水",
+          "entities": 20,
+          "drawings": [
+            "roof",
+            "ground"
+          ],
+          "mode": "full",
+          "note": "Cyan kept; incl Color222 direct circles/arcs -> layer color"
+        },
+        {
+          "name": "EQUIP_雨水斗",
+          "entities": 6,
+          "drawings": [
+            "roof"
+          ],
+          "mode": "full",
+          "note": "6 A-DRAIN-01 refs, White->Cyan"
+        },
+        {
+          "name": "PIPE-雨水",
+          "entities": 3,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "TG_Y linetype retained for these"
+        },
+        {
+          "name": "JC-01-02-RF$0$A-WATER",
+          "entities": 1,
+          "drawings": [
+            "roof"
+          ],
+          "mode": "full",
+          "note": "Green->Cyan"
+        },
+        {
+          "name": "建-洞口",
+          "entities": 22,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "split",
+          "note": "22 r75 overflow circles Y~75 (19 Green direct -> Cyan)"
+        },
+        {
+          "name": "建-屋面-排水沟落水口",
+          "entities": 0,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "dropped",
+          "note": "空层已删；A-ENTRY-01 定义内 2 线随定义并入本层"
+        },
+        {
+          "name": "建-设备",
+          "entities": 0,
+          "drawings": [
+            "roof"
+          ],
+          "mode": "dropped",
+          "note": "空层已删；A-DRAIN-01 定义内 3 线随定义并入本层"
+        }
+      ]
+    },
+    "A-SITE": {
+      "color": 144,
+      "color_name": "Color 144",
+      "linetype": "Continuous",
+      "purpose": "散水/室外地坪/看线/台阶",
+      "legacy_layers": [
+        {
+          "name": "建-平-看线",
+          "entities": 44,
+          "drawings": [
+            "roof",
+            "rear",
+            "front",
+            "ground"
+          ],
+          "mode": "full",
+          "note": "C144 kept"
+        },
+        {
+          "name": "AA-散水",
+          "entities": 12,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "apron outlines, Yellow->C144"
+        },
+        {
+          "name": "A134-地面",
+          "entities": 1,
+          "drawings": [
+            "front"
+          ],
+          "mode": "full",
+          "note": "门廊 ground profile (50986,-150)->(51486,0)->(73650,0)->(74150,-150), Magenta->C144"
+        },
+        {
+          "name": "STAIR",
+          "entities": 1,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "full",
+          "note": "(100100,0)->(104901,0) step line, Yellow->C144"
+        },
+        {
+          "name": "0",
+          "entities": 8,
+          "drawings": [
+            "g2",
+            "g1",
+            "rear",
+            "front"
+          ],
+          "mode": "split",
+          "note": "width-100 ground polylines Y=-150 (rear 3 + front 1 + gables 2) + 2 red step rects -> C144"
+        }
+      ]
+    },
+    "A-HATCH": {
+      "color": 9,
+      "color_name": "Color 9",
+      "linetype": "Continuous",
+      "purpose": "通用填充",
+      "legacy_layers": [
+        {
+          "name": "建-填充",
+          "entities": 60,
+          "drawings": [
+            "all6"
+          ],
+          "mode": "full",
+          "note": "C9 kept; patterns ANSI33/37/32,LINE,SOLID,MUDST,碎沙/纤维/沼泽地"
+        },
+        {
+          "name": "PUB_HATCH",
+          "entities": 19,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "split",
+          "note": "19 个模型多孔材料填充（另 _FZH 定义内实心 1→S-COLS）"
+        }
+      ]
+    },
+    "A-INSL": {
+      "color": 252,
+      "color_name": "Color 252",
+      "linetype": "Continuous",
+      "purpose": "保温构造 (rock-wool Hatch re-expression)",
+      "legacy_layers": [
+        {
+          "name": "JC-01-02-1F$0$A-PUB_HATCH",
+          "entities": 3715,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "$LinePat$岩棉板 3715 refs DISCARDED; redrawn as Hatch pitch 51.4mm from wall origin（0.9.0：图案待用户投放；缺图案只画边界，禁占位 T8）"
+        }
+      ]
+    },
+    "A-DETL": {
+      "color": 3,
+      "color_name": "Green",
+      "linetype": "Continuous",
+      "purpose": "节点细部/辅助线",
+      "legacy_layers": [
+        {
+          "name": "建-节点-3号笔",
+          "entities": 6,
+          "drawings": [
+            "g2",
+            "g1",
+            "rear",
+            "front"
+          ],
+          "mode": "full",
+          "note": "Green kept"
+        },
+        {
+          "name": "建-节点-9号笔",
+          "entities": 3,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "full",
+          "note": "C9->Green"
+        },
+        {
+          "name": "A-LINE",
+          "entities": 2,
+          "drawings": [
+            "rear",
+            "front"
+          ],
+          "mode": "full",
+          "note": "2 kinked 3-pt polys (entrance zone), C171->Green"
+        },
+        {
+          "name": "L-细线",
+          "entities": 2,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "full",
+          "note": "2 Cyan SOLID plates ~200x120 -> Green"
+        },
+        {
+          "name": "ZDHJ",
+          "entities": 2,
+          "drawings": [
+            "roof"
+          ],
+          "mode": "full",
+          "note": "2 ticks at 5轴xC轴 (22500,9000)"
+        },
+        {
+          "name": "建-节点-1号笔",
+          "entities": 0,
+          "drawings": [
+            "rear"
+          ],
+          "mode": "dropped",
+          "note": "空层已删；A-ENTRY-01 定义内 1 线随定义并入本层"
+        }
+      ]
+    },
+    "A-EQPM": {
+      "color": 7,
+      "color_name": "White",
+      "linetype": "Continuous",
+      "purpose": "暖通/消防设备 (VRF units + pads + pipes + openings)",
+      "legacy_layers": [
+        {
+          "name": "暖-VRF室外机",
+          "entities": 19,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "19 A-VRF-01 refs rows Y9881/Y9668"
+        },
+        {
+          "name": "0",
+          "entities": 52,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "split",
+          "note": "52 equipment pads 200x650 Y9450-10100 (38 Red + 14 ByBlock incl duplicates -> draw ONCE White)"
+        },
+        {
+          "name": "VRV-PIPE",
+          "entities": 19,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "pipe stubs Y8980-9590, Red->White"
+        },
+        {
+          "name": "JC-02-02-1F$0$A-暖留洞",
+          "entities": 6,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "opening X-marks in C-wall, C33->White"
+        },
+        {
+          "name": "VPIPE-消防",
+          "entities": 0,
+          "drawings": [
+            "rear",
+            "front",
+            "ground"
+          ],
+          "mode": "dropped",
+          "note": "空层已删（3 图全空）；语义由本层覆盖"
+        }
+      ]
+    },
+    "A-FIXT": {
+      "color": 8,
+      "color_name": "Color 8",
+      "linetype": "Continuous",
+      "purpose": "洁具 (refs + partition lines)",
+      "legacy_layers": [
+        {
+          "name": "AA-洁具及厨具",
+          "entities": 68,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "7 A-FIXT-01 refs + 61 lines, C8 kept"
+        },
+        {
+          "name": "建-洁具",
+          "entities": 20,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "full",
+          "note": "17 in-building refs (A-FIXT-02..07) + 2 polys + sink2 FAR ref discarded; C55->C8"
+        },
+        {
+          "name": "洁具",
+          "entities": 0,
+          "drawings": [
+            "ground"
+          ],
+          "mode": "dropped",
+          "note": "空层已删；A-FIXT-02 定义内 73 线随定义并入本层"
+        }
+      ]
+    },
+    "A-FRAM": {
+      "color": 7,
+      "color_name": "White",
+      "linetype": "Continuous",
+      "purpose": "图框图签",
+      "legacy_layers": [
+        {
+          "name": "CDCC_Frame",
+          "entities": 26,
+          "drawings": [
+            "all6"
+          ],
+          "mode": "full",
+          "note": "frame entities; 22 far junk refs (66D55C) discarded"
+        }
+      ]
+    },
+    "0": {
+      "color": 7,
+      "color_name": "White",
+      "linetype": "Continuous",
+      "purpose": "AutoCAD system layer (kept; insert-inheriting def parts live here)",
+      "legacy_layers": [
+        {
+          "name": "0",
+          "entities": 64,
+          "drawings": [
+            "all6"
+          ],
+          "mode": "split",
+          "note": "stays 0; model entities reassigned: 52 pads->A-EQPM, 2 ticks->A-WALL, 2 ENTRY refs->A-CURT insert, 8 ground polys->A-SITE"
+        }
+      ]
+    },
+    "Defpoints": {
+      "color": 7,
+      "color_name": "White",
+      "linetype": "Continuous",
+      "purpose": "AutoCAD system layer (kept, undeletable)",
+      "legacy_layers": [
+        {
+          "name": "Defpoints",
+          "entities": 0,
+          "drawings": [
+            "all6"
+          ],
+          "mode": "kept",
+          "note": "kept despite report S13 discard list (system layer)"
+        }
+      ]
+    }
+  },
+  "blocks": {
+    "_AXISO": {
+      "legacy": "_AXISO",
+      "refs_in_source": 76,
+      "insert_layer": "A-AXIS-NUM",
+      "scale": [
+        1200,
+        1200
+      ],
+      "rotation": 0,
+      "attributes": {
+        "A": {
+          "style": "HD2008",
+          "note": "axis number; def-driven (h840 @1200), white on A-ANNO-TEXT; source inserts show _TCH_AXIS (fidelity only)"
+        }
+      },
+      "note": "bubble R0.5->D1200; attdef height 0.7 halign fit; def style HD2008 retained (uneditable)"
+    },
+    "_ArchTick": {
+      "legacy": "_ArchTick",
+      "refs_in_source": 0,
+      "insert_layer": null,
+      "scale": null,
+      "rotation": null,
+      "attributes": {},
+      "note": "dim arrow only (DIMBLK of _TCH_ARCH&&150); never insert manually"
+    },
+    "_FZH": {
+      "legacy": "_FZH",
+      "refs_in_source": 11,
+      "insert_layer": "S-COLS",
+      "scale": [
+        200,
+        200
+      ],
+      "rotation": 90,
+      "attributes": {},
+      "note": "2 refs stretched Y~500 at 卫生间区; rotation degrees"
+    },
+    "A-DOR-01": {
+      "legacy": "$DorLib2D$00000001",
+      "refs_in_source": 5,
+      "insert_layer": "A-DOOR",
+      "scale": null,
+      "rotation": 0,
+      "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "single door; scale.x = nominal width (1000/1050); rotation per spec R8 (M1024a 270)",
+      "tag_values": {
+        "A": {
+          "values": [
+            "M1024",
+            ""
+          ],
+          "note": "2 valued + 3 empty in source"
+        }
+      },
+      "scale_rule": "M1024 -> [1000,-1000] (2 refs); unmarked -> [1050,-1050] (3 refs)"
+    },
+    "A-DOR-02": {
+      "legacy": "$DorLib2D$00000002",
+      "refs_in_source": 5,
+      "insert_layer": "A-DOOR",
+      "scale": null,
+      "rotation": 0,
+      "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "double door; scales 1500/2400 by nominal; rotation per spec R8 (M1524/MLC2447 90)",
+      "tag_values": {
+        "A": {
+          "values": [
+            "M1524",
+            "MLC2442",
+            "MLC2447"
+          ]
+        }
+      },
+      "scale_rule": "scale.x = nominal width: M1524 -> [-1500,1500]; MLC2442/MLC2447 -> [2400,+-2400]"
+    },
+    "A-FIXT-01": {
+      "legacy": "$DorLib2D$00000228",
+      "refs_in_source": 7,
+      "insert_layer": "A-FIXT",
+      "scale": [
+        600,
+        -600
+      ],
+      "rotation": 0,
+      "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "sanitary unit; columns X=16600 rot270 / X=20100 rot90 (uniform per column); scales [-600,-600]/[600,-600]",
+      "tag_values": {
+        "A": {
+          "values": [
+            ""
+          ],
+          "note": "all empty"
+        }
+      }
+    },
+    "A-WIN-01": {
+      "legacy": "$WINLIB2D$00000001",
+      "refs_in_source": 7,
+      "insert_layer": "A-WIND",
+      "scale": [
+        1300,
+        -300
+      ],
+      "rotation": 0,
+      "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "window; y-mirrored (-300)",
+      "tag_values": {
+        "A": {
+          "values": [
+            "C1313",
+            "XC1313"
+          ]
+        }
+      }
+    },
+    "A-WIN-02": {
+      "legacy": "$WINLIB2D$00000007",
+      "refs_in_source": 1,
+      "insert_layer": "A-WIND",
+      "scale": [
+        1300,
+        200
+      ],
+      "rotation": 180,
+      "attributes": {
+        "method": "separate TEXT h446.25 on A-ANNO-SYMB (no attdef in def; insert attribs rejected as unknownTags; source precedent AA-WINDOW_TEXT)"
+      },
+      "note": "single window at (17650,8900)",
+      "tag_values": {
+        "A": {
+          "values": [
+            ""
+          ],
+          "note": "empty, HD2008-styled in source"
+        }
+      }
+    },
+    "A-DRAIN-01": {
+      "legacy": "$TwtSys$00000139 (roof-plan)",
+      "refs_in_source": 6,
+      "insert_layer": "A-ROOF-DRAIN",
+      "scale": [
+        1.5,
+        1.5
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "rainwater inlet D281 @1.5 (r93.75 circle + +-18.75/+-91.86 standpipes); +-y mirror variants"
+    },
+    "A-VRF-01": {
+      "legacy": "一拖一外机1",
+      "refs_in_source": 19,
+      "insert_layer": "A-EQPM",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "outdoor unit; 19 surveyed pairs (non-uniform); north row rotation 180; pads local(-300,+320)"
+    },
+    "A-FIXT-02": {
+      "legacy": "$plan$00002878",
+      "refs_in_source": 4,
+      "insert_layer": "A-FIXT",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "73-entity complex fixture; 4-6轴卫生区; rotation 90 (all 4)"
+    },
+    "A-FIXT-03": {
+      "legacy": "$plan$00002826",
+      "refs_in_source": 2,
+      "insert_layer": "A-FIXT",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "rotation per spec R8 (use equivalent rot0 nets where exact)"
+    },
+    "A-FIXT-04": {
+      "legacy": "JC-01-02-1F$0$$lvtry$00000171",
+      "refs_in_source": 4,
+      "insert_layer": "A-FIXT",
+      "scale": null,
+      "rotation": 0,
+      "attributes": {},
+      "note": "scales 0.8 / [-1,1]; rotation 270 for the two [0.8,0.8]",
+      "scale_rule": "[0.8,0.8] (2 refs) or [-1,1] (2 refs); default [0.8,0.8]"
+    },
+    "A-FIXT-05": {
+      "legacy": "JC-01-02-1F$0$$lvtry$00000173",
+      "refs_in_source": 3,
+      "insert_layer": "A-FIXT",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "row Y=5580 X=19148/19848/20548"
+    },
+    "A-FIXT-06": {
+      "legacy": "JC-01-02-1F$0$$lvtry$00000191",
+      "refs_in_source": 1,
+      "insert_layer": "A-FIXT",
+      "scale": [
+        -1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "at (18600,8500); rotation 90"
+    },
+    "A-FIXT-07": {
+      "legacy": "JC-01-02-1F$0$$lvtry$00000219",
+      "refs_in_source": 3,
+      "insert_layer": "A-FIXT",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "column X=18400 Y=6250/7175/8100; rotation 270 (all 3)"
+    },
+    "A-CUR-MULL-01": {
+      "legacy": "JC-01-02-1F$0$A$C3AC55402",
+      "refs_in_source": 13,
+      "insert_layer": "A-CURT",
+      "scale": [
+        -1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "curtain mullion; south end-clusters 5+6 @Y-335 rotation 180 [-1,1]; (51550,2367.5) rot270; (-321,-321) rot135"
+    },
+    "A-CUR-MULL-02": {
+      "legacy": "JC-01-02-1F$0$JC-01-02-1F$0$A$C3AC55402",
+      "refs_in_source": 7,
+      "insert_layer": "A-CURT",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "independent geometry (not nested); contains Wipeout"
+    },
+    "A-ENTRY-01": {
+      "legacy": "25222 (rear-elevation)",
+      "refs_in_source": 2,
+      "insert_layer": "A-CURT",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "100-entity end-bay entrance assembly; refs (7150,0)/(107150,0) on layer 0 in source; def spans X-7500..-1800 Y-150..5002"
+    },
+    "A-WIN-03": {
+      "legacy": "A$C12CC1AC8 (rear-elevation)",
+      "refs_in_source": 3,
+      "insert_layer": "A-WIND",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "门廊 window unit Y=1100 X=49700/56450/63200; contains Wipeout"
+    },
+    "A-CUR-01": {
+      "legacy": "A$C997b2d93 (rear-elevation)",
+      "refs_in_source": 2,
+      "insert_layer": "A-CURT",
+      "scale": [
+        -1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {},
+      "note": "west-end curtain panel X=1235/3700 Y=4200; x-mirrored"
+    },
+    "A-FRAM-STD": {
+      "legacy": null,
+      "refs_in_source": 0,
+      "insert_layer": "A-FRAM",
+      "scale": [
+        1,
+        1
+      ],
+      "rotation": 0,
+      "attributes": {
+        "PROJECT": {
+          "style": "ZYWK",
+          "note": "项目名，h750"
+        },
+        "TITLE": {
+          "style": "ZYWK",
+          "note": "图题，h1050"
+        },
+        "SCALE": {
+          "style": "ZYWK",
+          "note": "比例注记，h750"
+        }
+      },
+      "note": "P3 standard frame A1 126150x89100 (841x594@1:150) + inner 1500 margin + PROJECT/TITLE/SCALE attdefs; insert with attribs, scale to fit"
+    }
+  },
+  "text_styles": {
+    "Standard": {
+      "font": "gbenor.shx",
+      "big_font": "gbcbig.shx",
+      "width": 1.0,
+      "height": 0.0,
+      "current": false,
+      "note": "default; zero body-text refs in source"
+    },
+    "ZYWK": {
+      "font": "tssdeng.shx",
+      "big_font": "ZYWK-CHN",
+      "width": 0.7,
+      "height": 0.0,
+      "current": true,
+      "note": "unified from 4-of-6 majority (ground big_font tssdchn.shx, roof ZYWK-ENG aliases converged); carries 337/340 TEXT (other 3 are door/win tags MQ2/MQ1/MD1824 in _TCH_WINDOW)"
+    },
+    "ZYWK_T3": {
+      "font": "ZYWK-ENG",
+      "big_font": "ZYWK-CHN",
+      "width": 0.7,
+      "height": 0.0,
+      "current": false,
+      "note": "dim text style of _TCH_ARCH&&150 (DIMTXSTY)"
+    },
+    "_TCH_AXIS": {
+      "font": "COMPLEX",
+      "big_font": "GBCBIG",
+      "width": 1.0,
+      "height": 0.0,
+      "current": false,
+      "note": "fidelity retention: zero refs in template; source inserts use it, new inserts take HD2008 (ruling S6.1)"
+    },
+    "_TCH_WINDOW": {
+      "font": "SIMPLEX",
+      "big_font": "GBCBIG",
+      "width": 1.0,
+      "height": 3.5,
+      "current": false,
+      "note": "door/window tag standalone TEXT (source 3: MQ2/MQ1/MD1824); fixed height 3.5 kept (sole source: ground)"
+    },
+    "HD2008": {
+      "font": "XD-HZS",
+      "big_font": "XD-HZTXT",
+      "width": 0.7,
+      "height": 0.0,
+      "current": false,
+      "note": "LIVE axis-number style (_AXISO def-driven; new inserts render in it, white on A-ANNO-TEXT)"
+    },
+    "TG_LINETYPE": {
+      "font": "@ISOCP",
+      "big_font": "@HZTXT",
+      "width": 0.75,
+      "height": 3.0,
+      "current": false,
+      "note": "RETAINED: purge refused, holder unlocated (elimination matrix in validation-record appendix B; TG_Y-companion hypothesis REFUTED: survives TG_Y purge)"
+    }
+  },
+  "dimstyles": {
+    "_TCH_ARCH&&150": {
+      "current": true,
+      "verification": "69/69 variables identical to front-elevation source (CLI dimstyle.list diff)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 150,
+        "text_style": "ZYWK_T3",
+        "text_height": 525,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 375,
+        "ext_offset": 450,
+        "text_gap": 150,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "aligned type"
+      }
+    },
+    "STANDARD": {
+      "current": false,
+      "note": "default; zero refs in source"
+    },
+    "_TCH_ARCH&&50": {
+      "current": false,
+      "verification": "P3 scaled from _TCH_ARCH&&150 (factor 50/150)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 50,
+        "text_style": "ZYWK_T3",
+        "text_height": 175,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 125,
+        "ext_offset": 150,
+        "text_gap": 50,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "aligned type"
+      }
+    },
+    "_TCH_ARCH&&100": {
+      "current": false,
+      "verification": "P3 scaled from _TCH_ARCH&&150 (factor 100/150)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 100,
+        "text_style": "ZYWK_T3",
+        "text_height": 350,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 250,
+        "ext_offset": 300,
+        "text_gap": 100,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "aligned type"
+      }
+    },
+    "_TCH_ARCH&&200": {
+      "current": false,
+      "verification": "P3 scaled from _TCH_ARCH&&150 (factor 200/150)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 200,
+        "text_style": "ZYWK_T3",
+        "text_height": 700,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 500,
+        "ext_offset": 600,
+        "text_gap": 200,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "aligned type"
+      }
+    },
+    "_TCH_LEADER&&50": {
+      "current": false,
+      "verification": "P3 leader style (arrow 167=500*50/150, DIMLDRBLK empty)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 167,
+        "text_style": "ZYWK_T3",
+        "text_height": 175,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 125,
+        "ext_offset": 150,
+        "text_gap": 50,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "leader use (current-switch or overrides DIMASZ)"
+      }
+    },
+    "_TCH_LEADER&&100": {
+      "current": false,
+      "verification": "P3 leader style (arrow 333=500*100/150, DIMLDRBLK empty)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 333,
+        "text_style": "ZYWK_T3",
+        "text_height": 350,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 250,
+        "ext_offset": 300,
+        "text_gap": 100,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "leader use (current-switch or overrides DIMASZ)"
+      }
+    },
+    "_TCH_LEADER&&150": {
+      "current": false,
+      "verification": "P3 leader style (arrow 500=500*150/150, DIMLDRBLK empty)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 500,
+        "text_style": "ZYWK_T3",
+        "text_height": 525,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 375,
+        "ext_offset": 450,
+        "text_gap": 150,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "leader use (current-switch or overrides DIMASZ)"
+      }
+    },
+    "_TCH_LEADER&&200": {
+      "current": false,
+      "verification": "P3 leader style (arrow 667=500*200/150, DIMLDRBLK empty)",
+      "key_params": {
+        "arrow_block": "_ArchTick (DIMBLK)",
+        "arrow_size": 667,
+        "text_style": "ZYWK_T3",
+        "text_height": 700,
+        "text_color": "7/White",
+        "decimals": 0,
+        "linear_factor": 1.0,
+        "ext_extend": 500,
+        "ext_offset": 600,
+        "text_gap": 200,
+        "text_inside": true,
+        "fit": 3,
+        "scale": 1.0,
+        "all_dims": "leader use (current-switch or overrides DIMASZ)"
+      }
+    }
+  },
+  "linetypes": {
+    "Continuous": {
+      "desc": "Solid line",
+      "dashes": [],
+      "note": "default"
+    },
+    "CENTER": {
+      "desc": "Center ____ _ ____",
+      "dashes": [
+        1.25,
+        -0.25,
+        0.25,
+        -0.25
+      ],
+      "used_by": [
+        "A-AXIS"
+      ],
+      "note": "axis grid lines; LTSCALE 100"
+    },
+    "DOTE": {
+      "desc": "____ . ____",
+      "dashes": [
+        2.0,
+        -0.2,
+        0.02,
+        -0.2
+      ],
+      "used_by": [],
+      "note": "retained loaded; 1 source entity converged to Continuous"
+    },
+    "TG_Y": {
+      "desc": "----Y----Y----",
+      "dashes": [
+        2.0,
+        -0.3,
+        0.0
+      ],
+      "used_by": [
+        "A-ROOF-DRAIN (rainwater pipes, entity override)"
+      ],
+      "note": "TCH rainwater linetype; text style TG_LINETYPE"
+    },
+    "DASH": {
+      "desc": "__ __",
+      "dashes": [
+        0.25,
+        -0.1
+      ],
+      "used_by": [],
+      "note": "RETAINED: purge refused, holder unlocated (elimination matrix in validation-record appendix B); TASK S3 also lists DASH retained"
+    }
+  },
+  "discarded": {
+    "layers": [
+      "A-辅助线 (1 junk ref)",
+      "AA-AXIS_TEXT",
+      "AA-DIM_IDEN",
+      "EQUIP_灭火器",
+      "JC-01-02-1F$0$_TCH_BOUNDARY",
+      "N-提建筑",
+      "S-钢_柱间支撑",
+      "VPIPE-消防",
+      "WINDOW_TEXT",
+      "建-屋面-排水沟落水口",
+      "建-文字",
+      "建-梁-剖立面-钢梁",
+      "建-梁-平面-钢梁",
+      "建-符号-门编号",
+      "建-节点-1号笔",
+      "建-设备",
+      "洁具"
+    ],
+    "blocks": [
+      "$LinePat$岩棉板 (3715 -> Hatch)",
+      "$LinePat$波浪线 (2576 -> Hatch)",
+      "$TwtSys$00000546 (nested)",
+      "11111 (16 far)",
+      "2025.09.22-庆阳 t3$0$sink2 (1 far, Y=-246314)",
+      "66D55C (22 far)",
+      "67YTGD (1 far)",
+      "POIDUCHC (1 far)"
+    ],
+    "notes": "41 far-away refs excluded (report said 40; +sink2). 6291 LinePat inserts redrawn as Hatch (pitch 51.4/148mm). Defpoints kept (system layer, report S13 overreach)."
+  },
+  "corrections_to_source_analysis": [
+    "C1 report S12.4 (0-layer 52 -> S-COLS): WRONG. All 52 are 200x650 equipment pads Y9450-10100 (VRF zone, verified coords + render crop) -> A-EQPM; includes Red/ByBlock duplicates -> draw once.",
+    "C2 report S8.2/S12.1 (40 far refs): MISSED sink2 at (17415,-246314) -> 41 far refs; sink2 block discarded.",
+    "C3 report S3 (AA-文字 132): composition is 124 TEXT (39 elev + 35 room + 50 body) + 8 circles.",
+    "C4 报告 §13 丢弃项撤销 3 项：HD2008 为现行轴号样式（_AXISO 定义驱动）；TG_LINETYPE 与 DASH purge 拒绝且引用者未定位（排除矩阵见验证记录附录 B，其中 TG_Y 配字假说已证伪），保留。",
+    "C5 report S13 discard Defpoints: AutoCAD system layer, undeletable; kept.",
+    "C6 rear 建-轴线 7 wipeouts are 1430x1430 WINDOW masks (Y1035-2465), not axis-bubble masks -> A-WIND.",
+    "C7 A-ANNO-ROOM (Color 40) added beyond TASK S3 frame per report S12.8 (independent text layer for room names)."
+  ],
+  "maturity_note": "0.9.2 P3: dimstyle family _TCH_ARCH&&50/100/150/200 + _TCH_LEADER&&50/100/150/200 (scale-linked, §5.2) + block A-FRAM-STD (frame+PROJECT/TITLE/SCALE attdefs, §4); patterns gap unchanged (7 pending, see pat-source-survey.md); bump to 1.0 when patterns closed | 0.9.1 Phase 5: rotation-per-spec R8, center-gutter R7, verbatim wall segments, rear mirror formula, title note sizes 559.29/414.51 (750 conventional voided).",
+  "linetype_pseudo_entries": [
+    "ByBlock",
+    "ByLayer"
+  ],
+  "linetype_note": "5 real linetypes; engine list shows 7 incl ByBlock/ByLayer pseudo entries",
+  "mode_legend": {
+    "full": "legacy layer fully merged into this target",
+    "split": "legacy content split across targets; this entry is the share landing here",
+    "kept": "definition retained (system layer)",
+    "dropped": "definition deleted from template; content disposition in note"
+  }
+}

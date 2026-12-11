@@ -1,0 +1,5 @@
+$ bash draw-evidence/scripts/pat-if-test.sh
+{"handle":"3CDB"}
+{"handle":"3CDC","handles":["3CDC"]}
+wrote /home/shuipeijun/.local/share/opencode/worktree/b2224bd503e1c5a805e70445afe18c53f0b0754b/phase4-arch-draw/.agents/plugins/arch-drafter/benchmarks/workshop-annex/draw-evidence/scripts/../../../../benchmarks/workshop-annex/draw-evidence/renders/pat-if-test.png (73507 bytes)
+exit=0（期望 0）

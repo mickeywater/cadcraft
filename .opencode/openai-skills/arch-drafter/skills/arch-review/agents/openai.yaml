@@ -1,0 +1,6 @@
+interface:
+  display_name: "arch-review 规范审图"
+  short_description: "画前审参数、画中画后审图面，FAIL 即 BLOCKED 的双防线审查"
+  default_prompt: "Use $arch-review to review building-spec.yaml and DXF before and during drawing."
+policy:
+  allow_implicit_invocation: true

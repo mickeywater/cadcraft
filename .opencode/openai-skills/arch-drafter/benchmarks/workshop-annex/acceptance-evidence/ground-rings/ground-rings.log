@@ -1,0 +1,12 @@
+SUP porous rows: 19; blind A-HATCH PL rings: 27
+vertex-identical porous rings: 19/19
+non-porous A-HATCH rings (expect 8 SOLID boundaries): 8
+  solid-boundary (14900.0, 3550.0, 15100.0, 3750.0)
+  solid-boundary (14900.0, 6000.0, 15100.0, 6200.0)
+  solid-boundary (14900.0, 8400.0, 15400.0, 8600.0)
+  solid-boundary (15200.0, 8800.0, 15400.0, 9000.0)
+  solid-boundary (18400.0, 3550.0, 18600.0, 3750.0)
+  solid-boundary (18400.0, 5600.0, 18600.0, 5800.0)
+  solid-boundary (18400.0, 8800.0, 18600.0, 9000.0)
+  solid-boundary (22400.0, 3550.0, 22600.0, 3750.0)
+GROUND-RINGS: PASS

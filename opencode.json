@@ -1,0 +1,13 @@
+{
+  "mcp": {
+    "servers": {
+      "cadcraft": {
+        "type": "local",
+        "command": [
+          "cadcraft-cli",
+          "mcp"
+        ]
+      }
+    }
+  }
+}

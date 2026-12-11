@@ -1,0 +1,31 @@
+$ python3 .agents/plugins/arch-drafter/skills/arch-draw/build_anchor.py draw-evidence/specs/neg-a3-tamper.yaml
+# Phase 5 重跑（spec_version 0.3.0→0.4.0 对齐新 schema；拦截语义不变：G1 中项 +1mm 篡改 → [FAIL] A3-value）
+=== §P0 validate_spec.py 输出全文 ===
+schema: prompt-schema v0.4.0 | spec: .agents/plugins/arch-drafter/benchmarks/workshop-annex/draw-evidence/specs/neg-a3-tamper.yaml
+checked: 1704 fields, 296 lists
+RESULT: PASS (R1-R6 + R5b 全过)
+=== §P0 结束 ===
+[PASS] A1-numbered_axes: 16条轴归并
+[PASS] A1-lettered_axes: 3条轴归并
+[PASS] A2-prec: 8项标高归并为mm
+[PASS] A2-yline: 缺省立面Y线 front=[-150, 0, 5300] rear=[0, 5300]
+[WARN] A3-F1: L107 F1复算未实现，跳过
+[WARN] A3-F4: L541 F4复算未实现，跳过
+[WARN] A3-F3: L561 F3复算未实现，跳过
+[WARN] A3-F4: L581 F4复算未实现，跳过
+[PASS] A3: L367 F2×1 11项0mm复算通过
+[PASS] A3: L463 F2×1 3项0mm复算通过
+[PASS] A3: L513 F2×1 22项0mm复算通过
+[PASS] A3: L541 F2×2 19项0mm复算通过
+[FAIL] A3-value: L590 F2×1#0 k=1 期望5549.4 实测5550.4 偏差-1.000mm
+[PASS] A3: L594 F2×1 3项0mm复算通过
+[PASS] A3: L598 F2×1 3项0mm复算通过
+[PASS] A3: L611 F2×1 6项0mm复算通过
+[PASS] A4-gutter: 2条沟中心线归并
+[WARN] A4-offcenter: 斗RD5 法向偏离最近沟G1中心线4250.00mm
+[WARN] A4-offcenter: 斗RD6 法向偏离最近沟G1中心线4250.00mm
+[PASS] A4-drain: 6处斗沿墙向皆有沟承接
+[PASS] A5-name: 6张图名合法
+[PASS] A5-single: 单锚点表覆盖：16数字轴/3字母轴/8标高/6图共享，无漂移源
+ANCHOR: FAIL — 1项拦截
+exit=1（期望非 0）

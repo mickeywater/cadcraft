@@ -1,0 +1,10 @@
+# B.1 spec extraction byte-diff log (coordinator verification, E2)
+# date: 2026-12-10T20:47:02Z
+# prompt: acceptance-prompt.md lines 147-707 (fence 146/708)
+$ sed -n '147,707p' acceptance-prompt.md > /tmp/spec-from-prompt.yaml
+lines: 561
+$ sha256sum /tmp/spec-from-prompt.yaml building-spec.yaml
+094885c4a978a6fb5991cbbfa71e5ed5353be8cba9bf1f7ae0aaaca59e91e277  /tmp/spec-from-prompt.yaml
+094885c4a978a6fb5991cbbfa71e5ed5353be8cba9bf1f7ae0aaaca59e91e277  .agents/plugins/arch-drafter/benchmarks/workshop-annex/building-spec.yaml
+$ diff -q /tmp/spec-from-prompt.yaml building-spec.yaml
+DIFF: PASS (byte-identical)

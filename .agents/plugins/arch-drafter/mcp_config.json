@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cadcraft": {
+      "command": "cadcraft-cli",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

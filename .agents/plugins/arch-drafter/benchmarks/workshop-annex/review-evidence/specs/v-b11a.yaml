@@ -1,0 +1,1331 @@
+schema: prompt-schema
+spec_version: 0.2.0
+project:
+  project_name: 功能辅房
+  building_name: 功能车间
+  building_class: 戊类
+  fire_rating: 二级
+  floors_above_ground: 1
+  drawing_scale: 1:150
+  sheet_set:
+  - drawing: gable-elevation-2
+    title: A~C 轴立面图
+  - drawing: gable-elevation-1
+    title: C~A 轴立面图
+  - drawing: roof-plan
+    title: 屋面平面图
+  - drawing: rear-elevation
+    title: 后立面图
+  - drawing: front-elevation
+    title: 1~18 轴立面图
+  - drawing: ground-floor-plan
+    title: 一层平面图
+  length_unit: mm
+  elevation_unit: m
+axes_structure:
+  origin:
+    at_numbered_axis: '1'
+    at_lettered_axis: A
+  numbered_axes:
+  - id: '1'
+    position_mm: 0
+  - id: '3'
+    position_mm: 7500
+  - id: '4'
+    position_mm: 15000
+  - id: '5'
+    position_mm: 22500
+  - id: '6'
+    position_mm: 30000
+  - id: '7'
+    position_mm: 37500
+  - id: '8'
+    position_mm: 45000
+  - id: '9'
+    position_mm: 50550
+  - id: '10'
+    position_mm: 52250
+  - id: '11'
+    position_mm: 62700
+  - id: '12'
+    position_mm: 73500
+  - id: '13'
+    position_mm: 75600
+  - id: '14'
+    position_mm: 82500
+  - id: '15'
+    position_mm: 90000
+  - id: '16'
+    position_mm: 97500
+  - id: '18'
+    position_mm: 105000
+  lettered_axes:
+  - id: A
+    position_mm: 0
+  - id: B
+    position_mm: 2400
+  - id: C
+    position_mm: 9000
+  unnumbered_axes:
+  - direction: X
+    position_mm: 51150
+    applies_to:
+    - roof-plan
+    - front-elevation
+  - direction: X
+    position_mm: 51650
+    applies_to:
+    - roof-plan
+    - front-elevation
+  - direction: X
+    position_mm: 74100
+    applies_to:
+    - roof-plan
+    - front-elevation
+  - direction: X
+    position_mm: 75000
+    applies_to:
+    - roof-plan
+    - front-elevation
+  - direction: X
+    position_mm: 18500
+    applies_to:
+    - ground-floor-plan
+  - direction: X
+    position_mm: 60000
+    applies_to:
+    - ground-floor-plan
+  - direction: Y
+    position_mm: 4500
+    applies_to:
+    - ground-floor-plan
+  columns:
+  - id: C1
+    at:
+    - 0
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C2
+    at:
+    - 0
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C3
+    at:
+    - 7500
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C4
+    at:
+    - 7500
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C5
+    at:
+    - 15000
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C6
+    at:
+    - 15000
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C7
+    at:
+    - 22500
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C8
+    at:
+    - 22500
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C9
+    at:
+    - 30000
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C10
+    at:
+    - 30000
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C11
+    at:
+    - 37500
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C12
+    at:
+    - 37500
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C13
+    at:
+    - 45000
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C14
+    at:
+    - 45000
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C15
+    at:
+    - 50550
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C16
+    at:
+    - 50550
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C17
+    at:
+    - 52250
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C18
+    at:
+    - 52250
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C19
+    at:
+    - 62700
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C20
+    at:
+    - 62700
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C21
+    at:
+    - 73500
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C22
+    at:
+    - 73500
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C23
+    at:
+    - 75600
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C24
+    at:
+    - 75600
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C25
+    at:
+    - 82500
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C26
+    at:
+    - 82500
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C27
+    at:
+    - 90000
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C28
+    at:
+    - 90000
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C29
+    at:
+    - 97500
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C30
+    at:
+    - 97500
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  - id: C31
+    at:
+    - 105000
+    - 0
+    column_type: steel
+    symbol_scale: 200
+  - id: C32
+    at:
+    - 105000
+    - 9000
+    column_type: steel
+    symbol_scale: 200
+  beams: []
+  bracings: []
+elevations:
+  levels:
+  - key: outdoor_ground
+    value_m: -0.15
+    label: 室外地坪
+  - key: indoor_floor
+    value_m: 0.0
+    label: 室内地坪
+  - key: sanitary_low1
+    value_m: -0.02
+    label: 卫生间降板一
+  - key: sanitary_low2
+    value_m: -0.008
+    label: 卫生间降板二
+  - key: rail_4700
+    value_m: 4.7
+    label: 连廊栏杆
+  - key: eaves_front
+    value_m: 5.3
+    label: 檐口（正/后立面）
+  - key: eaves_gable
+    value_m: 5.4
+    label: 檐口（山墙）
+  - key: parapet_top
+    value_m: 6.0
+    label: 女儿墙顶
+  facade_axis_lines: {}
+zones_envelope:
+  rooms:
+  - name: 车间一
+    bounds:
+      from_numbered_axis: '1'
+      to_numbered_axis: '4'
+      from_lettered_axis: A
+      to_lettered_axis: C
+    floor_level_key: indoor_floor
+    fire_note: REF
+    label_height: 750
+  - name: 车间二
+    bounds:
+      from_numbered_axis: '4'
+      to_numbered_axis: '7'
+      from_lettered_axis: A
+      to_lettered_axis: C
+    floor_level_key: indoor_floor
+    fire_note: REF
+    label_height: 750
+  - name: 车间三
+    bounds:
+      from_numbered_axis: '7'
+      to_numbered_axis: '9'
+      from_lettered_axis: A
+      to_lettered_axis: C
+    floor_level_key: indoor_floor
+    fire_note: REF
+    label_height: 750
+  - name: 车间四
+    bounds:
+      from_numbered_axis: '9'
+      to_numbered_axis: '12'
+      from_lettered_axis: A
+      to_lettered_axis: C
+    floor_level_key: indoor_floor
+    fire_note: REF
+    label_height: 750
+  - name: 车间五
+    bounds:
+      from_numbered_axis: '12'
+      to_numbered_axis: '14'
+      from_lettered_axis: A
+      to_lettered_axis: C
+    floor_level_key: indoor_floor
+    fire_note: REF
+    label_height: 750
+  - name: 车间六
+    bounds:
+      from_numbered_axis: '14'
+      to_numbered_axis: '18'
+      from_lettered_axis: A
+      to_lettered_axis: C
+    floor_level_key: indoor_floor
+    fire_note: REF
+    label_height: 750
+  - name: 门廊
+    bounds:
+      from_numbered_axis: '9'
+      to_numbered_axis: '11'
+      from_lettered_axis: A
+      to_lettered_axis: B
+    floor_level_key: indoor_floor
+    fire_note: ''
+    label_height: 750
+  - name: 连廊一
+    bounds:
+      from_numbered_axis: '1'
+      to_numbered_axis: '3'
+      from_lettered_axis: B
+      to_lettered_axis: C
+    floor_level_key: indoor_floor
+    fire_note: ''
+    label_height: 750
+  - name: 连廊二
+    bounds:
+      from_numbered_axis: '16'
+      to_numbered_axis: '18'
+      from_lettered_axis: B
+      to_lettered_axis: C
+    floor_level_key: indoor_floor
+    fire_note: ''
+    label_height: 750
+  - name: 男卫
+    bounds:
+      from_numbered_axis: '4'
+      to_numbered_axis: '5'
+      from_lettered_axis: B
+      to_lettered_axis: C
+    floor_level_key: sanitary_low1
+    fire_note: ''
+    label_height: 525
+  - name: 女卫
+    bounds:
+      from_numbered_axis: '5'
+      to_numbered_axis: '6'
+      from_lettered_axis: B
+      to_lettered_axis: C
+    floor_level_key: sanitary_low1
+    fire_note: ''
+    label_height: 525
+  - name: 盥洗室
+    bounds:
+      from_numbered_axis: '4'
+      to_numbered_axis: '5'
+      from_lettered_axis: A
+      to_lettered_axis: B
+    floor_level_key: sanitary_low2
+    fire_note: ''
+    label_height: 525
+  exterior_walls:
+  - id: W-S1
+    along: south
+    from_mm: 0
+    to_mm: 105600
+    base_line_mm: 0
+    insulation:
+      material: 岩棉板
+      hatch_spacing_mm: 51.4
+  - id: W-N1
+    along: north
+    from_mm: 0
+    to_mm: 105600
+    base_line_mm: 9000
+    insulation:
+      material: 岩棉板
+      hatch_spacing_mm: 51.4
+  - id: W-W1
+    along: west
+    from_mm: 0
+    to_mm: 9000
+    base_line_mm: 0
+    insulation:
+      material: 岩棉板
+      hatch_spacing_mm: 51.4
+  - id: W-E1
+    along: east
+    from_mm: 0
+    to_mm: 9000
+    base_line_mm: 105000
+    insulation:
+      material: 岩棉板
+      hatch_spacing_mm: 51.4
+  partition_walls:
+  - id: PW1
+    from:
+    - 15000
+    - 3600
+    to:
+    - 30000
+    - 3600
+  - id: PW2
+    from:
+    - 60000
+    - 5700
+    to:
+    - 75000
+    - 5700
+  - id: PW3
+    from:
+    - 18500
+    - 2400
+    to:
+    - 18500
+    - 9000
+  - id: PW4
+    from:
+    - 22500
+    - 2400
+    to:
+    - 22500
+    - 9000
+  curtain_walls:
+  - id: CW1
+    kind: mullion_row
+    block: A-CUR-MULL-01
+    instances:
+    - at:
+      - 5000
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 14500
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 24000
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 33500
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 43000
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 52500
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 62000
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 71500
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 81000
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 90500
+      - -335
+      scale:
+      - -1
+      - 1
+    - at:
+      - 100000
+      - -335
+      scale:
+      - -1
+      - 1
+  - id: CW2
+    kind: entry
+    block: A-ENTRY-01
+    instances:
+    - at:
+      - 7150
+      - 0
+      scale:
+      - 1
+      - 1
+    - at:
+      - 107150
+      - 0
+      scale:
+      - 1
+      - 1
+  finish_notes:
+  - text: 0.6mm厚750型闪银色压型钢板+预辊涂氟碳漆金属粉
+    applies_to: all
+  - text: 65mm宽厚闪银色彩钢板收边
+    applies_to: all
+  - text: 2.5mm厚深灰彩钢板收边RAL7024
+    applies_to: all
+  - text: 厚深灰色铝板边框，厚深灰色铝板合金扣盖（金属盖板、上下框）
+    applies_to: CW1
+  - text: 灰蓝色中空钢化LOW-E玻璃
+    applies_to: CW1
+  - text: 3mm厚深灰色铝单板
+    applies_to: all
+openings:
+  doors:
+  - mark: M1024
+    width_mm: -1000
+    block: A-DOR-01
+    instances:
+    - at:
+      - 18500
+      - 4350
+      mirror_x: false
+      mirror_y: true
+      wall_ref: INTERIOR
+    - at:
+      - 21798.8
+      - 5700
+      mirror_x: false
+      mirror_y: true
+      wall_ref: INTERIOR
+  - mark: NONE_1
+    width_mm: 1050
+    block: A-DOR-01
+    instances:
+    - at:
+      - 25825
+      - 3600
+      mirror_x: false
+      mirror_y: true
+      wall_ref: INTERIOR
+    - at:
+      - 23225
+      - 3600
+      mirror_x: false
+      mirror_y: true
+      wall_ref: INTERIOR
+    - at:
+      - 29425
+      - 3600
+      mirror_x: false
+      mirror_y: true
+      wall_ref: INTERIOR
+  - mark: M1524
+    width_mm: 1500
+    block: A-DOR-02
+    instances:
+    - at:
+      - 15000
+      - 2050
+      mirror_x: true
+      mirror_y: false
+      wall_ref: INTERIOR
+  - mark: MLC2442
+    width_mm: 2400
+    block: A-DOR-02
+    instances:
+    - at:
+      - 2500
+      - 9150
+      mirror_x: false
+      mirror_y: false
+      wall_ref: W-N1
+    - at:
+      - 102500
+      - 9150
+      mirror_x: false
+      mirror_y: true
+      wall_ref: W-N1
+  - mark: MLC2447
+    width_mm: 2400
+    block: A-DOR-02
+    instances:
+    - at:
+      - 63000
+      - 5700
+      mirror_x: false
+      mirror_y: false
+      wall_ref: INTERIOR
+    - at:
+      - 73800
+      - 5700
+      mirror_x: false
+      mirror_y: true
+      wall_ref: INTERIOR
+  windows:
+  - mark: C1313
+    width_mm: 1300
+    kind: casement
+    block: A-WIN-01
+    instances:
+    - at:
+      - 11250
+      - 9150
+      rotation: 0
+      wall_ref: W-N1
+    - at:
+      - 17650
+      - 9150
+      rotation: 0
+      wall_ref: W-N1
+    - at:
+      - 33750
+      - 9150
+      rotation: 0
+      wall_ref: W-N1
+    - at:
+      - 41250
+      - 9150
+      rotation: 0
+      wall_ref: W-N1
+    - at:
+      - 54750
+      - 9150
+      rotation: 0
+      wall_ref: W-N1
+  - mark: XC1313
+    width_mm: 1300
+    kind: casement
+    block: A-WIN-01
+    instances:
+    - at:
+      - 26250
+      - 9150
+      rotation: 0
+      wall_ref: W-N1
+    - at:
+      - 48000
+      - 9150
+      rotation: 0
+      wall_ref: W-N1
+  - mark: NONE_W1
+    width_mm: 1300
+    kind: casement
+    block: A-WIN-02
+    instances:
+    - at:
+      - 17650
+      - 8900
+      rotation: 180
+      wall_ref: W-N1
+  - mark: MC1
+    width_mm: 1300
+    kind: curtain_window
+    block: A-WIN-03
+    instances:
+    - at:
+      - 20000
+      - 1100
+      rotation: 0
+      wall_ref: FACADE
+    - at:
+      - 50000
+      - 1100
+      rotation: 0
+      wall_ref: FACADE
+    - at:
+      - 80000
+      - 1100
+      rotation: 0
+      wall_ref: FACADE
+  - mark: BL1
+    width_mm: 1300
+    kind: louver
+    block: NONE
+    paint_spec:
+      pattern: ANSI32
+      scale: 20
+    instances:
+    - at:
+      - 57475
+      - 4300
+      rotation: 0
+      wall_ref: FACADE
+  label_rule:
+    style: _TCH_WINDOW
+    height: 446.25
+    placement: above_opening_centered
+    offset_mm: null
+roof_drainage:
+  roof_type: inaccessible
+  slopes:
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 78687
+    - 3081
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 10700
+    - 3081
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 26103
+    - 3081
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 41130
+    - 3081
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 92975
+    - 3081
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 59055
+    - 1447
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 70032
+    - 1447
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 59055
+    - 7036
+  - value_percent: 5
+    triangle_orientation: vertical
+    label_at:
+    - 70032
+    - 7036
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 10629
+    - 8915
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 2682
+    - 8915
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 41529
+    - 8938
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 33582
+    - 8938
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 55393
+    - 4664
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 70282
+    - 4664
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 86529
+    - 8938
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 78582
+    - 8938
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 101889
+    - 8938
+  - value_percent: 0.5
+    triangle_orientation: horizontal
+    label_at:
+    - 93942
+    - 8938
+  drains:
+  - id: RD1
+    at:
+    - 7150
+    - 8750
+    mirror_y: false
+  - id: RD2
+    at:
+    - 37200
+    - 8750
+    mirror_y: true
+  - id: RD3
+    at:
+    - 82850
+    - 8750
+    mirror_y: false
+  - id: RD4
+    at:
+    - 97850
+    - 8750
+    mirror_y: true
+  - id: RD5
+    at:
+    - 52100
+    - 4500
+    mirror_y: false
+  - id: RD6
+    at:
+    - 74375
+    - 4500
+    mirror_y: true
+  downspouts:
+  - id: DP1
+    at:
+    - 7150
+    - 8750
+  - id: DP2
+    at:
+    - 37200
+    - 8750
+  - id: DP3
+    at:
+    - 82850
+    - 8750
+  overflows:
+  - id: OF1
+    at:
+    - 2500
+    - 4900
+    diameter_mm: 150
+  - id: OF2
+    at:
+    - 7250
+    - 4900
+    diameter_mm: 150
+  - id: OF3
+    at:
+    - 12000
+    - 4900
+    diameter_mm: 150
+  - id: OF4
+    at:
+    - 16750
+    - 4900
+    diameter_mm: 150
+  - id: OF5
+    at:
+    - 21500
+    - 4900
+    diameter_mm: 150
+  - id: OF6
+    at:
+    - 26250
+    - 4900
+    diameter_mm: 150
+  - id: OF7
+    at:
+    - 31000
+    - 4900
+    diameter_mm: 150
+  - id: OF8
+    at:
+    - 35750
+    - 4900
+    diameter_mm: 150
+  - id: OF9
+    at:
+    - 40500
+    - 4900
+    diameter_mm: 150
+  - id: OF10
+    at:
+    - 45250
+    - 4900
+    diameter_mm: 150
+  - id: OF11
+    at:
+    - 50000
+    - 4900
+    diameter_mm: 150
+  - id: OF12
+    at:
+    - 54750
+    - 4900
+    diameter_mm: 150
+  - id: OF13
+    at:
+    - 59500
+    - 4900
+    diameter_mm: 150
+  - id: OF14
+    at:
+    - 64250
+    - 4900
+    diameter_mm: 150
+  - id: OF15
+    at:
+    - 69000
+    - 4900
+    diameter_mm: 150
+  - id: OF16
+    at:
+    - 73750
+    - 4900
+    diameter_mm: 150
+  - id: OF17
+    at:
+    - 78500
+    - 4900
+    diameter_mm: 150
+  - id: OF18
+    at:
+    - 83250
+    - 4900
+    diameter_mm: 150
+  - id: OF19
+    at:
+    - 88000
+    - 4900
+    diameter_mm: 150
+  - id: OF20
+    at:
+    - 92750
+    - 4900
+    diameter_mm: 150
+  - id: OF21
+    at:
+    - 97500
+    - 4900
+    diameter_mm: 150
+  - id: OF22
+    at:
+    - 102250
+    - 4900
+    diameter_mm: 150
+  gutters:
+  - id: G1
+    along: south
+    from_mm: 0
+    to_mm: 105600
+    width_mm: null
+  - id: G2
+    along: north
+    from_mm: 0
+    to_mm: 105600
+    width_mm: null
+equipment_annotations:
+  hvac_outdoor_units:
+  - at:
+    - 10000
+    - 9881.4
+    mirror_x: false
+  - at:
+    - 26000
+    - 9881.4
+    mirror_x: true
+  - at:
+    - 42000
+    - 9881.4
+    mirror_x: false
+  - at:
+    - 58000
+    - 9881.4
+    mirror_x: true
+  - at:
+    - 74000
+    - 9881.4
+    mirror_x: false
+  - at:
+    - 90000
+    - 9881.4
+    mirror_x: true
+  - at:
+    - 5000
+    - 9668.4
+    mirror_x: false
+  - at:
+    - 12500
+    - 9668.4
+    mirror_x: true
+  - at:
+    - 20000
+    - 9668.4
+    mirror_x: false
+  - at:
+    - 27500
+    - 9668.4
+    mirror_x: true
+  - at:
+    - 35000
+    - 9668.4
+    mirror_x: false
+  - at:
+    - 42500
+    - 9668.4
+    mirror_x: true
+  - at:
+    - 50000
+    - 9668.4
+    mirror_x: false
+  - at:
+    - 57500
+    - 9668.4
+    mirror_x: true
+  - at:
+    - 65000
+    - 9668.4
+    mirror_x: false
+  - at:
+    - 72500
+    - 9668.4
+    mirror_x: true
+  - at:
+    - 80000
+    - 9668.4
+    mirror_x: false
+  - at:
+    - 87500
+    - 9668.4
+    mirror_x: true
+  - at:
+    - 95000
+    - 9668.4
+    mirror_x: false
+  hvac_pipes:
+  - from:
+    - 10000
+    - 9881.4
+    to:
+    - 10000
+    - 9300
+  - from:
+    - 26000
+    - 9881.4
+    to:
+    - 26000
+    - 9300
+  - from:
+    - 42000
+    - 9881.4
+    to:
+    - 42000
+    - 9300
+  - from:
+    - 58000
+    - 9881.4
+    to:
+    - 58000
+    - 9300
+  - from:
+    - 74000
+    - 9881.4
+    to:
+    - 74000
+    - 9300
+  - from:
+    - 90000
+    - 9881.4
+    to:
+    - 90000
+    - 9300
+  - from:
+    - 5000
+    - 9668.4
+    to:
+    - 5000
+    - 9300
+  - from:
+    - 12500
+    - 9668.4
+    to:
+    - 12500
+    - 9300
+  - from:
+    - 20000
+    - 9668.4
+    to:
+    - 20000
+    - 9300
+  - from:
+    - 27500
+    - 9668.4
+    to:
+    - 27500
+    - 9300
+  - from:
+    - 35000
+    - 9668.4
+    to:
+    - 35000
+    - 9300
+  - from:
+    - 42500
+    - 9668.4
+    to:
+    - 42500
+    - 9300
+  - from:
+    - 50000
+    - 9668.4
+    to:
+    - 50000
+    - 9300
+  - from:
+    - 57500
+    - 9668.4
+    to:
+    - 57500
+    - 9300
+  - from:
+    - 65000
+    - 9668.4
+    to:
+    - 65000
+    - 9300
+  - from:
+    - 72500
+    - 9668.4
+    to:
+    - 72500
+    - 9300
+  - from:
+    - 80000
+    - 9668.4
+    to:
+    - 80000
+    - 9300
+  - from:
+    - 87500
+    - 9668.4
+    to:
+    - 87500
+    - 9300
+  - from:
+    - 95000
+    - 9668.4
+    to:
+    - 95000
+    - 9300
+  plumbing_fixtures:
+  - block: A-FIXT-01
+    at:
+    - 16600
+    - 8150
+    scale:
+    - 600
+    - -600
+  - block: A-FIXT-01
+    at:
+    - 16600
+    - 6950
+    scale:
+    - -600
+    - -600
+  - block: A-FIXT-01
+    at:
+    - 16600
+    - 4550
+    scale:
+    - 600
+    - -600
+  - block: A-FIXT-01
+    at:
+    - 16600
+    - 5750
+    scale:
+    - -600
+    - -600
+  - block: A-FIXT-01
+    at:
+    - 20100
+    - 6400
+    scale:
+    - 600
+    - -600
+  - block: A-FIXT-01
+    at:
+    - 20100
+    - 7400
+    scale:
+    - -600
+    - -600
+  - block: A-FIXT-01
+    at:
+    - 20100
+    - 8300
+    scale:
+    - 600
+    - -600
+  - block: A-FIXT-06
+    at:
+    - 18600
+    - 8500
+    scale:
+    - -1
+    - 1
+  fire_equipment: []
+  reserved_holes:
+  - at:
+    - 10000
+    - 9150
+    size_mm: null
+  - at:
+    - 27000
+    - 9150
+    size_mm: null
+  - at:
+    - 44000
+    - 9150
+    size_mm: null
+  - at:
+    - 61000
+    - 9150
+    size_mm: null
+  - at:
+    - 78000
+    - 9150
+    size_mm: null
+  - at:
+    - 95000
+    - 9150
+    size_mm: null
+  site:
+    apron_width_mm: null
+    ground_line: true
+    steps:
+    - at:
+      - 102500
+      - 0
+  title_rule:
+    main_height: 1050
+    scale_height: 750
+    axis_range_note: 1~18
+  general_notes:
+  - text: 与道路顺坡连接
+    sheet: ground-floor-plan
+  - text: 水泥找平层平整度正负差相加小于20mm
+    sheet: ground-floor-plan
+  - text: LOGO及背后骨架由总包单位二次深化
+    sheet: front-elevation
+  - text: 具体位置由业主确定后再施工
+    sheet: front-elevation

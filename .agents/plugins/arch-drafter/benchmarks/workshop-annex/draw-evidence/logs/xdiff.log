@@ -1,0 +1,10 @@
+$ python3 scripts/mk_xdiff.py  # 生成 xdiff-a/b/c-neg.dxf（输出略，见上）
+$ python3 scripts/xdiff.py anchor-xdiff.json fx-a=dxf/xdiff-a.dxf fx-b=dxf/xdiff-b.dxf --class plane
+[fx-a] P-0MM PASS（21轴一致）
+[fx-b] P-0MM PASS（20轴一致）
+XDIFF: PASS
+exit=0（期望 0）
+$ python3 scripts/xdiff.py anchor-xdiff.json fx-a=dxf/xdiff-c-neg.dxf --class plane  # x7500→7501 负向
+[fx-a] 漂移：缺['X 7500'] 多['X 7501']
+XDIFF: FAIL — 1图漂移
+exit=1（期望非 0）

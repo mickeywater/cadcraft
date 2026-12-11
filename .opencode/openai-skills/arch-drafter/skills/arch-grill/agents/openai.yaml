@@ -1,0 +1,6 @@
+interface:
+  display_name: "arch-grill 需求访谈"
+  short_description: "三轮 Grill 访谈把口头需求收敛为经校验的 building-spec.yaml"
+  default_prompt: "Use $arch-grill to interview me and produce a validated building-spec.yaml."
+policy:
+  allow_implicit_invocation: true

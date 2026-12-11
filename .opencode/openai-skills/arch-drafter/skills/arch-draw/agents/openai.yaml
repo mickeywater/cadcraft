@@ -1,0 +1,6 @@
+interface:
+  display_name: "arch-draw 分层绘制"
+  short_description: "以锚点表为唯一坐标源经 CADCraft MCP 分层绘制标准英文 DXF"
+  default_prompt: "Use $arch-draw to draw building-spec.yaml on template.dxf via CADCraft MCP."
+policy:
+  allow_implicit_invocation: true

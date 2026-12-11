@@ -1,0 +1,119 @@
+schema: library-index
+version: 1.0.0
+retrieval:
+  preferred_formats:
+  - md
+  - txt
+  archived_formats:
+  - pdf
+  case_sensitive: false
+  max_hits_per_keyword: 3
+codes:
+- code: GB 50016
+  title: 建筑设计防火规范
+  slot: required
+  status: present
+  file: GB50016/fakenorm.md
+  scenes:
+  - 疏散
+  - 防火分区
+  - 耐火等级
+  - 火灾危险性分类
+  keywords:
+  - 疏散门
+  - 安全出口
+  - 疏散宽度
+  - 疏散距离
+  - 防火分区
+  - 耐火等级
+  - 火灾危险性
+  checks:
+  - C1
+  - C2
+  note: 公开标准名录名称；条文内容以投放文件为准，本索引不收录任何条文号与阈值。
+- code: GB/T 50001
+  title: 房屋建筑制图统一标准
+  slot: required
+  status: missing
+  file: null
+  scenes:
+  - 图幅图线
+  - 字体比例
+  - 图样符号
+  keywords:
+  - 图幅
+  - 图线
+  - 字体
+  - 比例
+  - 符号
+  - 图样画法
+  checks:
+  - C3
+  note: 公开标准名录名称；条文内容以投放文件为准，本索引不收录任何条文号与阈值。
+- code: GB/T 50104
+  title: 建筑制图标准
+  slot: required
+  status: missing
+  file: null
+  scenes:
+  - 平面画法
+  - 立面画法
+  - 尺寸标注
+  - 标高轴号
+  keywords:
+  - 平面图
+  - 立面图
+  - 剖面图
+  - 尺寸标注
+  - 标高
+  - 轴号
+  checks:
+  - C3
+  note: 公开标准名录名称；条文内容以投放文件为准，本索引不收录任何条文号与阈值。
+- code: GB 51245
+  title: 工业建筑节能设计统一标准
+  slot: required
+  status: missing
+  file: null
+  scenes:
+  - 围护保温
+  - 节能构造
+  keywords:
+  - 保温
+  - 围护结构
+  - 传热系数
+  - 体形系数
+  checks:
+  - C4
+  note: 公开标准名录名称；条文内容以投放文件为准，本索引不收录任何条文号与阈值。
+- code: GB 50345
+  title: 屋面工程技术规范
+  slot: extended
+  status: missing
+  file: null
+  scenes:
+  - 屋面排水
+  - 防水构造
+  keywords:
+  - 屋面坡度
+  - 排水
+  - 雨水斗
+  - 溢流口
+  - 防水
+  checks:
+  - C5
+  note: 扩展槽位（屋面排水场景）；公开标准名录名称，条文内容以投放文件为准。
+- code: GB 50033
+  title: 建筑采光设计标准
+  slot: extended
+  status: missing
+  file: null
+  scenes:
+  - 天然采光
+  keywords:
+  - 采光
+  - 窗地比
+  - 采光系数
+  checks:
+  - C6
+  note: 扩展槽位（采光场景）；公开标准名录名称，条文内容以投放文件为准。

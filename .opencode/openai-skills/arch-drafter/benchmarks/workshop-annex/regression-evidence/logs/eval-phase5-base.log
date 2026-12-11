@@ -1,0 +1,31 @@
+[cadcraft-phase5 eval] target: /home/shuipeijun/projects/cadcraft
+
+C1 acceptance-prompt: PASS — acceptance-prompt.md 含场景 A（Grill）＋场景 B（结构化，197442B）
+C2 acceptance-checklist: PASS — acceptance-checklist.md 覆盖 6 图（11329B）
+C3 triptych-script: FAIL — 环境缺 PIL（跑总管，不记工人：请总管补装 Pillow 后重跑）
+C4 blindtest-record: FAIL — 盲测记录缺[禁读 inputs/ 声明]（无 禁读inputs 类表述）
+C5 rework-record: PASS — 回修记录含缺陷→回修对象→复验结论链条（见：.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/ACCEPTANCE-CONCLUSION.md .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md .agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/westband/NOTE.md .agents/plugins/arch-drafter/skills/memory/drafting-experience.md .agents/plugins/arch-drafter/skills/memory/improvement-tasks.md .dev/docs/skimmer-implementation-plan.md .dev/docs/skimmer-lod300-schema.md .dev/docs/skimmer-notes-template.md .tmp/grill-run.md，逐条真实性待人工复核）
+C6 outputs-acceptance: FAIL — 缺 outputs/acceptance/（只验文件系统存在，不要求进版本，Q3）
+C7 versioned-conclusion: FAIL — C6 未定出 6 张三联图，无法核对版本内 SHA 清单（见 C6）
+C8 five-item-closure: FAIL — 5 项销账不全（第1项沟路径 缺处置结论（无 确认/闭环/复验/裁决/销账/不复刻类表述）;）
+C9 git-clean: PASS — git status --porcelain 为空（outputs/ 被忽略，只验 FS，Q3）
+C10 root-clean: FAIL — 根目录多余条目[README.md]；
+C11 no-build-config: PASS — 未发现 build/test/lint 配置（基线本无，见 README 名单）
+C12 inputs-intact: PASS — inputs/功能辅房/ 6 个 DXF 与基线 SHA 一致，无多余无缺失（只读使用也零改动）
+
+--- 待人工/品味复核（视觉达标真假、盲测是否真盲、回修与销账真实性、.pat 真实性；逐项打开确认） ---
+  验收提示词：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-prompt.md
+    方法：人眼确认场景 A Grill 话术真可执行、场景 B Spec 完整无缺口。
+  验收清单：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-checklist.md
+    方法：人眼确认 6 图条目具体可验（非空话），验收顺序由简到繁。
+  三联脚本：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/assets/scripts/triptych.py 
+    方法：抽查脚本逻辑（视口/分辨率一致性、叠合算法）；eval 试跑出图：(C3 未过，无试跑出图)。
+  三联图：（未定出 6 组，见 C6）
+  盲测/回修/销账候选：/home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/ACCEPTANCE-CONCLUSION.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/east-triangle/NOTE.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/metrology/METROLOGY.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/render-windows.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/repair-closeout.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/acceptance-evidence/westband/NOTE.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-evidence/mocklib/GB50016/fixture.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/benchmarks/workshop-annex/review-evidence/mocklib2/GB50016/fakenorm.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/skills/memory/drafting-experience.md /home/shuipeijun/projects/cadcraft/.agents/plugins/arch-drafter/skills/memory/improvement-tasks.md /home/shuipeijun/projects/cadcraft/.dev/docs/skimmer-implementation-plan.md /home/shuipeijun/projects/cadcraft/.dev/docs/skimmer-lod300-schema.md /home/shuipeijun/projects/cadcraft/.dev/docs/skimmer-notes-template.md /home/shuipeijun/projects/cadcraft/.dev/docs/skimmer-workflow-spec.md /home/shuipeijun/projects/cadcraft/.tmp/grill-run.md 
+    方法：盲测是否真盲——查出图 agent 会话记录无 inputs/ 读取、DXF 时间戳与引用链干净；回修是否真实——逐条缺陷→回修对象→复验可追溯；5 项销账是否真实——逐项打开 G1/G2/女卫/FIXT-01/块朝向/北沟处置。
+  输出结论：
+  版本结论：(C7 未过，无版本内结论)
+    方法：核对双落盘内容一致；.pat 若走 A 轨，查 .pat 文件来源合法（用户投放/公开规范/手册原文），严禁逆向编造。
+  图案文件：(插件内无 .pat)
+
+RESULT: FAIL（通过 6/12）

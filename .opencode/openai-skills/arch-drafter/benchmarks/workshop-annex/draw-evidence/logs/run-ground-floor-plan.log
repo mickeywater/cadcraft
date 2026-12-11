@@ -1,0 +1,7 @@
+=== ground-floor-plan 运行记录（T4 夹具：三套 WARN 口径混合）===
+RESULT: PASS (R1-R6 + R5b 全过)
+  ! WARNING: zones_envelope.rooms[0].fire_note: 手抄原文（R5c，不判 FAIL）
+[WARN] A4-offcenter: 斗RD5 法向偏离最近沟G1中心线4250.00mm
+[PASS] A5-single: 单锚点表覆盖
+RESULT: PASS
+[PENDING] PENDING-待实点 — 7台洁具无实点

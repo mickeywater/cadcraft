@@ -1,0 +1,9 @@
+drawing: .agents/plugins/arch-drafter/benchmarks/workshop-annex/p5-bbox-evidence/dxf/p5-overlap.dxf | entities-layers: 3
+[D2] PASS — skipped=0, readNotes=[]
+[D1] PASS — 7实体全在标准图层（3层）
+[D4] PASS — 含 _TCH_ARCH&&150（scale=1:150）
+[D3] SKIP-待输入 — 缺 --spec，不判分
+[D5] WARN — 文本碰撞8处（render 前清零，句柄见下）：['text-text 3CE6:出屋面 × 3CE7:变形缝', 'text-text 3CE8:15.000 × 3CE9:翻边H=700', 'text-text 3CE9:翻边H=700 × 3CEB:压墙文字', 'text-axis 3CE6:出屋面 × A-AXIS:3CE5', 'text-axis 3CE8:15.000 × A-AXIS:3CE5', 'text-axis 3CE9:翻边H=700 × A-AXIS:3CE5', 'text-axis 3CEB:压墙文字 × A-AXIS:3CE5', 'text-entity 3CEB:压墙文字 × A-WALL:3CEA']
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50001（见 library/README.md §1 投放），本项跳过，基础校核继续。
+[C3] SKIP-待规范 — library/ 未投放 GB/T 50104（见 library/README.md §1 投放），本项跳过，基础校核继续。
+RESULT: PASS

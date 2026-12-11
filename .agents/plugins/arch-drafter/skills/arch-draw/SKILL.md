@@ -65,10 +65,10 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 
 | 检查点 | 覆盖段 | 联动动作 |
 |---|---|---|
-| CP1 | S1+S2 | `inspect_drawing` + `render` 目检 + `review_drawing.py`（带 `--spec --sheet <英文图名>`） |
-| CP2 | +S3+S4 | 同上 |
-| CP3 | +S5 | 同上 |
-| CP4 | +S6+S7（终图） | 同上 + Render 自检表 R1–R6（arch-review SKILL §2） |
+| CP1 | S1+S2 | `review_drawing.py`（D5 预检先行，WARN 清零） + `inspect_drawing` + `render` 目检（带 `--spec --sheet <英文图名>`） |
+| CP2 | +S3+S4 | 同上（D5 先行） |
+| CP3 | +S5 | 同上（D5 先行） |
+| CP4 | +S6+S7（终图） | 同上（D5 先行） + Render 自检表 R1–R6（arch-review SKILL §2） |
 
 任一检查点 `FAIL`/`BLOCKED`（或 Render 任一项不通过）→ 停手修图，复验通过后才画下一段；
 修图只改问题实体，不得重画已过段（防回归）。

@@ -53,8 +53,9 @@ description: Review building-spec.yaml before drawing (Tier B base checks + Tier
 
 ### Tier D：图面几何检查（常跑，不依赖 library/）
 
-- D1 零杂层、D2 零跳过、D4 标注样式存在：无条件执行（定义见 §3 表三）。
+- D1 零杂层、D2 零跳过、D4 标注样式存在、D5 文本碰撞预检：无条件执行（定义见 §3 表三；D5 WARN 须 render 前清零，见下）。
 - D3 轴号覆盖：带 `--spec --sheet <英文图名>` 时执行；不带 `--spec` → `SKIP-待输入`（写明缺 `--spec`）。
+- D5 先行：CP 联动时先跑 `review_drawing.py` 看 D5，WARN 即停修（按句柄 `erase` 重放，见 Memory §3.5），复验 D5 PASS 后再 `render` 目检（R3 终判）。
 - 任一 `FAIL` → 总 verdict `BLOCKED`。
 
 ### Tier C-plot：制图国标抽检（library/ 门控，C3 定义见 §3 表二）
@@ -151,10 +152,11 @@ PDF 投放时条款定位写 `（<file> p.<页码>）`。
 | D2 | `info` | `skipped.count == 0` 且 `readNotes == []` | 任一不合 | 无 |
 | D3 | `_AXISO` 属性（`entities Insert` attribs TAG=A；TEXT 式轴号并入兼容）+ `--spec` 轴表 | 图面轴号值 ⊇ 期望子集（`--sheet` 决定：山墙 {A,C}、正/后立面数字轴全集、屋面/地面 19 全集；缺省全集） | 缺任一期望编号 | 不带 `--spec` → `SKIP-待输入`；`_AXISO` 非 A-AXIS-NUM 层 → `D3-LAYER` WARN（列前 6 个） |
 | D4 | `dimstyle.list` | 含族内对应项（P3 动态：`drawing_scale` 1:50/100/150/200 → `_TCH_ARCH&&50/100/150/200`；`--scale` 优先，次取 `--spec`，缺省 1:150） | 缺对应项 | 无 |
+| D5 | `texts` + `entities`（P5 预检） | 文本 bbox 零碰撞（text-text/text-axis/text-entity 全无交） | —（本项无 FAIL） | 碰撞 → `WARN`（列前 8 处+冲突句柄，render 前须清零；轴号泡内属性跳过，左基线近似） |
 
 ## 4 未覆盖项（诚实缺口，不硬填）
 
-1. 室内净高：prompt-schema v0.4.0 仍无净高/层高字段，无法校核 → 待 schema 扩展（Phase 5 未排入，后票）。
+1. 室内净高：prompt-schema v0.5.0 仍无净高/层高字段，无法校核 → 待 schema 扩展（Phase 5 未排入，后票）。
 2. 采光窗地比：缺窗高度字段（见 C6），即使投放 GB 50033 也只能 `SKIP-待扩展`。
 3. 门洞高度：同上缺字段；本版只核宽度（B11）。
 4. 尺寸链闭合：需 DIMENSION 实体几何求值，待 arch-draw 联调后再定义通过标准

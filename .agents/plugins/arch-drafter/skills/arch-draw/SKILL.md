@@ -40,8 +40,8 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 | S3 | 门窗洞口（插块 + 编号 + 遮罩） | A-DOOR / A-WIND / A-ANNO-SYMB | mapping §6.3；编号 `_TCH_WINDOW` 446.25，洞口上方居中，间距取 `label_rule.offset_mm`；FACADE/无 mark 不编号；MQ/MD 按 SUP-TAG；门洞无叉线；立面线套按 SUP-ELEV |
 | S4 | 填充保温（通用填充 + 岩棉/波浪 Hatch） | A-HATCH / A-INSL / A-WALL | mapping §6.2/§5.4；真图案缺失时只画精确边界、不套用任何近似图案（错图案≈编造）+ 运行记录声明待投放（见本 skill §.pat） |
 | S5 | 屋面排水/设备洁具（屋脊 + 沟斗管口 + VRF + 洁具） | A-ROOF / A-ROOF-DRAIN / A-EQPM / A-FIXT | mapping §6.4/§6.5；沟画法见下；条带按 SUP-ROOF-STRIP；垫座 local 规则；隔断线按 SUP-FIXT-LINES |
-| S6 | 尺寸/标高/轴号/文字（标注 + 标高 + 房名 + 说明） | A-ANNO-* | mapping §6.6；样式 `_TCH_ARCH&&150`，字高三档；坐标按 SUP-DIMS/SUP-ANNO/SUP-ROOM |
-| S7 | 图框图签 + 室外地坪/散水/看线/台阶 | A-FRAM / A-SITE | mapping §6.6；散水/坡道/台阶按 SUP-SITE；Y 偏移按 SUP-OFFSET |
+| S6 | 尺寸/标高/轴号/文字（标注 + 标高 + 房名 + 说明） | A-ANNO-* | mapping §6.6；样式按 `drawing_scale` 取族内对应项（P3，画前 `dimstyle.current` 切换），字高三档；坐标按 SUP-DIMS/SUP-ANNO/SUP-ROOM |
+| S7 | 图框图签 + 室外地坪/散水/看线/台阶 | A-FRAM / A-SITE | mapping §6.6；图框 `insert A-FRAM-STD {PROJECT,TITLE,SCALE}`（P3）；散水/坡道/台阶按 SUP-SITE；Y 偏移按 SUP-OFFSET |
 
 排水沟画法（L1 闭环，源双处实测）：沟 = 500mm 宽带（中心线 = 雨水斗连线），
 檐沟以内侧新建线 + 外侧借墙线为界，内天沟以双侧新建线为界；雨水斗居中心线；
@@ -146,8 +146,8 @@ description: Draw building-spec.yaml on template.dxf via CADCraft MCP in layer o
 画（prompt-schema v0.5.0 七域内 + mapping 有画法）：
 单栋单层工业建筑——轴网/标高/房间/外墙+保温/隔墙/幕墙（§4 四块）/
 门窗（有块洞口 + 百叶 `paint_spec`）/屋面坡度（triangle 三角 + leader 箭线，P2）+ 斗/管/口/直线沟（含 center 内天沟）/
-VRF + 冷媒管/洁具（七块）/留洞/散水地坪/图题注记；图元限 24 层/21 块/
-ZYWK + 446.25/`_TCH_ARCH&&150`/引擎内置填充；插入 rotation 按 spec（R8）。
+VRF + 冷媒管/洁具（七块）/留洞/散水地坪/图题注记；图元限 24 层/22 块（P3 加 A-FRAM-STD）/
+ZYWK + 446.25/标注族 `_TCH_ARCH&&50/100/150/200`（按 scale 取项，P3）/引擎内置填充；插入 rotation 按 spec（R8）。
 多层 `floors[]` 与分区 `roof_zones[]` 为 P2 骨架：收敛建模，绘图暂按单层+默认区执行（多层几何后票），不记"未覆盖项"。
 
 不画（超覆盖面 → 运行记录"未覆盖项"，逐条记理由，不硬画）：
@@ -158,7 +158,7 @@ ZYWK + 446.25/`_TCH_ARCH&&150`/引擎内置填充；插入 rotation 按 spec（R
 
 判定方法（脚本优先，检查表兜底）：
 1. `validate_spec.py` 报 R4"未定义字段" → 超面（机判）。
-2. 块名未命中 template 21 块 → R5 拦截 → 超面（机判）。
+2. 块名未命中 template 22 块 → R5 拦截 → 超面（机判）。
 3. 上两条皆过但 mapping §6 无画法 → 人工三问（prompt 有字段？mapping 有块？
    §6 有画法？任一无 → 未覆盖项，记哪一问挂住）。
 

@@ -2,8 +2,7 @@
 
 - 模板：`assets/template.dxf`；机器版：`assets/mapping-schema.json`（字段一致，JSON 为准）。
 - 依据：`benchmarks/workshop-annex/source-analysis.md`（Phase 0，929 行）+ Phase 1 抽取探针（merge-table.json、.tmp/ev 目检）。
-- 版本：0.9.1（Phase 5 方法增补：实例 rotation 插入（R8）、内天沟 center 表达（R7）、
-  墙体分段 verbatim、后立面镜像公式、起止轴号注记源尺寸 559.29/414.51（750 约定作废）；
+- 版本：0.9.2（P3：标注族 _TCH_ARCH&&50/100/150/200＋引线族 _TCH_LEADER&&50/100/150/200（§5.2，scale 联动）＋标准图框块 A-FRAM-STD（§4）；
   残缺口：7 种真图案待用户投放（已裁决，见 benchmarks/workshop-annex/pat-source-survey.md §2），收齐后升 1.0；
   除所列外其余冻结）。单位：毫米（INSUNITS=0 沿用原图，数值即 mm；LTSCALE=100，LUNITS=2 小数，LUPREC=0）。
 
@@ -11,7 +10,7 @@
 
 1. 100% 实体落在 24 个标准英文图层（或 0/Defpoints 系统层）；零杂层、零未归属实体。
 2. 全部 ByLayer，禁止直接色/直接线型（原图 357 个直接色已收敛为图层色；唯一例外：TG_Y 雨水管用实体线型覆盖，见 §6.4）。
-3. 文字样式只用 ZYWK（正文统一当前样式）；轴号属性随 _AXISO 定义（HD2008，白字，落 A-ANNO-TEXT，见 §6.1 裁决，_TCH_AXIS 仅保真保留）；门窗编号用 _TCH_WINDOW 独立 TEXT；标注样式只用 `_TCH_ARCH&&150`（当前）。
+3. 文字样式只用 ZYWK（正文统一当前样式）；轴号属性随 _AXISO 定义（HD2008，白字，落 A-ANNO-TEXT，见 §6.1 裁决，_TCH_AXIS 仅保真保留）；门窗编号用 _TCH_WINDOW 独立 TEXT；标注样式按 `drawing_scale` 取族内对应项（§5.2，默认当前 `_TCH_ARCH&&150`）。
 4. 字高三档：525（正文/标高/说明）、750（房间名/图名）、1050（图题主字）；门窗编号 446.25（_TCH_WINDOW，见 §6.3/§6.6）。
 5. 特殊码：`%%P` 渲染为 ±，`%%%` 渲染为 %（沿用原图写法）。
 6. 轴号 2/17 缺号（屋面/地面/正立面无 2、17 轴，后立面镜像含全轴）：按原样绘制，不可脑补补齐。
@@ -134,10 +133,10 @@
 
 注：JC- 前缀为 Xref 残留（全称见 JSON），归并后彻底剔除。
 
-## 4 图块手册（21 个：18 重命名 + 3 TCH 保留）
+## 4 图块手册（22 个：18 重命名 + 3 TCH 保留 + 1 P3 图框）
 
-插入统一用 `insert {name, at, scale, rotation}`（门窗块无 attdef，不传 attribs，编号另见 §6.3；_AXISO 传 attribs:{A}）。记法：`[x,y]`＝scale 向量；`-` 前缀＝该轴镜像；`/`＝源内多值并列（按注选值）；`±`＝正负皆见；rotation 为度
-（`按spec`＝照 prompt-schema v0.4.0 R8 实例 `rotation` 值插入，缺省 0）。`scale.x` 多为标称宽度（门 1000/1500/2400，窗 1300）。
+插入统一用 `insert {name, at, scale, rotation}`（门窗块无 attdef，不传 attribs，编号另见 §6.3；_AXISO 传 attribs:{A}；A-FRAM-STD 传 attribs:{PROJECT,TITLE,SCALE}）。记法：`[x,y]`＝scale 向量；`-` 前缀＝该轴镜像；`/`＝源内多值并列（按注选值）；`±`＝正负皆见；rotation 为度
+（`按spec`＝照 prompt-schema v0.5.0 R8 实例 `rotation` 值插入，缺省 0）。`scale.x` 多为标称宽度（门 1000/1500/2400，窗 1300）。
 
 | 图块 | 旧名 | 源引用 | 插入图层 | scale | rotation | 属性 A |
 |---|---|---:|---|---|---|---|
@@ -162,6 +161,7 @@
 | A-ENTRY-01 | 25222（后立面） | 2 | A-CURT | [1,1] | 0 | 无（100 线端部入口组合；7150/107150） |
 | A-WIN-03 | A$C12CC1AC8（后立面） | 3 | A-WIND | [1,1] | 0 | 无（含 1300×1300 遮罩；门廊 Y=1100） |
 | A-CUR-01 | A$C997b2d93（后立面） | 2 | A-CURT | [-1,1] | 0 | 无（65×4200 西端幕墙板，x 镜像） |
+| A-FRAM-STD | —（P3 新建） | 0 | A-FRAM | [1,1] | 0 | PROJECT/TITLE/SCALE（ZYWK，750/1050/750；外框 126150×89100＋内框 1500 缩进；attribs 传值） |
 
 丢弃图块（8）：$LinePat$岩棉板/波浪线（改 Hatch）、$TwtSys$00000546（嵌套）、11111/66D55C/67YTGD/POIDUCHC/sink2（远置）。
 
@@ -181,11 +181,22 @@
 
 Linux 无头渲染：Noto CJK 回退链命中，中文无乱码（Phase 0 已验，无需 CADCRAFT_FONTFALLBACK）。
 
-### 5.2 标注样式（当前 _TCH_ARCH&&150）
+### 5.2 标注样式族（P3，当前 _TCH_ARCH&&150）
 
-箭头块 `_ArchTick`，箭头 150，字高 525（ZYWK_T3，白字），小数 0 位，界线延伸 375 / 偏移 450，字隙 150，字内置，fit=3，比例 1.0。
-全部 88 个标注皆 aligned 型。模板内 69/69 参数与正立面源一致（CLI dimstyle.list 差分 0）。
-STANDARD 保留零引用。
+| 样式 | 箭头 | 字高 | 界线延伸/偏移 | 字隙 | 用途 |
+|---|---|---:|---:|---:|---|
+| _TCH_ARCH&&50 | 50 | 175 | 125 / 150 | 50 | 1:50 尺寸标注（_ArchTick，ZYWK_T3，fit=3） |
+| _TCH_ARCH&&100 | 100 | 350 | 250 / 300 | 100 | 1:100 尺寸标注 |
+| _TCH_ARCH&&150 | 150 | 525 | 375 / 450 | 150 | 1:150 尺寸标注（源样式，69/69 参数与正立面源一致） |
+| _TCH_ARCH&&200 | 200 | 700 | 500 / 600 | 200 | 1:200 尺寸标注 |
+| _TCH_LEADER&&50 | 167 | 175 | 125 / 150 | 50 | 1:50 引线（箭头 167=500×50/150，DIMLDRBLK 空） |
+| _TCH_LEADER&&100 | 333 | 350 | 250 / 300 | 100 | 1:100 引线（箭头 333） |
+| _TCH_LEADER&&150 | 500 | 525 | 375 / 450 | 150 | 1:150 引线（箭头 500，Memory §3.3） |
+| _TCH_LEADER&&200 | 667 | 700 | 500 / 600 | 200 | 1:200 引线（箭头 667） |
+
+换算：尺寸 `arrow=denom，text=525×denom/150，extE=375×f，extO=450×f，gap=150×f`；引线 `arrow=500×denom/150` 取整。
+用法：画尺寸前 `dimstyle.current {name: _TCH_ARCH&&<denom>}`（`<denom>` 取 `drawing_scale` 分母）；画引线前切 `_TCH_LEADER&&<denom>`（或等价 `dimstyle.overrides {DIMASZ: arrow, DIMLDRBLK: ""}`，画完 `clear` 复位，见 Memory §3.3）。
+全部 88 个源标注皆 aligned 型。STANDARD 保留零引用。
 
 ### 5.3 线型（LTSCALE=100）
 
@@ -319,7 +330,7 @@ scale 取本节源实测值（多孔 75/100、碎沙 20、纤维 50、MUDST 50�
 
 ### 6.6 标注注释（A-ANNO-*）
 
-1. 尺寸：A-ANNO-DIMS（Green），`dimlinear` aligned，样式 _TCH_ARCH&&150（斜线 _ArchTick 自动）。
+1. 尺寸：A-ANNO-DIMS（Green），`dimlinear` aligned，样式按 `drawing_scale` 取族内对应项（§5.2，画前 `dimstyle.current` 切换；斜线 _ArchTick 自动）。
    标注链按 SUP-DIMS 表逐条（def 点对＋dim 线位，88 条：山墙 8/12、后立面 42、正立面 26，屋面/地面 0）。
 2. 标高：数值白字 525 → A-ANNO-ELEV（位置按 SUP-ANNO 表），三角符号线 → A-ANNO-SYMB（Green，同表）。
 3. 做法说明白字 525 → A-ANNO-TEXT，引线/圈 → A-ANNO-SYMB。内容须与 SUP-ANNO 表逐字齐全；
@@ -327,7 +338,7 @@ scale 取本节源实测值（多孔 75/100、碎沙 20、纤维 50、MUDST 50�
    图题栏：中文主字 1050（轴立面图）＋比例编号 750（1:150）；起止轴号注记按源尺寸（1 取 559.29、18 取 414.51，
    前后立面皆有；Phase 4 的 750 约定值作废）＋位置按 SUP-ANNO 表 verbatim。
 4. 房间名/图名橙字 → A-ANNO-ROOM（Color 40，750/525），位置按 SUP-ROOM 表；门窗编号 → A-ANNO-SYMB（Green 收敛）。
-5. 图框图签 → A-FRAM；室外地坪线（宽 100 多段线，立面 Y=-150 通长）/散水/看线/台阶 → A-SITE（144）。
+5. 图框图签 → A-FRAM（`insert A-FRAM-STD {attribs:{PROJECT,TITLE,SCALE}}`，P3 标准块，外框 126150×89100，§4）；室外地坪线（宽 100 多段线，立面 Y=-150 通长）/散水/看线/台阶 → A-SITE（144）。
    散水线＋门廊坡道口＋台阶按 SUP-SITE 表 verbatim；各图 Y 偏移按 SUP-OFFSET 表
    （山墙2 −25760.4、山墙1 ＋200、正/后立面 0、平面 0）。
 
@@ -354,9 +365,9 @@ SUP 表（`benchmarks/workshop-annex/acceptance-prompt.md` §B.4）是实例专�
 
 ## 8 模板元数据与验证
 
-- 实体 0，skipped 0，readNotes 空；图层 26（24 标准 + 0/Defpoints）；图块 21；样式 7（ZYWK 当前；HD2008 现行轴号，_TCH_AXIS 保真）；标注 2；线型 5（+ ByBlock/ByLayer 伪项，引擎名单 7）；布局 `布局1`。版本 0.9.1（缺口：7 真图案待投放；待定：编号间距块洞口适用三联确认；见验证记录 L1-L5 与 §9）。
+- 实体 0，skipped 0，readNotes 空；图层 26（24 标准 + 0/Defpoints）；图块 22（21＋A-FRAM-STD）；样式 7（ZYWK 当前；HD2008 现行轴号，_TCH_AXIS 保真）；标注 9（STANDARD＋4 ARCH＋4 LEADER，§5.2）；线型 5（+ ByBlock/ByLayer 伪项，引擎名单 7）；布局 `布局1`。版本 0.9.2（缺口：7 真图案待投放；见验证记录 L1-L5 与 §9）。
 - 当前：图层 0，样式 ZYWK，标注 _TCH_ARCH&&150。地坪宽线 100、气泡 scale 1200、遮罩 1430 均源值。
-- 验证：`cadcraft-cli info assets/template.dxf`（零跳过零警告）+ `audit {}` 0 错 + 块内图层普查 21/21 干净。
+- 验证：`cadcraft-cli info assets/template.dxf`（零跳过零警告）+ `audit {}` 0 错 + 块内图层普查 22/22 干净。
 
 ## 附录 A 轴网坐标（整数轴，mm）
 
@@ -382,3 +393,5 @@ SUP 表（`benchmarks/workshop-annex/acceptance-prompt.md` §B.4）是实例专�
   内天沟 center 表达（R7，§6.4）；气泡连线全长规则（§6.1，旧 600 作废）；墙体分段 verbatim（§6.2）；
   平面门洞叉删除（源无此物）；VRF 垫座 local 规则（§6.5）；起止轴号注记源尺寸 559.29/414.51
   （§6.6，750 约定作废）；新增 §6.8 SUP 执行总纲；后立面镜像公式（§6.1＋附录 A）。
+- 0.9.2（P3，未升 1.0：.pat 缺口依旧）：标注族 _TCH_ARCH&&50/100/150/200＋引线族 _TCH_LEADER&&50/100/150/200（§5.2，scale 联动换算）；
+  标准图框块 A-FRAM-STD（§4，外框＋PROJECT/TITLE/SCALE）；§1.3/§6.6 改按 scale 取族内项。

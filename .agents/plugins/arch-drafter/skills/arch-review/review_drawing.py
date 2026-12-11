@@ -2,11 +2,12 @@
 """arch-review 图面校对器（Tier D + Tier C-plot C3），随 skill 进版本（E1）。
 
 用法：python3 skills/arch-review/review_drawing.py <drawing.dxf>
-         [--spec building-spec.yaml] [--sheet <英文图名>] [--library-root PATH]
+         [--spec building-spec.yaml] [--sheet <英文图名>] [--library-root PATH] [--scale 1:100]
 退出码：0=PASS，1=BLOCKED。SKIP-*/NEEDS-REVIEW 不阻塞，但须入运行记录。
 口径：SKILL.md §3 表二(C3)/表三；依赖 cadcraft-cli 在 PATH 上。
 D3（Phase 5 修正）：读 _AXISO 插入属性（entities attributes），不用 TEXT；
 --sheet 决定期望子集（山墙 {A,C}、正/后立面数字轴全集、屋面/地面全集 19；缺省全集）。
+D4（P3 动态）：按 drawing_scale 取族内对应项（--scale 优先，次取 --spec，缺省 1:150）。
 """
 import json
 import subprocess
@@ -19,6 +20,8 @@ SKILL_DIR = Path(__file__).resolve().parent
 DEFAULT_LIBRARY = SKILL_DIR / "../../library"
 MAPPING_PATH = SKILL_DIR / "../../assets/mapping-schema.json"
 FIXTURE_MARKER = "X-TEST-FIXTURE"
+SCALE_STYLE = {"1:50": "_TCH_ARCH&&50", "1:100": "_TCH_ARCH&&100",
+               "1:150": "_TCH_ARCH&&150", "1:200": "_TCH_ARCH&&200"}
 
 results = []
 fails = 0
@@ -58,15 +61,24 @@ def main():
         return 0
     dxf = Path(args[0])
     spec = None
+    spec_scale = None
     sheet = None
+    scale_arg = None
     lib_root = DEFAULT_LIBRARY
     i = 1
     while i < len(args):
         if args[i] == "--spec" and i + 1 < len(args):
             spec = yaml.safe_load(open(args[i + 1]))
+            try:
+                spec_scale = spec.get("project", {}).get("drawing_scale")
+            except Exception:
+                spec_scale = None
             i += 2
         elif args[i] == "--sheet" and i + 1 < len(args):
             sheet = args[i + 1]
+            i += 2
+        elif args[i] == "--scale" and i + 1 < len(args):
+            scale_arg = args[i + 1]
             i += 2
         elif args[i] == "--library-root" and i + 1 < len(args):
             lib_root = Path(args[i + 1])
@@ -74,6 +86,11 @@ def main():
         else:
             print(f"未知参数：{args[i]}")
             return 2
+    want_scale = scale_arg or spec_scale or "1:150"
+    want_style = SCALE_STYLE.get(want_scale)
+    if not want_style:
+        print(f"未知 drawing_scale：{want_scale}（须为 1:50/1:100/1:150/1:200）")
+        return 2
     mapping = json.load(open(MAPPING_PATH))
     std_layers = set(mapping["layers"].keys())
 
@@ -107,15 +124,19 @@ def main():
     else:
         rec("D1", "PASS", f"{total}实体全在标准图层（{len(layers_seen)}层）")
 
-    # ---- D4 标注样式存在 ----
+    # ---- D4 标注样式存在（P3 动态） ----
     ds = cli_cmd(dxf, 'dimstyle.list {}')
     names = set(ds if isinstance(ds, list) else ds.get("styles", ds))
     if isinstance(ds, dict):
         names = set(ds.get("styles", [])) | {k for k in ds if isinstance(k, str)}
-    if "_TCH_ARCH&&150" in names:
-        rec("D4", "PASS", "含 _TCH_ARCH&&150")
+    # names 含 current 键等伪项，过滤为样式名（STANDARD/_TCH_*）
+    style_names = {n for n in names if n in ("STANDARD",) or n.startswith("_TCH_")}
+    if not style_names:
+        style_names = set(names)
+    if want_style in style_names:
+        rec("D4", "PASS", f"含 {want_style}（scale={want_scale}）")
     else:
-        rec("D4", "FAIL", f"缺_TCH_ARCH&&150，实有{sorted(names)}")
+        rec("D4", "FAIL", f"缺{want_style}（scale={want_scale}），实有{sorted(style_names)}")
 
     # ---- D3 轴号覆盖（需 --spec；Phase 5 修正：读 _AXISO 属性＋按 --sheet 取子集）----
     if spec is None:

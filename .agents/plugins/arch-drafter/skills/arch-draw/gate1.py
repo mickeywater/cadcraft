@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """arch-draw 存盘前门禁一自查器（Step 5 存盘关口），随 skill 进版本。
 
-用法：python3 .agents/plugins/arch-drafter/skills/arch-draw/gate1.py <drawing.dxf>
+用法：python3 .agents/plugins/arch-drafter/skills/arch-draw/gate1.py <drawing.dxf> [--spec building-spec.yaml] [--scale 1:100]
 G1 零杂层：全量实体图层 ⊆ mapping-schema.json 图层全集（杂层 FAIL 列名+计数）。
 G2 零跳过：info skipped.count==0 且 readNotes==[]。
-G3 标注样式：含 _TCH_ARCH&&150。
+G3 标注样式（P3 动态）：按 drawing_scale 取族内对应项（1:50→_TCH_ARCH&&50，1:100→&&100，1:150→&&150，1:200→&&200；
+  --scale 优先，次取 --spec 的 drawing_scale，缺省 1:150 兼容）。
 G4 图层属性：26 个标准图层 color+linetype 与 mapping 逐项一致（缺层/漂移 FAIL）。
-定位：画方自查（轻量无库依赖），与审方的 review_drawing.py 同源（同读
+定位：画方自查（轻量；--spec 需 PyYAML），与审方的 review_drawing.py 同源（同读
 mapping-schema.json），规则重叠是刻意的双人复核：自查过后再交审计。
 输出：GATE1: PASS/FAIL + 逐项证据行。退出码：0=PASS，1=FAIL，2=用法错。
 依赖：cadcraft-cli 在 PATH 上。
@@ -52,15 +53,40 @@ def cli_cmd(dxf, cmd):
     raise RuntimeError(f"{cmd} 无 JSON 输出：{p.stdout.strip()[:200]}")
 
 
+SCALE_STYLE = {"1:50": "_TCH_ARCH&&50", "1:100": "_TCH_ARCH&&100",
+                "1:150": "_TCH_ARCH&&150", "1:200": "_TCH_ARCH&&200"}
+
+
 def main():
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help"):
         print(__doc__)
         return 0
-    if len(args) != 1:
-        print(f"未知参数：{args[1:]}")
-        return 2
     dxf = Path(args[0])
+    scale = None
+    spec_scale = None
+    i = 1
+    while i < len(args):
+        if args[i] == "--scale" and i + 1 < len(args):
+            scale = args[i + 1]
+            i += 2
+        elif args[i] == "--spec" and i + 1 < len(args):
+            try:
+                import yaml
+                spec = yaml.safe_load(open(args[i + 1]))
+                spec_scale = spec.get("project", {}).get("drawing_scale")
+            except Exception as e:
+                print(f"--spec 解析失败：{e}")
+                return 2
+            i += 2
+        else:
+            print(f"未知参数：{args[i]}")
+            return 2
+    want_scale = scale or spec_scale or "1:150"
+    want_style = SCALE_STYLE.get(want_scale)
+    if not want_style:
+        print(f"未知 drawing_scale：{want_scale}（须为 1:50/1:100/1:150/1:200）")
+        return 2
     mapping = json.load(open(MAPPING_PATH))
     std_layers = mapping["layers"]
 
@@ -93,13 +119,13 @@ def main():
     else:
         rec("G1", "PASS", f"{total}实体全在标准图层（{len(layers_seen)}层）")
 
-    # ---- G3 标注样式 ----
+    # ---- G3 标注样式（P3 动态） ----
     ds = cli_cmd(dxf, "dimstyle.list {}")
     names = set(ds if isinstance(ds, list) else ds.get("styles", []))
-    if "_TCH_ARCH&&150" in names:
-        rec("G3", "PASS", "含 _TCH_ARCH&&150")
+    if want_style in names:
+        rec("G3", "PASS", f"含 {want_style}（scale={want_scale}）")
     else:
-        rec("G3", "FAIL", f"缺_TCH_ARCH&&150，实有{sorted(names)}")
+        rec("G3", "FAIL", f"缺{want_style}（scale={want_scale}），实有{sorted(names)}")
 
     # ---- G4 图层属性 ----
     lay = cli_cmd(dxf, "layer {}")

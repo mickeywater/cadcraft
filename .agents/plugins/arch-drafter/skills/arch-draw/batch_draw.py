@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""arch-draw MCP批量命令编译器（P1），随 skill 进版本。
+"""arch-draw MCP批量命令编译器（P1，P3 多比例联动），随 skill 进版本。
 
 用法：
   python3 skills/arch-draw/batch_draw.py <building-spec.yaml> --anchor anchor.json \
@@ -13,14 +13,14 @@
   - --format scr：.scr 文本（仅 LINE 直线段，MCP script 单次调用；JSON 体另走 cmds）。
   - --run：直接执行单次 `cadcraft-cli run` 真跑验证（计数 1 次），并输出实体数。
 
-覆盖（v1，spec 驱动，SUP 精修仍走验收 prompt）：
+覆盖（v1.1，spec 驱动，SUP 精修仍走验收 prompt）：
   S1 轴网通长线 + _AXISO 气泡 + 连线（基位；密集避让见 P4 build_anchor A6）。
-  S2 _FZH 柱 + 外墙双线（厚 300 外扩，源 SUP 众数）+ 隔墙单线。
+  S2 _FZH 柱 + 外墙双线（厚 300 外扩，源 SUP 众数）+ 隔墙 pline width=0。
   S3 门窗插块 + 编号 TEXT（390 间距，FACADE/NONE_ 跳过）。
   S4 跳过（Hatch 真图案待投放，只画边界口径见 SKILL；本编译器不发 hatch）。
   S5 沟线 + 斗/溢流口（圆）+ VRF/洁具插块（scale/rotation 照 spec）。
-  S6 轴跨 dimaligned + 房名 TEXT + 坡度 TEXT + 三角 SOLID（简化定位，源精修见 SUP）。
-  S7 地坪宽线 pline width=100（A-SITE，Y=-150 通长；图框块见 P3）。
+  S6 轴跨 dimaligned（P3：画前切族内样式 `dimstyle.current _TCH_ARCH&&<denom>`）+ 房名 TEXT + 坡度 TEXT + 三角 SOLID/箭线 leader（P3：leader 缺 arrow_size 时按 scale 联动默认 167/333/500/667）。
+  S7 地坪宽线 pline width=100（A-SITE）+ 图框块 A-FRAM-STD（P3，attribs PROJECT/TITLE/SCALE）。
   pline 一律显式 width（隔墙 width=0 防 const_width=1.0 发虚 Memory §3.1，地坪宽线 width=100 例外）。
 
 调用计数口径：一次 `cadcraft-cli run`（含 N 条 --cmd）计 1 次调用；
@@ -44,6 +44,9 @@ LET_BUBBLE_X = -3323.7
 LET_CONN_X = -2723.7
 TAG_OFFSET = 390
 TAG_HEIGHT = 446.25
+# P3 多比例联动
+SCALE_DENOM = {"1:50": 50, "1:100": 100, "1:150": 150, "1:200": 200}
+LEADER_ARROW = {"1:50": 167, "1:100": 333, "1:150": 500, "1:200": 667}
 
 
 def cmd(cmd_id, params):
@@ -91,6 +94,10 @@ def main():
     import yaml
     spec = yaml.safe_load(open(spec_path))
     anchor = json.loads(open(anchor_path).read())
+    drawing_scale = spec.get("project", {}).get("drawing_scale", "1:150")
+    denom = SCALE_DENOM.get(drawing_scale, 150)
+    arch_style = f"_TCH_ARCH&&{denom}"
+    leader_default = LEADER_ARROW.get(drawing_scale, 500)
 
     cmds = []  # (id, params)
     scr_lines = []  # .scr 文本行（仅 LINE）
@@ -267,6 +274,7 @@ def main():
 
     # ---- S6 标注 + 房名 + 坡度 ----
     emit_layer("A-ANNO-DIMS")
+    cmds.append(("dimstyle.current", {"name": arch_style}))  # P3：按 scale 切族内样式
     sxs = sorted(x for _, x in nums)
     dim_y = NUM_BUBBLE_Y - 2000
     for k in range(len(sxs) - 1):
@@ -297,7 +305,7 @@ def main():
     for sl in spec["roof_drainage"].get("slopes", []) or []:
         if sl.get("style", "triangle") == "leader":
             x, y = sl["label_at"]
-            sz = sl.get("arrow_size", 500)
+            sz = sl.get("arrow_size", leader_default)  # P3：缺省按 scale 联动
             # 箭线坡度：引线（箭头尺寸经 overrides 生效，调用方分组包裹；此处仅 points）
             cmds.append(("_LEADER_STYLE_", {"arrow_size": sz}))
             cmds.append(("leader", {"points": [[x, y], [x + 2000, y], [x + 3000, y]],
@@ -311,6 +319,18 @@ def main():
         else:
             bx, by = x, y - 157
             cmds.append(("solid", {"points": [[bx, by], [bx + 450, by], [bx, by + 60]]}))
+
+    # ---- S7 图框（P3） ----
+    emit_layer("A-FRAM")
+    _title = ""
+    for s in spec.get("project", {}).get("sheet_set", []) or []:
+        if s.get("drawing") == sheet:
+            _title = s.get("title", "")
+            break
+    cmds.append(("insert", {"name": "A-FRAM-STD", "at": [-8000, -8000],
+                            "attribs": {"PROJECT": spec.get("project", {}).get("project_name", ""),
+                                        "TITLE": _title or sheet,
+                                        "SCALE": drawing_scale}}))
 
     # ---- 落盘 ----
     if fmt == "scr":

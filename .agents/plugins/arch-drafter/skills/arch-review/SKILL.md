@@ -150,7 +150,7 @@ PDF 投放时条款定位写 `（<file> p.<页码>）`。
 | D1 | `entities` 全量图层 | 实体图层 ⊆ mapping-schema.json 图层全集 | ≥1 个杂层实体（列杂层名+计数） | 无（空库照跑） |
 | D2 | `info` | `skipped.count == 0` 且 `readNotes == []` | 任一不合 | 无 |
 | D3 | `_AXISO` 属性（`entities Insert` attribs TAG=A；TEXT 式轴号并入兼容）+ `--spec` 轴表 | 图面轴号值 ⊇ 期望子集（`--sheet` 决定：山墙 {A,C}、正/后立面数字轴全集、屋面/地面 19 全集；缺省全集） | 缺任一期望编号 | 不带 `--spec` → `SKIP-待输入`；`_AXISO` 非 A-AXIS-NUM 层 → `D3-LAYER` WARN（列前 6 个） |
-| D4 | `dimstyle.list` | 含 `_TCH_ARCH&&150` | 缺失 | 无 |
+| D4 | `dimstyle.list` | 含族内对应项（P3 动态：`drawing_scale` 1:50/100/150/200 → `_TCH_ARCH&&50/100/150/200`；`--scale` 优先，次取 `--spec`，缺省 1:150） | 缺对应项 | 无 |
 
 ## 4 未覆盖项（诚实缺口，不硬填）
 
